@@ -341,7 +341,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 .section-gap{
   height:1px;
   background:var(--border);
-  margin:4rem 0 3.5rem;
+  margin:3rem 0 2.75rem;
 }
 
 /* ── UPCOMING ── */
@@ -358,14 +358,15 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 
 .upcoming-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:14px;
 }
 
-@media(max-width:880px){.upcoming-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.upcoming-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.upcoming-grid{grid-template-columns:1fr}}
 
 .up-card{
+  display:flex;flex-direction:column;
   background:var(--white);
   border:1px solid var(--border);
   border-radius:4px;overflow:hidden;
@@ -381,7 +382,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 .acc-coral{background:linear-gradient(90deg,#D85A30,#F5B8A0)}
 .acc-pink{background:linear-gradient(90deg,#993556,#ED93B1)}
 
-.up-body{padding:1.4rem 1.4rem 1.1rem}
+.up-body{padding:1.4rem 1.4rem 1.1rem;flex:1}
 
 .up-status{
   display:inline-flex;align-items:center;gap:5px;
@@ -423,14 +424,55 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 
 .notify-btn{
   font-size:12px;color:var(--green);font-weight:500;
-  cursor:pointer;background:none;border:none;
+  text-decoration:none;
   font-family:'Outfit',sans-serif;padding:0;
   display:flex;align-items:center;gap:4px;
   transition:color .2s;
 }
 
 .notify-btn:hover{color:var(--green-mid)}
-.notify-btn.done{color:var(--ink-faint);cursor:default}
+
+/* ── FREE TOOL BAND ── */
+.tool-band{
+  margin-top:16px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-left:3px solid var(--amber);
+  border-radius:4px;
+  padding:1.5rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;
+}
+
+.tool-text{max-width:720px}
+.tool-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:4px}
+.tool-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.tool-sub{font-size:.86rem;color:var(--ink-light);font-weight:300;line-height:1.65}
+
+.cta-ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.cta-ghost:hover{background:var(--green);color:#fff}
+
+/* ── FOR INSTITUTIONS ── */
+.inst-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:2rem;
+}
+
+@media(max-width:880px){.inst-grid{grid-template-columns:1fr}}
+
+.inst-card{
+  background:var(--paper-warm);
+  border:1px solid var(--paper-mid);
+  border-radius:4px;
+  padding:1.4rem 1.4rem 1.2rem;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+
+.inst-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.inst-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--ink);line-height:1.25}
+.inst-desc{font-size:.84rem;color:var(--ink-light);font-weight:300;line-height:1.7;flex:1}
+.inst-link{font-size:12px;color:var(--green);font-weight:500;text-decoration:none;margin-top:.3rem}
+.inst-link:hover{color:var(--green-mid)}
 
 .up-timeline{font-size:11px;color:var(--ink-faint);font-weight:300}
 
@@ -510,7 +552,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
       <div class="course-divider"></div>
 
       <div class="course-body">
-        <p class="course-desc">Cities have never had more data. And yet decisions keep producing the same blind spots. In under an hour, this free course shifts the lens — giving you the frameworks to read flows, feedback loops, and weak signals that dashboards don't show.</p>
+        <p class="course-desc">Cities have never had more data. And yet decisions keep producing the same blind spots. In under an hour, this free course shifts the lens — giving you the frameworks to read flows, feedback loops and weak signals that dashboards don't show.</p>
 
         <div class="course-meta">
           <span class="meta-pill">⏱ ~1 hour</span>
@@ -533,7 +575,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
       </div>
 
       <div class="course-footer">
-        <a href="#" class="cta-btn cta-a">Start the course — it's free →</a>
+        <a href="https://future-of-cities-academy.learnworlds.com/course/cities-are-alive" target="_top" class="cta-btn cta-a">Start the course — it's free →</a>
         <div class="price-tag">
           <span class="price-was">€99</span>
           <span class="price-now-free">€0</span>
@@ -546,41 +588,46 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
       <div class="course-band">
         <div class="course-num">02</div>
         <div class="course-tag tag-b-paid">⭐ Mastercourse</div>
-        <h2 class="course-title">City Intelligence for<br><em>Policymakers &amp; Researchers</em></h2>
-        <p class="course-subtitle">The deep companion. From diagnosis to strategy — built on 150 indicators across 10 European cities.</p>
+        <h2 class="course-title">City Intelligence Mastercourse<br><em>Urban Intelligence for Policy &amp; Research</em></h2>
+        <p class="course-subtitle">The deep companion. From diagnosis to strategy, built on the six pillars of the City Intelligence Index.</p>
       </div>
 
       <div class="course-divider"></div>
 
       <div class="course-body">
-        <p class="course-desc">Twelve modules built on the City Intelligence Index. Moves from why cities fail despite good data — through diagnosis, intervention design, strategy, and ethics — to a full City Intelligence Blueprint. Built for policymakers and researchers simultaneously.</p>
+        <p class="course-desc">Twelve sections built on the City Intelligence Index. The course moves from why cities fail despite good data, through diagnosis, intervention design, strategy and ethics, to a full City Intelligence Blueprint. Built for policymakers and researchers alike.</p>
 
         <div class="course-meta">
           <span class="meta-pill">⏱ 4–5 hours</span>
-          <span class="meta-pill">12 modules</span>
+          <span class="meta-pill">12 sections</span>
           <span class="meta-pill">Self-paced</span>
-          <span class="meta-pill">150 CII indicators</span>
+          <span class="meta-pill">Six CII pillars</span>
           <span class="meta-pill">Certificate included</span>
         </div>
 
         <div class="modules-section">
-          <div class="modules-label">Twelve modules</div>
+          <div class="modules-label">Twelve sections</div>
           <div class="modules-list">
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">00 · Welcome &amp; Course Orientation</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">01 · Welcome</span></div>
             <div class="module-row"><span class="module-dot"></span><span class="module-name">02 · Why Cities Fail Despite Good Data</span></div>
             <div class="module-row"><span class="module-dot"></span><span class="module-name">03 · What City Intelligence Actually Is</span></div>
             <div class="module-row"><span class="module-dot"></span><span class="module-name">04 · Inside the City Intelligence Index</span></div>
             <div class="module-row"><span class="module-dot"></span><span class="module-name">05 · Diagnosing Your City</span></div>
             <div class="module-row"><span class="module-dot"></span><span class="module-name">06 · From Insight to Intervention</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">07 · From One Intervention to a Strategy</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">08 · Why Strategies Fail in Practice</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">09 · Building City Intelligence Systems</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">10 · Ethics, Power and Data</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">11 · The City Intelligence Mindset in Leadership</span></div>
+            <div class="module-row"><span class="module-dot"></span><span class="module-name">12 · Application and Certification</span></div>
           </div>
-          <p class="modules-more">+ 6 further modules including Ethics, Strategy, Leadership &amp; Certification</p>
         </div>
       </div>
 
       <div class="course-footer">
-        <a href="#" class="cta-btn cta-b">Enrol in the Mastercourse →</a>
+        <a href="https://future-of-cities-academy.learnworlds.com/course/city-intelligence-policy-research" target="_top" class="cta-btn cta-b">Enrol in the Mastercourse →</a>
         <div class="price-tag">
-          <span class="price-now-paid">Join now</span>
+          <span class="price-now-paid">€460</span>
         </div>
       </div>
     </div>
@@ -600,8 +647,48 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
       <span class="dist-icon">🔬</span>
       <div class="dist-text">
         <div class="dist-title">The Mastercourse is where the work begins</div>
-        <div class="dist-sub">12 modules. Real data. A City Intelligence Blueprint you can use on Monday morning.</div>
+        <div class="dist-sub">12 sections. Real data. A City Intelligence Blueprint you can use on Monday morning.</div>
       </div>
+    </div>
+  </div>
+
+  <!-- FREE TOOL — SELF-CHECK -->
+  <div class="tool-band fi">
+    <div class="tool-text">
+      <p class="tool-label">Free tool · Beta</p>
+      <p class="tool-title">Not sure where to start? <em>Check your city first.</em></p>
+      <p class="tool-sub">The City Intelligence Self-Check takes about 12 minutes. Eighteen questions give you a first structured reading of your city, matched to a real city example.</p>
+    </div>
+    <a href="https://fatimebarbara.vision/en/learning-hub/self-check/" target="_top" class="cta-btn cta-ghost">Start the self-check →</a>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-gap"></div>
+
+  <!-- FOR TEAMS & INSTITUTIONS -->
+  <div class="fi">
+    <p class="sec-label">For teams &amp; institutions</p>
+    <h2 class="sec-heading">Learning together. <em>Built into your institution.</em></h2>
+  </div>
+
+  <div class="inst-grid">
+    <div class="inst-card fi">
+      <div class="inst-kicker">Team licence</div>
+      <div class="inst-title">The Mastercourse for your whole team</div>
+      <div class="inst-desc">For city administrations, agencies and research groups who want a shared way of reading their city. One licence for the team, invoiced to your institution.</div>
+      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Ask about a team licence →</a>
+    </div>
+    <div class="inst-card fi">
+      <div class="inst-kicker">Available for licensing</div>
+      <div class="inst-title">University Module: Urban Intelligence and Governance</div>
+      <div class="inst-desc">A self-contained module for postgraduate programmes in urban policy, public administration and urban planning, with support to adapt it to your learning outcomes.</div>
+      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Discuss licensing →</a>
+    </div>
+    <div class="inst-card fi">
+      <div class="inst-kicker">Live</div>
+      <div class="inst-title">Keynotes &amp; executive workshops</div>
+      <div class="inst-desc">City intelligence for leadership teams, conferences and public institutions, shaped around the questions your organisation is facing.</div>
+      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Book a session →</a>
     </div>
   </div>
 
@@ -614,7 +701,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
       <p class="sec-label">On the horizon</p>
       <h2 class="sec-heading">Upcoming <em>programmes</em></h2>
     </div>
-    <p class="upcoming-note">In active development — all grounded in the same research base and the City Intelligence Index.</p>
+    <p class="upcoming-note">Each one grounded in the same research base and the City Intelligence Index.</p>
   </div>
 
   <div class="upcoming-grid">
@@ -622,45 +709,27 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
     <div class="up-card fi">
       <div class="up-accent acc-blue"></div>
       <div class="up-body">
-        <div class="up-status s-dev">🔧 In development</div>
-        <div class="up-title">Reading the CII<br><em>An interactive data course</em></div>
-        <div class="up-desc">Hands-on exploration of 150 indicators across 10 European cities. Learn to read a city profile, identify structural gaps, and generate a diagnostic brief.</div>
+        <div class="up-status s-plan">📋 Early edition · June 2027</div>
+        <div class="up-title">Reading Cities Fairly<br><em>The City Intelligence Index in practice</em></div>
+        <div class="up-desc">How do you judge a city fairly? Read your city's evidence against the right peers and with honest uncertainty. Then turn it into a two-page City Evidence Brief your leaders can act on.</div>
         <div class="up-chips">
+          <span class="up-chip">Policy officers</span>
           <span class="up-chip">Analysts</span>
-          <span class="up-chip">Researchers</span>
-          <span class="up-chip">Policy teams</span>
+          <span class="up-chip">Urban researchers</span>
         </div>
       </div>
       <div class="up-footer">
-        <button class="notify-btn" onclick="notify(this)">Notify me when live →</button>
-        <span class="up-timeline">Est. 2025</span>
-      </div>
-    </div>
-
-    <div class="up-card fi">
-      <div class="up-accent acc-purple"></div>
-      <div class="up-body">
-        <div class="up-status s-dev">🔧 In development</div>
-        <div class="up-title">Ethics of Urban<br><em>Intelligence</em></div>
-        <div class="up-desc">Who gets measured. Who gets left out. What responsible urban intelligence demands from practitioners. A standalone module expanding the Ethics chapter.</div>
-        <div class="up-chips">
-          <span class="up-chip">Urban leaders</span>
-          <span class="up-chip">Data teams</span>
-          <span class="up-chip">Researchers</span>
-        </div>
-      </div>
-      <div class="up-footer">
-        <button class="notify-btn" onclick="notify(this)">Notify me when live →</button>
-        <span class="up-timeline">Est. 2025</span>
+        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
+        
       </div>
     </div>
 
     <div class="up-card fi">
       <div class="up-accent acc-amber"></div>
       <div class="up-body">
-        <div class="up-status s-plan">📋 Planned</div>
+        <div class="up-status s-dev">🔧 In development</div>
         <div class="up-title">City Intelligence<br><em>for Corporate Leaders</em></div>
-        <div class="up-desc">For corporate strategy teams operating in urban contexts. How to read city intelligence signals and build responsible long-term urban presence.</div>
+        <div class="up-desc">How organisations can read cities structurally and take part in urban development as genuine partners, not only as stakeholders.</div>
         <div class="up-chips">
           <span class="up-chip">Corporate strategy</span>
           <span class="up-chip">ESG teams</span>
@@ -668,44 +737,44 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
         </div>
       </div>
       <div class="up-footer">
-        <button class="notify-btn" onclick="notify(this)">Notify me when live →</button>
-        <span class="up-timeline">Est. 2026</span>
+        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
+        
       </div>
     </div>
 
     <div class="up-card fi">
       <div class="up-accent acc-coral"></div>
       <div class="up-body">
-        <div class="up-status s-plan">📋 Planned</div>
-        <div class="up-title">City Intelligence<br><em>University Programme</em></div>
-        <div class="up-desc">A semester-length programme for urban studies, public policy, and architecture students. CII framework, applied diagnostics, and a city brief capstone.</div>
+        <div class="up-status s-dev">🔧 In development</div>
+        <div class="up-title">City Intelligence<br><em>for University Leadership</em></div>
+        <div class="up-desc">Universities are permanent anchors in their cities. This programme helps university leaders match their institution's capacity to their city's structural gaps.</div>
         <div class="up-chips">
-          <span class="up-chip">Students</span>
-          <span class="up-chip">Universities</span>
-          <span class="up-chip">Lecturers</span>
+          <span class="up-chip">Rectors</span>
+          <span class="up-chip">Strategy teams</span>
+          <span class="up-chip">Knowledge transfer</span>
         </div>
       </div>
       <div class="up-footer">
-        <button class="notify-btn" onclick="notify(this)">Notify me when live →</button>
-        <span class="up-timeline">Est. 2026</span>
+        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
+        
       </div>
     </div>
 
     <div class="up-card fi">
       <div class="up-accent acc-pink"></div>
       <div class="up-body">
-        <div class="up-status s-res">🔬 Research phase</div>
-        <div class="up-title">My City, My Voice<br><em>A citizens' course</em></div>
-        <div class="up-desc">City intelligence for everyone. Tools for curious residents to read their city, understand what the data does and doesn't say, and participate more meaningfully in urban decisions.</div>
+        <div class="up-status s-plan">📋 Planned</div>
+        <div class="up-title">City Intelligence<br><em>for Citizens</em></div>
+        <div class="up-desc">The same diagnostic framework in an accessible form, for community groups and engaged residents who want to understand what shapes the outcomes they live with.</div>
         <div class="up-chips">
-          <span class="up-chip">Citizens</span>
-          <span class="up-chip">Community leaders</span>
-          <span class="up-chip">Free</span>
+          <span class="up-chip">Community groups</span>
+          <span class="up-chip">Citizen advocates</span>
+          <span class="up-chip">Residents</span>
         </div>
       </div>
       <div class="up-footer">
-        <button class="notify-btn" onclick="notify(this)">Notify me when live →</button>
-        <span class="up-timeline">Est. 2026</span>
+        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
+        
       </div>
     </div>
 
@@ -735,12 +804,6 @@ document.querySelectorAll('.fi').forEach((el, i) => {
   obs.observe(el);
 });
 
-function notify(btn) {
-  btn.textContent = '✓ We\'ll let you know';
-  btn.classList.add('done');
-  btn.disabled = true;
-}
-
 // Auto-report height to parent so iframe can resize
 function reportHeight() {
   const h = document.documentElement.scrollHeight;
@@ -749,6 +812,7 @@ function reportHeight() {
 window.addEventListener('load', reportHeight);
 window.addEventListener('resize', reportHeight);
 setTimeout(reportHeight, 500);
+if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
 </script>
 </body>
 </html>
