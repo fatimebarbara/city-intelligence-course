@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>City Intelligence Mastercourse — Policymakers & Researchers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
 <style>
 :root {
   --teal-dark: #063D30;
-  --teal-deep: #085041;
-  --teal-mid: #0F6E56;
-  --teal: #1D9E75;
-  --teal-light: #5DCAA5;
-  --teal-pale: #E1F5EE;
-  --teal-faint: #F0FAF6;
+  --teal-deep: #0e3b2c;
+  --teal-mid: #15503c;
+  --teal: #b04522;
+  --teal-light: #d27a55;
+  --teal-pale: #efe8da;
+  --teal-faint: #f8f5ee;
   --gold: #C4965A;
   --gold-light: #D4AF7A;
   --gold-pale: #FAF0E0;
-  --text: #1a1a1a;
-  --text-mid: #3a3a3a;
-  --text-muted: #6b6b6b;
-  --border: #e2e2e2;
-  --border-light: #f0f0f0;
+  --text: #0e3b2c;
+  --text-mid: #2e4a3f;
+  --text-muted: #5a6860;
+  --border: #e2d9c5;
+  --border-light: #efe9dc;
   --bg: #FAFAF7;
   --white: #ffffff;
   --radius: 12px;
@@ -31,7 +31,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Work Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 15px;
@@ -52,7 +52,7 @@ body {
   top: -80px; right: -80px;
   width: 400px; height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(29,158,117,.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(176,69,34,.18) 0%, transparent 70%);
   pointer-events: none;
 }
 .hero::after {
@@ -77,13 +77,13 @@ body {
   margin-bottom: 28px;
 }
 .hero-badge {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Work Sans', sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--teal-light);
-  border: 1px solid rgba(93,202,165,.3);
+  border: 1px solid rgba(210,122,85,.3);
   border-radius: 20px;
   padding: 4px 14px;
 }
@@ -357,8 +357,8 @@ body {
 .pillar-hs-note {
   margin-top: 20px;
   padding: 16px 20px;
-  background: rgba(29,158,117,.15);
-  border: 1px solid rgba(93,202,165,.2);
+  background: rgba(176,69,34,.15);
+  border: 1px solid rgba(210,122,85,.2);
   border-radius: 8px;
   font-size: 13px;
   color: rgba(255,255,255,.8);
@@ -528,14 +528,14 @@ body {
   font-weight: 600;
   color: var(--teal-light);
   text-decoration: none;
-  border: 1px solid rgba(93,202,165,.25);
+  border: 1px solid rgba(210,122,85,.25);
   border-radius: 20px;
   padding: 5px 14px;
   transition: all .15s;
 }
 .author-link:hover {
-  background: rgba(93,202,165,.1);
-  border-color: rgba(93,202,165,.5);
+  background: rgba(210,122,85,.1);
+  border-color: rgba(210,122,85,.5);
 }
 
 /* ── CLOSING ── */
@@ -625,7 +625,29 @@ body {
   .closing-cta { display: none; }
   .hero::before, .hero::after { display: none; }
 }
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee}
+h1,h2,h3{letter-spacing:-.005em}
+.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
+.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.fbv-hero::before{display:none!important}
+.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.fbv-hero h1 em{color:#d0643a!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
+.fbv-hero a{color:#de8a68!important}
+.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
+.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
+.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
+.fbv-hero label{color:#de8a68!important}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -951,5 +973,11 @@ body {
   </div>
 </section>
 
+<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
+var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
+var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
+var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
+x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
+var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
 </body>
 </html>

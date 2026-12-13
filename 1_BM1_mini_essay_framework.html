@@ -6,12 +6,12 @@
 <title>Section 2 · Why Cities Fail Despite Good Data</title>
 <style>
   :root {
-    --teal-dark: #085041;
-    --teal-mid: #0F6E56;
-    --teal: #1D9E75;
-    --teal-light: #5DCAA5;
-    --teal-pale: #E1F5EE;
-    --teal-faint: #F0FAF6;
+    --teal-dark: #0e3b2c;
+    --teal-mid: #15503c;
+    --teal: #b04522;
+    --teal-light: #d27a55;
+    --teal-pale: #efe8da;
+    --teal-faint: #f8f5ee;
     --purple: #534AB7;
     --purple-pale: #EEEDFE;
     --coral: #D85A30;
@@ -24,19 +24,19 @@
     --pink-pale: #FBEAF0;
     --green: #3B6D11;
     --green-pale: #EAF3DE;
-    --text: #1a1a1a;
-    --text-mid: #444;
-    --text-muted: #6b6b6b;
-    --border: #e2e2e2;
-    --border-light: #f0f0f0;
-    --bg: #ffffff;
-    --bg-soft: #f8f9fa;
+    --text: #0e3b2c;
+    --text-mid: #2e4a3f;
+    --text-muted: #5a6860;
+    --border: #e2d9c5;
+    --border-light: #efe9dc;
+    --bg: #f8f5ee;
+    --bg-soft: #fdfbf7;
     --radius: 10px;
     --radius-sm: 6px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Georgia', 'Times New Roman', serif;
+    font-family:'Fraunces',Georgia, 'Times New Roman', serif;
     color: var(--text);
     background: var(--bg);
     font-size: 16px;
@@ -48,7 +48,7 @@
   .bm-header { margin-bottom: 40px; }
   .bm-label {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
     color: var(--teal-mid); background: var(--teal-pale);
     padding: 5px 14px; border-radius: 20px; margin-bottom: 18px;
@@ -58,7 +58,7 @@
     line-height: 1.25; margin-bottom: 12px; letter-spacing: -.3px;
   }
   .bm-subtitle {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 15px; color: var(--text-muted); line-height: 1.65;
     max-width: 580px;
   }
@@ -68,7 +68,7 @@
 
   /* Section labels */
   .sec-label {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--teal-mid); margin-bottom: 20px;
     display: flex; align-items: center; gap: 10px;
@@ -78,7 +78,7 @@
   /* Essay */
   .essay-block { margin-bottom: 28px; }
   .essay-heading {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
     color: var(--teal); margin-bottom: 10px;
   }
@@ -103,19 +103,19 @@
     border: 1px solid var(--border); padding: 24px; margin: 28px 0;
   }
   .chain-label {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
     color: var(--text-muted); margin-bottom: 16px;
   }
   .chain-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .chain-node {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     background: var(--bg); border: 1px solid var(--border);
     border-radius: var(--radius-sm); padding: 7px 14px;
     font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap;
   }
   .chain-broken {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     background: #FFF0ED; border: 1px solid #F5C4B3;
     border-radius: var(--radius-sm); padding: 7px 14px;
     font-size: 13px; font-weight: 500; color: #993C1D;
@@ -123,13 +123,13 @@
   }
   .chain-arrow { color: var(--text-muted); font-size: 16px; }
   .chain-note {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-top: 14px;
   }
 
   /* Framework cards */
   .fm-intro {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px;
   }
   .fm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
@@ -139,7 +139,7 @@
     position: relative; overflow: hidden;
     transition: box-shadow .2s;
   }
-  .fm-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+  .fm-card:hover { box-shadow: 0 2px 12px rgba(5,30,22,.07); }
   .fm-card::before {
     content: ''; position: absolute; top: 0; left: 0;
     width: 4px; height: 100%;
@@ -150,18 +150,18 @@
   .fm-card.c4::before { background: var(--green); }
   .fm-card.c5::before { background: var(--purple); }
   .fm-num {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
     color: var(--text-muted); margin-bottom: 5px;
   }
   .fm-name {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 7px;
   }
-  .fm-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+  .fm-desc { font-family:'Work Sans','Helvetica Neue', Arial, sans-serif; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
   .fm-tag {
     display: inline-block; margin-top: 10px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     padding: 3px 9px; border-radius: 12px;
   }
@@ -174,7 +174,7 @@
 
   /* Diagnostic scenarios */
   .diag-intro {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 24px;
   }
   .scenario {
@@ -184,14 +184,14 @@
   }
   .scenario.answered { border-color: var(--border); }
   .sc-letter {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--teal); margin-bottom: 8px;
   }
   .sc-q { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
   .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
   .opt-btn {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     background: var(--bg-soft); border: 1px solid var(--border);
     border-radius: 20px; padding: 6px 14px;
     font-size: 12px; font-weight: 500; color: var(--text-mid);
@@ -203,7 +203,7 @@
   .opt-btn.wrong { background: #FFF0ED; border-color: #F5C4B3; color: #993C1D; }
   .feedback {
     display: none; margin-top: 14px; padding: 14px 16px;
-    border-radius: var(--radius-sm); font-family: 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--radius-sm); font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 13px; line-height: 1.65;
   }
   .feedback.correct { background: var(--teal-pale); color: var(--teal-dark); border: 1px solid var(--teal-light); }
@@ -215,7 +215,7 @@
     padding: 22px; margin-bottom: 14px;
   }
   .refl-num {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     color: var(--teal); margin-bottom: 8px;
   }
@@ -224,7 +224,7 @@
     line-height: 1.55; margin-bottom: 10px;
   }
   .refl-hint {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 13px; color: var(--text-muted); line-height: 1.6;
     border-left: 2px solid var(--border); padding-left: 12px;
   }
@@ -235,7 +235,7 @@
     padding: 28px 32px; text-align: center; margin-top: 40px;
   }
   .cta-text {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
     font-size: 15px; color: var(--teal-dark); line-height: 1.7; margin-bottom: 16px;
   }
 
@@ -243,7 +243,29 @@
     .fm-grid { grid-template-columns: 1fr; }
     .bm-title { font-size: 24px; }
   }
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee}
+h1,h2,h3{letter-spacing:-.005em}
+.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
+.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.fbv-hero::before{display:none!important}
+.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.fbv-hero h1 em{color:#d0643a!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
+.fbv-hero a{color:#de8a68!important}
+.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
+.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
+.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
+.fbv-hero label{color:#de8a68!important}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="page">
@@ -425,5 +447,11 @@ function check(scId, btn, chosen, correct) {
   }
 }
 </script>
+<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
+var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
+var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
+var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
+x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
+var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
 </body>
 </html>

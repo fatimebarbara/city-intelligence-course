@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Future of Cities Academy — Courses</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -13,10 +13,10 @@
   --ink-mid:#2E2E28;
   --ink-light:#5C5C54;
   --ink-faint:#A0A094;
-  --green:#0F6E56;
-  --green-mid:#1D9E75;
-  --green-deep:#04342C;
-  --green-pale:#E1F5EE;
+  --green:#15503c;
+  --green-mid:#b04522;
+  --green-deep:#061e16;
+  --green-pale:#efe8da;
   --purple:#534AB7;
   --purple-dark:#3C3489;
   --purple-deep:#1A1630;
@@ -26,7 +26,7 @@
   --paper-warm:#F0EBE0;
   --paper-mid:#E2DAC8;
   --white:#FDFCF9;
-  --border:rgba(0,0,0,0.07);
+  --border:rgba(5,30,22,0.07);
 }
 
 html{scroll-behavior:smooth}
@@ -78,7 +78,7 @@ body{font-family:'Outfit',sans-serif;background:var(--paper);color:var(--ink);li
   line-height:.92;letter-spacing:-.02em;
 }
 
-.ph-title .acc{color:#9FE1CB}
+.ph-title .acc{color:#de8a68}
 .ph-title em{font-style:italic;color:rgba(255,255,255,.28);display:block}
 
 .ph-right{
@@ -121,7 +121,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   margin-top:2.5rem;
   border-radius:6px;
   overflow:hidden;
-  box-shadow:0 2px 32px rgba(0,0,0,.1);
+  box-shadow:0 2px 32px rgba(5,30,22,.1);
 }
 
 @media(max-width:780px){.courses-split{grid-template-columns:1fr}}
@@ -136,8 +136,8 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 .course-a::before{
   content:'';position:absolute;inset:0;
   background:
-    radial-gradient(ellipse at 15% 85%,rgba(29,158,117,.22) 0%,transparent 55%),
-    radial-gradient(ellipse at 85% 10%,rgba(15,110,86,.14) 0%,transparent 50%),
+    radial-gradient(ellipse at 15% 85%,rgba(176,69,34,.22) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 10%,rgba(21,80,60,.14) 0%,transparent 50%),
     repeating-linear-gradient(45deg,transparent,transparent 32px,rgba(255,255,255,.008) 32px,rgba(255,255,255,.008) 64px);
 }
 
@@ -152,7 +152,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   content:'';position:absolute;inset:0;
   background:
     radial-gradient(ellipse at 85% 85%,rgba(83,74,183,.3) 0%,transparent 55%),
-    radial-gradient(ellipse at 20% 15%,rgba(29,158,117,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 20% 15%,rgba(176,69,34,.08) 0%,transparent 50%),
     repeating-linear-gradient(-45deg,transparent,transparent 32px,rgba(255,255,255,.006) 32px,rgba(255,255,255,.006) 64px);
 }
 
@@ -180,7 +180,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   letter-spacing:.06em;margin-bottom:1.5rem;
 }
 
-.tag-a-free{background:rgba(29,158,117,.2);color:#9FE1CB;border:1px solid rgba(29,158,117,.3)}
+.tag-a-free{background:rgba(176,69,34,.2);color:#de8a68;border:1px solid rgba(176,69,34,.3)}
 .tag-b-paid{background:rgba(83,74,183,.25);color:#CECBF6;border:1px solid rgba(83,74,183,.35)}
 
 .course-title{
@@ -264,7 +264,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px;
 }
 
-.course-a .module-dot{background:rgba(29,158,117,.6)}
+.course-a .module-dot{background:rgba(176,69,34,.6)}
 .course-b .module-dot{background:rgba(83,74,183,.7)}
 
 .module-name{}
@@ -312,7 +312,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 }
 
 .price-was{font-size:.85rem;text-decoration:line-through;color:rgba(255,255,255,.3)}
-.price-now-free{color:#9FE1CB;font-weight:600}
+.price-now-free{color:#de8a68;font-weight:600}
 .price-now-paid{color:#CECBF6;font-weight:600}
 
 /* ── DISTINCTION BADGES ── */
@@ -329,7 +329,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   display:flex;align-items:center;gap:14px;
 }
 
-.dist-a{background:rgba(15,110,86,.08);border:1px solid rgba(15,110,86,.12);border-radius:4px;}
+.dist-a{background:rgba(21,80,60,.08);border:1px solid rgba(21,80,60,.12);border-radius:4px;}
 .dist-b{background:rgba(83,74,183,.06);border:1px solid rgba(83,74,183,.1);border-radius:4px;}
 
 .dist-icon{font-size:22px;flex-shrink:0}
@@ -373,7 +373,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   transition:transform .2s,box-shadow .2s;
 }
 
-.up-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.up-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(5,30,22,.06)}
 
 .up-accent{height:3px}
 .acc-blue{background:linear-gradient(90deg,#185FA5,#85B7EB)}
@@ -488,7 +488,7 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
   content:'';position:absolute;top:50%;left:50%;
   transform:translate(-50%,-50%);
   width:500px;height:300px;
-  background:radial-gradient(ellipse,rgba(29,158,117,.1) 0%,transparent 65%);
+  background:radial-gradient(ellipse,rgba(176,69,34,.1) 0%,transparent 65%);
 }
 
 .closing-inner{max-width:640px;margin:0 auto;position:relative;z-index:1}
@@ -506,7 +506,29 @@ main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
 /* ANIMATIONS */
 .fi{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
 .fi.v{opacity:1;transform:translateY(0)}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee}
+h1,h2,h3{letter-spacing:-.005em}
+.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
+.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.fbv-hero::before{display:none!important}
+.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.fbv-hero h1 em{color:#d0643a!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
+.fbv-hero a{color:#de8a68!important}
+.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
+.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
+.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
+.fbv-hero label{color:#de8a68!important}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -814,5 +836,11 @@ window.addEventListener('resize', reportHeight);
 setTimeout(reportHeight, 500);
 if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
 </script>
+<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
+var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
+var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
+var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
+x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
+var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
 </body>
 </html>
