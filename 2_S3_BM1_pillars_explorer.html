@@ -1,422 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 · — The Six Pillars Explorer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 · CII Pillars Explorer · City Intelligence Mastercourse</title>
 <style>
- :root {
- --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
- --p1:#185FA5;--p1-pale:#E6F1FB;--p1-dark:#0C447C;
- --p2:#534AB7;--p2-pale:#EEEDFE;--p2-dark:#3C3489;
- --p3:#3B6D11;--p3-pale:#EAF3DE;--p3-dark:#27500A;
- --p4:#D85A30;--p4-pale:#FAECE7;--p4-dark:#712B13;
- --p5:#BA7517;--p5-pale:#FAEEDA;--p5-dark:#633806;
- --p6:#993556;--p6-pale:#FBEAF0;--p6-dark:#72243E;
- --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
- --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
- --radius:10px;--radius-sm:6px;
- }
- *{box-sizing:border-box;margin:0;padding:0}
- body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
- .page{max-width:780px;margin:0 auto;padding:48px 24px 80px}
- .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
- .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
- .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:600px;margin-bottom:32px}
- .sec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:28px 0 14px;display:flex;align-items:center;gap:10px}
- .sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
- .divider{border:none;border-top:1px solid var(--border-light);margin:32px 0}
 
- /* Pillar nav */
- .pillar-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:28px}
- .pnav-btn{border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg-soft)}
- .pnav-btn:hover{transform:translateY(-1px)}
- .pnav-num{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
- .pnav-name{font-size:11px;font-weight:600;line-height:1.3}
- .pnav-btn.active{transform:translateY(-2px)}
-
- .p1 .pnav-num,.p1-hd .ph-num{color:var(--p1)} .p1.active,.p1-hd{background:var(--p1-pale);border-color:var(--p1)} .p1 .pnav-name{color:var(--p1-dark)}
- .p2 .pnav-num,.p2-hd .ph-num{color:var(--p2)} .p2.active,.p2-hd{background:var(--p2-pale);border-color:var(--p2)} .p2 .pnav-name{color:var(--p2-dark)}
- .p3 .pnav-num,.p3-hd .ph-num{color:var(--p3)} .p3.active,.p3-hd{background:var(--p3-pale);border-color:var(--p3)} .p3 .pnav-name{color:var(--p3-dark)}
- .p4 .pnav-num,.p4-hd .ph-num{color:var(--p4)} .p4.active,.p4-hd{background:var(--p4-pale);border-color:var(--p4)} .p4 .pnav-name{color:var(--p4-dark)}
- .p5 .pnav-num,.p5-hd .ph-num{color:var(--p5)} .p5.active,.p5-hd{background:var(--p5-pale);border-color:var(--p5)} .p5 .pnav-name{color:var(--p5-dark)}
- .p6 .pnav-num,.p6-hd .ph-num{color:var(--p6)} .p6.active,.p6-hd{background:var(--p6-pale);border-color:var(--p6)} .p6 .pnav-name{color:var(--p6-dark)}
-
- /* Pillar panels */
- .pillar-panel{display:none}
- .pillar-panel.visible{display:block}
- .p-header{border-radius:var(--radius);padding:22px 24px;margin-bottom:20px}
- .ph-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
- .ph-name{font-size:22px;font-weight:700;font-family:'Fraunces',Georgia,serif;margin-bottom:4px}
- .ph-question{font-size:15px;font-weight:600;font-style:italic;margin-bottom:10px}
- .ph-desc{font-size:14px;line-height:1.75}
- .p-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
- .p-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
- .p-card-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
- .indicator-list{list-style:none;padding:0}
- .indicator-list li{font-size:13px;color:var(--text-mid);padding:5px 0;border-bottom:1px solid var(--border-light);line-height:1.5}
- .indicator-list li:last-child{border-bottom:none}
- .indicator-list li::before{content:'·';color:var(--text-muted);margin-right:8px}
- .p-aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
- .p-aud{border-radius:var(--radius-sm);padding:14px}
- .p-aud.pm{background:var(--teal-faint);border:1px solid var(--teal-pale)}
- .p-aud.rs{background:#F5F0FF;border:1px solid #D8D4F8}
- .p-aud-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
- .p-aud.pm .p-aud-label{color:var(--teal-mid)}
- .p-aud.rs .p-aud-label{color:var(--p2)}
- .p-aud-text{font-size:13px;line-height:1.6;color:var(--text-mid)}
- .p-diagnostic{background:var(--bg-soft);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:16px}
- .p-diag-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
- .p-diag-q{font-size:15px;font-weight:600;color:var(--text);line-height:1.5;font-family:'Fraunces',Georgia,serif}
- .p-signal{border-radius:var(--radius-sm);padding:14px 16px}
- .p-signal-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
- .p-signal-text{font-size:13px;line-height:1.6}
- .p1-hd .ph-desc,.p1-hd .ph-question{color:var(--p1-dark)}
- .p2-hd .ph-desc,.p2-hd .ph-question{color:var(--p2-dark)}
- .p3-hd .ph-desc,.p3-hd .ph-question{color:var(--p3-dark)}
- .p4-hd .ph-desc,.p4-hd .ph-question{color:var(--p4-dark)}
- .p5-hd .ph-desc,.p5-hd .ph-question{color:var(--p5-dark)}
- .p6-hd .ph-desc,.p6-hd .ph-question{color:var(--p6-dark)}
-
- /* Connection note */
- .conn-note{background:var(--teal-pale);border-radius:var(--radius);padding:20px 24px;margin-top:28px;border-left:4px solid var(--teal)}
- .conn-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:6px}
- .conn-text{font-size:14px;color:var(--teal-dark);line-height:1.7}
-
- @media(max-width:600px){
- .pillar-nav{grid-template-columns:repeat(3,1fr)}
- .p-body,.p-aud-grid{grid-template-columns:1fr}
- }
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pillars Explorer ==== */
+.europe{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0 4px}
+.stat{background:var(--pc-pale);border-radius:4px;padding:12px 14px}
+.stat b{display:block;font:500 26px/1.1 var(--serif);color:var(--pc)}
+.stat span{font-size:13px;color:var(--muted)}
+.moved{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mv{border:1px solid var(--line);border-radius:4px;padding:12px 14px;background:#fff}
+.mv h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.mv.up h3{color:#3B6D11}.mv.down h3{color:#9a3a1a}
+.mv ul{margin:0;padding-left:18px;font-size:15px}.mv li{margin:4px 0}
+.reads{font:400 18px/1.45 var(--serif);margin:4px 0 0}
+.dq{border-left:4px solid var(--copper);background:#fbf1ea;padding:12px 16px;margin-top:16px;font:400 17px/1.45 var(--serif)}
+.dq small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+.overview svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+@media (max-width:680px){.europe{grid-template-columns:1fr}.moved{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
- <div class="bm-label">Inside the city intelligence index · Six pillars deep dive explorer</div>
- <h1 class="bm-title">The six pillars explorer</h1>
- <p class="bm-sub">A deep dive into each CII pillar — what it measures, what the indicators reveal, and what it means for policymakers and researchers. Select any pillar to explore.</p>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 4 · Bonus Material 1</div>
+  <h1>CII Pillars Explorer<span class="pq">Open each pillar and see the signals inside it</span></h1>
+  <p class="lede">Each pillar score sums up several signals. Between 2020 and 2024 some of them rose while others fell, and a pillar average can hide both. Open a pillar to see what it reads, how it moved across Europe and what moved inside it.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge" id="bridge">From video 3_2: a steady number can hide two changes. Here you look inside all six pillars.</div>
 
- <div class="pillar-nav" id="pillar-nav">
- <div class="pnav-btn p1 active" onclick="show(1)"><p class="pnav-num">01</p><p class="pnav-name">Foundational</p></div>
- <div class="pnav-btn p2" onclick="show(2)"><p class="pnav-num">02</p><p class="pnav-name">Innovator</p></div>
- <div class="pnav-btn p3" onclick="show(3)"><p class="pnav-num">03</p><p class="pnav-name">Integrator</p></div>
- <div class="pnav-btn p4" onclick="show(4)"><p class="pnav-num">04</p><p class="pnav-name">Regenerative</p></div>
- <div class="pnav-btn p5" onclick="show(5)"><p class="pnav-num">05</p><p class="pnav-name">Connected</p></div>
- <div class="pnav-btn p6" onclick="show(6)"><p class="pnav-num">06</p><p class="pnav-name">Healthy Society</p></div>
- </div>
+  <section class="card overview">
+    <h2>Six pillars, two years</h2>
+    <p class="small muted">The European average for each pillar in 2020 and 2024, on one 0 to 100 scale. The figure on the right is the share of cities that improved by more than one point.</p>
+    <div id="ov"></div>
+    <div class="legend"><span><i style="background:#cfc6b3"></i>2020</span><span><i style="background:#0e3b2c"></i>2024</span><span>Click a pillar to open it below</span></div>
+  </section>
 
- <!-- PANEL 1: FOUNDATIONAL -->
- <div class="pillar-panel visible" id="panel1">
- <div class="p-header p1-hd">
- <p class="ph-num">Pillar 01</p>
- <p class="ph-name">Foundational intelligence</p>
- <p class="ph-question">Can people actually participate in city life?</p>
- <p class="ph-desc">The Foundational pillar is the floor of the CII. It captures whether residents have the basic capabilities to participate fully in society — basic education, digital access, institutional trust, and the opportunities that shape daily life. A city cannot be intelligent if significant portions of its population are excluded from the conditions that make participation possible. High performance here signals that a city has built the core conditions for human development, democratic participation, and long-term societal stability.</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>Households with broadband at home</li>
- <li>People with above basic digital skills (16–74)</li>
- <li>Early school leavers (% 18–24)</li>
- <li>Tertiary education attainment (25–64)</li>
- <li>Lifelong learning participation</li>
- <li>Online interaction with public authorities</li>
- <li>Access to information & communications (SPI)</li>
- <li>Institutional trust composite</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> High digital participation, low school leaving rates, broad institutional trust — a population equipped to engage</li>
- <li><strong>Weak:</strong> Digital exclusion concentrated in specific demographics, low tertiary attainment, declining trust in public institutions</li>
- <li><strong>The hidden risk:</strong> Weak Foundational performance predicts vulnerability in every other pillar — you cannot innovate, integrate, or connect a population that is structurally excluded</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">The Foundational pillar is your equity indicator. A high composite score that masks deep inequality across districts or demographics is more dangerous than a uniformly low score — because it hides the fragility. Ask not just "what is our Foundational score?" but "where within our city is the floor lowest?"</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Foundational pillar is methodologically complex because it combines inputs (education investment, digital infrastructure) with outcomes (attainment, trust). The causal arrows run in both directions. A city's Foundational score reflects both historical investment and current trajectory — distinguishing these analytically matters enormously for comparative research.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your city or research context, which Foundational dimension — education, digital access, or institutional trust — is most at risk of widening inequality over the next decade? What is the early signal?</p></div>
- <div class="p-signal" style="background:var(--p1-pale);border:1px solid #B5D4F4"><p class="p-signal-label" style="color:var(--p1)">The key insight</p><p class="p-signal-text" style="color:var(--p1-dark)">Foundational performance is a leading indicator, not a lagging one. By the time Foundational decline shows up in outcome data, the structural damage has been compounding for years. Cities that monitor Foundational weak signals early have the longest window for effective intervention.</p></div>
- </div>
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+    <div class="nav no-print"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button></div>
+  </section>
 
- <!-- PANEL 2: INNOVATOR -->
- <div class="pillar-panel" id="panel2">
- <div class="p-header p2-hd">
- <p class="ph-num">Pillar 02</p>
- <p class="ph-name">Innovator intelligence</p>
- <p class="ph-question">Can the city generate and translate new knowledge?</p>
- <p class="ph-desc">The Innovator pillar measures the strength of a city's knowledge and creativity engine — R&D intensity, research output, talent production, entrepreneurial activity. But crucially, it also measures whether that knowledge converts into economic and social value. A city can have world-class research institutions and still fail to innovate if the translation mechanism is broken. High Innovator performance indicates a city capable of shaping the future rather than merely reacting to it.</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>R&D expenditure intensity (GERD)</li>
- <li>Patent applications per capita</li>
- <li>Horizon Europe participation per 1M pop</li>
- <li>Venture capital investment per capita</li>
- <li>Academic citations per 1,000 persons</li>
- <li>Knowledge-intensive employment share</li>
- <li>Start-up density</li>
- <li>University-industry collaboration intensity</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> Active R&D ecosystem, high citation rates, venture activity, talent retention — a city generating ideas and converting them</li>
- <li><strong>Weak:</strong> Research output without commercial or social application, talent emigration, low university-industry linkage</li>
- <li><strong>The hidden risk:</strong> High R&D investment with low translation = sunk cost. The gap between generation and application is where most innovation ecosystems fail.</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">The Innovator pillar exposes whether public investment in research is producing returns in the city's own economy — or whether it is subsidising innovation that benefits other places. The translation gap between knowledge creation and application is a policy failure mode, not just a market failure.</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Innovator pillar raises the uncomfortable question of research impact. Cities with high academic output but low social and economic application have a structural translation problem. For researchers studying urban innovation, this pillar provides an analytical lens to distinguish the knowledge engine from the innovation system.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your context, where is the translation mechanism between knowledge creation and application most broken? Is it in funding structures, institutional incentives, or the absence of pathways between research institutions and decision-makers?</p></div>
- <div class="p-signal" style="background:var(--p2-pale);border:1px solid #AFA9EC"><p class="p-signal-label" style="color:var(--p2)">The key insight</p><p class="p-signal-text" style="color:var(--p2-dark)">R&D expenditure and patent output are inputs. Job creation, start-up formation, and cited policy change are outputs. Most Innovator indices measure the former and call it innovation. The CII measures both — and the gap between them is where the most important policy conversations happen.</p></div>
- </div>
+  <section class="card next">
+    <div><h3>Next: Reading a CII Profile</h3><p class="small muted" style="margin:0">Three real city profiles, shown without names. You read each one in four steps: shape, direction, the pillar that surprised you and the question the data leaves open.</p></div>
+  </section>
 
- <!-- PANEL 3: INTEGRATOR -->
- <div class="pillar-panel" id="panel3">
- <div class="p-header p3-hd">
- <p class="ph-num">Pillar 03</p>
- <p class="ph-name">Integrator intelligence</p>
- <p class="ph-question">Do the city's systems work together?</p>
- <p class="ph-desc">The Integrator pillar measures how well a city coordinates across systems — governance quality, service delivery, public administration, safety, mobility, digital governance, institutional responsiveness. It reflects the city's ability to implement, enforce, and synchronise policies across departments and scales. Strong Integrator cities demonstrate administrative intelligence: the capacity to move from good intentions to reliable outcomes through coordination, accountability, and collective problem-solving.</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>Median commute time</li>
- <li>Public transport accessibility (30–45 min radius)</li>
- <li>Digital public services (DESI)</li>
- <li>Open Data Maturity Index</li>
- <li>Government effectiveness composite</li>
- <li>Rule of law index</li>
- <li>Perceived corruption index</li>
- <li>Inter-municipal cooperation rate</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> Seamless cross-department coordination, reliable public services, high digital governance maturity, low corruption</li>
- <li><strong>Weak:</strong> Siloed departments, inconsistent service delivery, low institutional trust, policy implementation gaps</li>
- <li><strong>The hidden risk:</strong> High innovation + low integration = ideas that never scale. The most common reason good urban policies fail is Integrator weakness, not policy design failure.</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">The Integrator pillar is your implementation diagnostic. When good policies produce poor outcomes, the failure is almost always in this pillar — in the coordination architecture, the accountability structures, or the information flows between departments. Before designing new policies, ask whether your Integrator capacity can deliver what already exists.</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Integrator pillar is methodologically rich because it measures process quality, not just outputs. For researchers studying governance, this pillar provides a multi-dimensional framework that distinguishes formal institutional capacity from actual coordination effectiveness — a distinction that most governance indices collapse.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your city or research context, name one policy area where Integrator weakness — poor coordination, inconsistent implementation, or institutional silos — is the primary reason good policy is producing poor outcomes.</p></div>
- <div class="p-signal" style="background:var(--p3-pale);border:1px solid #97C459"><p class="p-signal-label" style="color:var(--p3)">The key insight</p><p class="p-signal-text" style="color:var(--p3-dark)">The Integrator pillar is the most underinvested dimension in urban policy. Most cities spend heavily on policy design and very little on coordination architecture. Yet the evidence consistently shows that implementation capacity — not policy quality — is the binding constraint on urban outcomes.</p></div>
- </div>
-
- <!-- PANEL 4: REGENERATIVE -->
- <div class="pillar-panel" id="panel4">
- <div class="p-header p4-hd">
- <p class="ph-num">Pillar 04</p>
- <p class="ph-name">Regenerative intelligence</p>
- <p class="ph-question">Is the city restoring as well as consuming?</p>
- <p class="ph-desc">The Regenerative pillar evaluates environmental performance and long-term ecological resilience — air quality, emissions, biodiversity, climate risk, circularity, green innovation. It measures not only whether a city is reducing harm, but whether it is actively restoring environmental systems. High Regenerative performance indicates a city that balances human prosperity with ecological health — building infrastructure that replenishes rather than depletes.</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>PM2.5 annual mean concentration</li>
- <li>NO2 annual mean concentration</li>
- <li>Green space per capita (m²)</li>
- <li>Renewable energy share</li>
- <li>Climate risk exposure index</li>
- <li>Environmental technology patents per 100k pop</li>
- <li>Recycling and waste diversion rate</li>
- <li>Years of life lost due to air pollution</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> Clean air, high green infrastructure, renewable energy transition underway, active ecological restoration</li>
- <li><strong>Weak:</strong> High pollution exposure, climate vulnerability, low green investment, ecological deficit accumulating</li>
- <li><strong>The hidden risk:</strong> Regenerative weakness has the longest compounding time of any pillar — damage accumulates invisibly for decades before appearing in outcome data.</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">The Regenerative pillar makes visible the cost of short-termism in environmental decisions. Air pollution's impact on life expectancy, productivity, and health system costs is fully calculable — but rarely included in the political cost-benefit of industrial or transport decisions. This pillar makes those long-term costs legible.</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Regenerative pillar combines stock measures (current environmental quality) with flow measures (investment in restoration). For researchers studying urban sustainability, the CII approach challenges the common conflation of carbon reduction with regeneration — they are related but distinct, and the distinction matters for policy design.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your city or research context, which environmental risk is currently being under-measured — meaning its future cost to health, productivity, or resilience is not yet reflected in planning or investment decisions?</p></div>
- <div class="p-signal" style="background:var(--p4-pale);border:1px solid #F0997B"><p class="p-signal-label" style="color:var(--p4)">The key insight</p><p class="p-signal-text" style="color:var(--p4-dark)">The difference between mitigation and regeneration is the difference between slowing decline and building capacity. Cities that only mitigate are managing the past. Cities that regenerate are investing in the future. The CII measures both — and penalises the conflation of the two.</p></div>
- </div>
-
- <!-- PANEL 5: CONNECTED -->
- <div class="pillar-panel" id="panel5">
- <div class="p-header p5-hd">
- <p class="ph-num">Pillar 05</p>
- <p class="ph-name">Connected intelligence</p>
- <p class="ph-question">How openly does the city link to the world?</p>
- <p class="ph-desc">The Connected pillar captures openness, mobility, and global integration — physically, digitally, socially, and intellectually. It includes connectivity infrastructure, international networks, data openness, mobility patterns, cultural exchange, migration flows, and cross-border collaborations. Cities that perform well here are positioned as hubs within wider systems — able to attract ideas, talent, partnerships, and opportunities from beyond their borders.</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>Average fixed broadband speed</li>
- <li>5G coverage (%)</li>
- <li>Air connectivity index</li>
- <li>Airport passenger volume per capita</li>
- <li>Foreign-born population share</li>
- <li>International student share</li>
- <li>Open data portal maturity</li>
- <li>Cross-border research collaboration rate</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> High physical and digital connectivity, diverse populations, active international networks, open data infrastructure</li>
- <li><strong>Weak:</strong> Infrastructure gaps, homogeneous populations, low international linkage, closed data governance</li>
- <li><strong>The hidden risk:</strong> Connectivity disconnected from integration produces inequality — high-speed internet in neighbourhoods without digital literacy creates a two-tier city.</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">The Connected pillar challenges the assumption that infrastructure investment equals connectivity. A city can have world-class broadband infrastructure serving only part of its population, or excellent air links used by only a fraction of its workforce. Ask not just "are we connected?" but "who is connected — and to what?"</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Connected pillar raises important questions about the relationship between openness and resilience. Highly connected cities are more exposed to global shocks. The CII does not resolve this tension — it makes it measurable. For researchers studying urban resilience, this pillar is one of the most analytically generative in the framework.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your city or research context, where is connectivity producing inclusion — and where is it producing a new form of exclusion? Who is being connected, and who is being left behind?</p></div>
- <div class="p-signal" style="background:var(--p5-pale);border:1px solid #EF9F27"><p class="p-signal-label" style="color:var(--p5)">The key insight</p><p class="p-signal-text" style="color:var(--p5-dark)">Connection without inclusion is infrastructure for the already advantaged. The Connected pillar is most meaningful when read alongside the Foundational pillar: a city's connectivity score tells you how open it is; its Foundational score tells you who can actually access that openness.</p></div>
- </div>
-
- <!-- PANEL 6: HEALTHY SOCIETY -->
- <div class="pillar-panel" id="panel6">
- <div class="p-header p6-hd">
- <p class="ph-num">Pillar 06</p>
- <p class="ph-name">Healthy society intelligence</p>
- <p class="ph-question">Are people actually living well?</p>
- <p class="ph-desc">The Healthy Society pillar holds all others accountable. It measures a city's ability to support long, flourishing lives — health outcomes, system performance, environmental health risks, access to care, mental and emotional wellbeing, and health investment. High performance reflects a city that protects life, reduces preventable suffering, and invests in the conditions that allow communities to thrive. It is, ultimately, the pillar that asks: what is all of this for?</p>
- </div>
- <div class="p-body">
- <div class="p-card">
- <p class="p-card-label">Example indicators (25 total)</p>
- <ul class="indicator-list">
- <li>Life expectancy at birth</li>
- <li>Standardised cancer death rate</li>
- <li>Standardised heart disease death rate</li>
- <li>Health expenditure per capita (PPP)</li>
- <li>Avoidable mortality rate</li>
- <li>Mental health service access rate</li>
- <li>Healthy life years at birth</li>
- <li>Environmental health risk composite</li>
- </ul>
- </div>
- <div class="p-card">
- <p class="p-card-label">What strong vs. weak performance means</p>
- <ul class="indicator-list">
- <li><strong>Strong:</strong> Long healthy lives, accessible care, low avoidable mortality, strong mental health infrastructure, low environmental health burden</li>
- <li><strong>Weak:</strong> Preventable deaths, healthcare access gaps, mental health crises without system response, health inequalities across districts</li>
- <li><strong>The hidden risk:</strong> High GDP can coexist with declining healthy life expectancy — the Healthy Society pillar makes that contradiction visible.</li>
- </ul>
- </div>
- </div>
- <div class="p-aud-grid">
- <div class="p-aud pm"><p class="p-aud-label">For policymakers</p><p class="p-aud-text">Healthy Society performance is shaped by decisions made in every other domain — transport, housing, green space, education, economic policy. A policymaker with authority over transport is making health decisions. This pillar is the argument for systemic thinking in every policy domain, not just health.</p></div>
- <div class="p-aud rs"><p class="p-aud-label">For researchers</p><p class="p-aud-text">The Healthy Society pillar integrates biological outcomes with social determinants — making it one of the most complex pillars to study at city scale. For researchers, it raises the methodological question of attribution: when life expectancy improves, which urban policy decisions contributed most? The CII provides the comparative framework for beginning to answer that question.</p></div>
- </div>
- <div class="p-diagnostic"><p class="p-diag-label">Diagnostic question</p><p class="p-diag-q">In your city or research context, which health outcome — physical, mental, or environmental — is most clearly being shaped by decisions made outside the health sector? What would it take to make that connection visible to the people making those decisions?</p></div>
- <div class="p-signal" style="background:var(--p6-pale);border:1px solid #ED93B1"><p class="p-signal-label" style="color:var(--p6)">The key insight</p><p class="p-signal-text" style="color:var(--p6-dark)">The Healthy Society pillar is the CII's ultimate accountability measure. A city that scores highly on innovation, connectivity, and integration — but whose residents are not living healthier, longer, more flourishing lives — has optimised for the wrong outcomes. Health is not a sector. It is the result.</p></div>
- </div>
-
- <div class="conn-note">
- <p class="conn-label">Connecting to Section 5</p>
- <p class="conn-text">In Section 5, you will use this pillar framework to diagnose your own city or policy area — identifying which pillar is the binding constraint on the outcomes you care most about, and where the highest-leverage intervention lies. The depth of your engagement with each pillar here will directly determine the quality of your diagnostic work there.</p>
- </div>
+  <p class="privacy">Nothing you click here is sent anywhere. Figures are European averages from the City Intelligence Index, version 1 (2020 and 2024), as published on fatimebarbara.vision. No individual city is shown.</p>
 </div>
-<script>
-function show(n){
- for(var i=1;i<=6;i++){
- document.getElementById('panel'+i).classList.remove('visible');
- document.querySelectorAll('.pnav-btn')[i-1].classList.remove('active');
- }
- document.getElementById('panel'+n).classList.add('visible');
- document.querySelectorAll('.pnav-btn')[n-1].classList.add('active');
-}
-</script>
 
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const P=[
+ {n:'Foundational',q:'Can people take part?',c:'#185FA5',pale:'#E6EFF8',a20:54.2,a24:60.7,imp:82,
+  reads:'Education and skills · digital access · work · living conditions · trust and civic participation',
+  story:'The largest gain of any pillar, carried mostly by getting people online.',
+  up:['Internet use','Faster connections','Fewer people who have never been online'],
+  down:['Trust in the police','The sense of freedom over one’s own life','Turnout in European elections'],
+  note:'Access rose while trust slipped, both inside the same pillar.',
+  dq:'In your city, did more people get online, or did more people take part?',
+  roles:{policy:'Before you present a Foundational gain as inclusion, check whether it came from access or from taking part. They moved in opposite directions across Europe.',research:'Read the access items apart from the trust and turnout items. Pooled together, they cancel part of each other out.'}},
+ {n:'Innovator',q:'Can the city create knowledge and put it to use?',c:'#534AB7',pale:'#EEEDFE',a20:34.1,a24:35.3,imp:58,
+  reads:'Research investment · scientific output · knowledge jobs · new firms',
+  story:'The pillar that starts lowest and moved least. One city in five went backwards.',
+  up:['Small gains in most cities'],
+  down:['One city in five went backwards'],
+  note:'Research capacity takes decades to build, far longer than a budget cycle.',
+  dq:'Which part of your innovation strategy will still be running in ten years?',
+  roles:{policy:'Plan this pillar in decades. Within one term, judge progress by early signs such as new firms and knowledge jobs.',research:'Four years is short for this pillar. Before you read a small change as a trend, check the margin of uncertainty.'}},
+ {n:'Integrator',q:'Do the city’s systems work together?',c:'#3B6D11',pale:'#EAF3DE',a20:60.0,a24:59.9,imp:38,
+  reads:'Quality of government · public safety · coordination · open procurement',
+  story:'The only pillar that did not move on average. About as many cities slipped as improved.',
+  up:['Safer streets'],
+  down:['Less competitive public procurement'],
+  note:'Two real changes, pulling in opposite directions, add up to “no change”.',
+  dq:'Which part of coordination moved in your city: safety on the street or competition for public contracts?',
+  roles:{policy:'When this pillar holds steady, ask what rose and what fell inside it before you report stability to your council.',research:'Report the indicators that drive a pillar change. Here a net change of zero is two opposite movements.'}},
+ {n:'Regenerative',q:'Is the city restoring as well as consuming?',c:'#D85A30',pale:'#FAECE7',a20:55.5,a24:58.1,imp:66,
+  reads:'Air quality · emissions · land use · climate resilience',
+  story:'Two in three cities improved, and strong and weak cities gained about equally.',
+  up:['Cleaner air: nitrogen dioxide and fine particles fell in the typical city','Greener land seen from satellites'],
+  down:['More residents name the car as their main way of getting around'],
+  note:'Cars became cleaner and more numerous at the same time. For 2020 the index uses 2019 air data, so the cleaner air is no lockdown effect.',
+  dq:'If your air got cleaner, did the way people travel change with it?',
+  roles:{policy:'Pair an air-quality gain with a plan for how people travel. The habits behind the next decade of emissions moved the other way.',research:'Satellite greenness changes with the weather of each year. Read several years before you attribute a rise to planting.'}},
+ {n:'Connected',q:'How openly does it link to the world?',c:'#BA7517',pale:'#FAEEDA',a20:37.5,a24:41.6,imp:87,
+  reads:'International networks · diversity · digital infrastructure · mobility',
+  story:'The highest share of cities improving: almost nine in ten.',
+  up:['Faster connections','More people online'],
+  down:['About one city in eight did not improve'],
+  note:'Much of the gain reflects a lasting shift after the pandemic, shared across Europe.',
+  dq:'Did your city rise faster than its country, or with it?',
+  roles:{policy:'Before you credit a Connected gain to a local policy, check whether your country rose as much.',research:'Separate the common European shift from each city’s own movement. Compare a city’s change with its country’s.'}},
+ {n:'Healthy Society',q:'Are people living well?',c:'#993556',pale:'#FBEAF0',a20:62.8,a24:64.4,imp:58,
+  reads:'Life expectancy · avoidable deaths · access to care · well-being',
+  story:'A small rise on average, with two movements underneath it.',
+  up:['Life expectancy','Fewer deaths from cancers, including those screening can find early'],
+  down:['Residents who have someone to talk to','Life satisfaction'],
+  note:'The wellbeing figures come from a survey of residents in a smaller set of cities. In most of them, both fell between the two survey waves.',
+  dq:'In your city, which moved first: how long people live or how well they feel?',
+  roles:{policy:'Death rates change over decades and wellbeing within a few years. Watch wellbeing as the early warning.',research:'Mortality and survey items run on different clocks. Read them separately inside the pillar.'}}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s3_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={tab:0,seen:[0]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function overview(){
+  const W=640,row=40,top=24,H=top+row*6+26,x0=150,x1=560,sc=v=>x0+(v-30)/(70-30)*(x1-x0);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="European average per pillar, 2020 and 2024">`;
+  [30,40,50,60,70].forEach(v=>{s+=`<line x1="${sc(v)}" y1="${top-8}" x2="${sc(v)}" y2="${H-22}" stroke="#e6e0d3"/><text x="${sc(v)}" y="${H-6}" font-family="Work Sans,Arial" font-size="11" fill="#5a6860" text-anchor="middle">${v}</text>`});
+  s+=`<text x="${W-4}" y="${top-10}" font-family="Work Sans,Arial" font-size="10" fill="#5a6860" text-anchor="end">IMPROVED</text>`;
+  P.forEach((p,i)=>{const y=top+i*row+row/2,on=S.tab===i;
+    s+=`<g data-p="${i}" style="cursor:pointer"><rect x="0" y="${y-row/2+2}" width="${W}" height="${row-4}" rx="4" fill="${on?p.pale:'transparent'}"/>
+    <text x="10" y="${y+4}" font-family="Work Sans,Arial" font-size="13" font-weight="${on?600:500}" fill="${on?p.c:'#0e3b2c'}">${p.n}</text>
+    <line x1="${sc(p.a20)}" y1="${y}" x2="${sc(p.a24)}" y2="${y}" stroke="${p.c}" stroke-width="3" stroke-opacity=".5"/>
+    <circle cx="${sc(p.a20)}" cy="${y}" r="6" fill="#cfc6b3"/><circle cx="${sc(p.a24)}" cy="${y}" r="7" fill="${p.c}"/>
+    <text x="${sc(Math.max(p.a20,p.a24))+12}" y="${y+4}" font-family="Work Sans,Arial" font-size="11.5" fill="#5a6860">${(p.a24-p.a20>=0?'+':'−')+Math.abs(p.a24-p.a20).toFixed(1)}</text>
+    <text x="${W-4}" y="${y+4}" font-family="Fraunces,Georgia" font-size="15" fill="#0e3b2c" text-anchor="end">${p.imp}%</text></g>`});
+  $('#ov').innerHTML=s+'</svg>';
+  $$('#ov [data-p]').forEach(g=>g.onclick=()=>go(+g.dataset.p));
+}
+function panel(){
+  const p=P[S.tab];
+  document.documentElement.style.setProperty('--pc',p.c);document.documentElement.style.setProperty('--pc-pale',p.pale);
+  $('#panel').innerHTML=`<h2>${esc(p.n)}<span class="small muted" style="font:400 18px var(--serif);display:block;color:${p.c}">${esc(p.q)}</span></h2>
+  <p class="small muted" style="margin:10px 0 0">What it reads</p><p class="reads">${esc(p.reads)}</p>
+  <div class="europe">
+    <div class="stat"><b>${p.a20.toFixed(1)} → ${p.a24.toFixed(1)}</b><span>European average, 2020 → 2024</span></div>
+    <div class="stat"><b>${(p.a24-p.a20>=0?'+':'−')+Math.abs(p.a24-p.a20).toFixed(1)}</b><span>points on the 0 to 100 scale</span></div>
+    <div class="stat"><b>${p.imp}%</b><span>of cities improved by more than one point</span></div>
+  </div>
+  <p style="margin:14px 0 0"><b>${esc(p.story)}</b></p>
+  <div class="moved"><div class="mv up"><h3>What rose inside</h3><ul>${p.up.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="mv down"><h3>What fell inside</h3><ul>${p.down.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <p class="small muted" style="margin-top:10px">${esc(p.note)}</p>
+  <div class="dq"><small>Diagnostic question</small>${esc(p.dq)}</div>
+  <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(p.roles[role])}</div>`;
+}
+function draw(){
+  $('#tabs').innerHTML=P.map((p,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" class="${S.seen.includes(i)?'seen':''}" data-tab="${i}" style="${S.tab===i?'color:'+p.c+';border-bottom-color:'+p.c:''}"><i style="${S.tab===i?'background:'+p.c:''}">${i+1}</i>${p.n}</button>`).join('');
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go(+b.dataset.tab));
+  $('#prev').style.visibility=S.tab===0?'hidden':'visible';
+  $('#next').textContent=S.tab===P.length-1?'Back to Foundational':'Next: '+P[S.tab+1].n;
+  overview();panel();
+  const left=P.length-S.seen.length;
+  $('#bridge').textContent=left?`From video 3_2: a steady number can hide two changes. Here you look inside all six pillars. ${left} still to open.`:'You have opened all six pillars. Which one hid the most behind its average?';
+}
+function go(i){S.tab=i;if(!S.seen.includes(i))S.seen.push(i);save();draw()}
+$('#prev').onclick=()=>go(Math.max(0,S.tab-1));
+$('#next').onclick=()=>go(S.tab===P.length-1?0:S.tab+1);
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

@@ -1,280 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 · — Reading a CII Profile</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 · Reading a CII Profile · City Intelligence Mastercourse</title>
 <style>
- :root{
- --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
- --p1:#185FA5;--p1-pale:#E6F1FB;--p2:#534AB7;--p2-pale:#EEEDFE;
- --p3:#3B6D11;--p3-pale:#EAF3DE;--p4:#D85A30;--p4-pale:#FAECE7;
- --p5:#BA7517;--p5-pale:#FAEEDA;--p6:#993556;--p6-pale:#FBEAF0;
- --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
- --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
- --radius:10px;--radius-sm:6px;
- --warn:#9a3a1a;--warn-pale:#fbefe9;
- }
- *{box-sizing:border-box;margin:0;padding:0}
- body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
- .page{max-width:780px;margin:0 auto;padding:48px 24px 80px}
- .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
- .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
- .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:600px;margin-bottom:32px}
- .sec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:28px 0 14px;display:flex;align-items:center;gap:10px}
- .sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
- .divider{border:none;border-top:1px solid var(--border-light);margin:32px 0}
- .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
 
- /* Profile display */
- .profile-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
- .prof-tab{border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s}
- .prof-tab.active{background:var(--teal-pale);color:var(--teal-dark);border-color:var(--teal-light);font-weight:600}
- .profile-panel{display:none}
- .profile-panel.visible{display:block}
-
- .city-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
- .city-name{font-size:22px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--text)}
- .city-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--teal-pale);color:var(--teal-dark);margin-top:4px}
- .composite-score{text-align:right}
- .cs-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
- .cs-num{font-size:32px;font-weight:700;color:var(--teal)}
- .cs-sub{font-size:12px;color:var(--text-muted)}
-
- /* Bar chart */
- .pillar-bars{margin-bottom:24px}
- .bar-row{display:grid;grid-template-columns:140px 1fr 50px;align-items:center;gap:10px;margin-bottom:10px}
- .bar-name{font-size:12px;font-weight:600;color:var(--text)}
- .bar-outer{height:12px;background:var(--border-light);border-radius:6px;overflow:hidden;position:relative}
- .bar-fill{height:100%;border-radius:6px;transition:width .8s ease}
- .bar-val{font-size:12px;font-weight:700;text-align:right}
-
- /* Interpretation blocks */
- .interp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
- .interp-card{border-radius:var(--radius);padding:16px}
- .interp-card.strength{background:var(--teal-faint);border:1px solid var(--teal-pale)}
- .interp-card.tension{background:var(--warn-pale);border:1px solid #efc9b8}
- .interp-card.hidden{background:var(--p5-pale);border:1px solid #EF9F27}
- .interp-card.question{background:var(--p2-pale);border:1px solid #AFA9EC}
- .ic-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
- .interp-card.strength .ic-label{color:var(--teal-mid)}
- .interp-card.tension .ic-label{color:var(--warn)}
- .interp-card.hidden .ic-label{color:var(--p5)}
- .interp-card.question .ic-label{color:var(--p2)}
- .ic-text{font-size:13px;line-height:1.6;color:var(--text-mid)}
-
- /* Reading rules */
- .rule-list{margin-bottom:28px}
- .rule-item{border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
- .rule-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
- .rule-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
- .r-teal{background:var(--teal-pale);color:var(--teal-dark)}
- .r-warn{background:var(--warn-pale);color:var(--warn)}
- .rule-title{font-size:14px;font-weight:600;color:var(--text)}
- .rule-text{font-size:13px;color:var(--text-muted);line-height:1.65;padding-left:40px}
-
- /* Misreadings */
- .misread-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
- .mr-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
- .mr-wrong{font-size:13px;color:var(--warn);margin-bottom:8px;padding:8px 12px;background:var(--warn-pale);border-radius:var(--radius-sm);font-style:italic}
- .mr-right{font-size:13px;color:var(--teal-dark);padding:8px 12px;background:var(--teal-faint);border-radius:var(--radius-sm)}
- .mr-label{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
- .mr-wrong .mr-label{color:var(--warn)}
- .mr-right .mr-label{color:var(--teal-mid)}
-
- @media(max-width:560px){
- .interp-grid,.misread-grid{grid-template-columns:1fr}
- .bar-row{grid-template-columns:100px 1fr 44px}
- }
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Reading a profile ==== */
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.city{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.city b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.city span{font-size:13px;color:var(--muted)}
+.city[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.city:focus-visible{outline:3px solid var(--p5)}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.overall{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.overall b{font:500 20px var(--serif);color:var(--teal-dark)}
+.step{border-top:1px solid var(--line);padding:18px 0 4px}
+.step:first-of-type{border-top:0;padding-top:4px}
+.step h3{display:flex;gap:10px;align-items:center}
+.step h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--teal-dark);color:#fff;font:600 13px/26px var(--sans);text-align:center;flex:0 0 26px}
+.step.done h3 i{background:var(--copper)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:8px 12px;cursor:pointer;color:var(--teal-dark)}
+.pick[disabled]{cursor:default}
+.pick.right{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.pick.wrong{background:#fbf1ea;border-color:var(--copper);color:var(--copper)}
+.ans{background:var(--teal-faint);border-radius:4px;padding:12px 14px;font-size:15px;margin-top:6px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:680px){.cities{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
- <div class="bm-label">Inside the city intelligence index · Reading a CII profile — analytical tool</div>
- <h1 class="bm-title">Reading a CII profile: what the numbers reveal — and conceal</h1>
- <p class="bm-sub">An index score is a signal, not an explanation. This material teaches you how to read a CII profile intelligently — including what to look for beyond the composite score, how to identify hidden tensions, and how to avoid the most common misreadings.</p>
- <div class="intro-note">These profiles are illustrative — designed to demonstrate the analytical logic of the CII, not to represent any city's actual scores. In Section 5, you will work with real data. Here, focus on the method of reading, not the numbers themselves.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 4 · Bonus Material 2</div>
+  <h1>Reading a CII Profile<span class="pq">Shape, direction, the surprise and the open question</span></h1>
+  <p class="lede">Three real profiles from the City Intelligence Index, shown without names. Read each one in four steps. At the end you have a short reading note to copy into your own work.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge">From video 3_1: City C is the city that opened the video. Above average almost everywhere, with two pillars heading down.</div>
 
- <div class="sec-label">Three illustrative city profiles — select to explore</div>
+  <section class="card">
+    <h2>Choose a city</h2>
+    <div class="cities" id="cities"></div>
+  </section>
 
- <div class="profile-tabs">
- <button class="prof-tab active" onclick="showProfile(0)">City A — The apparent leader</button>
- <button class="prof-tab" onclick="showProfile(1)">City B — The hidden vulnerability</button>
- <button class="prof-tab" onclick="showProfile(2)">City C — The underestimated city</button>
- </div>
+  <section class="card chart">
+    <h2 id="ctitle"></h2>
+    <p class="small muted" id="csub" style="margin:0 0 10px"></p>
+    <div id="chart"></div>
+    <div class="legend"><span><i style="background:#cfc6b3"></i>2020</span><span><i style="background:#0e3b2c"></i>2024</span><span><i style="background:transparent;border-top:2px dashed #b04522;height:0;border-radius:0"></i>European average, 2024</span></div>
+    <div class="overall" id="overall"></div>
+  </section>
 
- <!-- PROFILE A -->
- <div class="profile-panel visible" id="prof0">
- <div class="city-header">
- <div><p class="city-name">City A</p><span class="city-tag">The apparent leader</span></div>
- <div class="composite-score"><p class="cs-label">CII composite</p><p class="cs-num">0.74</p><p class="cs-sub">Highest in the comparison group</p></div>
- </div>
- <div class="pillar-bars">
- <div class="bar-row"><span class="bar-name">Foundational</span><div class="bar-outer"><div class="bar-fill" style="width:82%;background:var(--p1)"></div></div><span class="bar-val" style="color:var(--p1)">0.82</span></div>
- <div class="bar-row"><span class="bar-name">Innovator</span><div class="bar-outer"><div class="bar-fill" style="width:88%;background:var(--p2)"></div></div><span class="bar-val" style="color:var(--p2)">0.88</span></div>
- <div class="bar-row"><span class="bar-name">Integrator</span><div class="bar-outer"><div class="bar-fill" style="width:76%;background:var(--p3)"></div></div><span class="bar-val" style="color:var(--p3)">0.76</span></div>
- <div class="bar-row"><span class="bar-name">Regenerative</span><div class="bar-outer"><div class="bar-fill" style="width:71%;background:var(--p4)"></div></div><span class="bar-val" style="color:var(--p4)">0.71</span></div>
- <div class="bar-row"><span class="bar-name">Connected</span><div class="bar-outer"><div class="bar-fill" style="width:85%;background:var(--p5)"></div></div><span class="bar-val" style="color:var(--p5)">0.85</span></div>
- <div class="bar-row"><span class="bar-name">Healthy Society</span><div class="bar-outer"><div class="bar-fill" style="width:44%;background:var(--p6)"></div></div><span class="bar-val" style="color:var(--p6)">0.44</span></div>
- </div>
- <div class="interp-grid">
- <div class="interp-card strength"><p class="ic-label">What the profile reveals</p><p class="ic-text">City A leads on innovation, connectivity, and foundational capacity. It has the infrastructure for a high-performing knowledge economy. A composite score of 0.74 would make it appear the strongest city in most traditional rankings.</p></div>
- <div class="interp-card tension"><p class="ic-label">The critical tension</p><p class="ic-text">A Healthy Society score of 0.44 — by far the lowest pillar — in a city that leads on innovation and connectivity signals a profound structural disconnect. Economic and knowledge performance is not translating into population health and wellbeing.</p></div>
- <div class="interp-card hidden"><p class="ic-label">What the composite score hides</p><p class="ic-text">The composite of 0.74 is mathematically propped up by strong scores in five pillars. A traditional ranking would celebrate this city. The CII reveals that its residents are not living well — despite the headline performance.</p></div>
- <div class="interp-card question"><p class="ic-label">The question this profile opens</p><p class="ic-text">Why is strong innovation and connectivity producing poor health outcomes? Is it inequality — strong performance concentrated in elite populations? Is it environmental — high innovation activity generating health externalities? The CII opens the question. It does not answer it.</p></div>
- </div>
- <p style="font-size:13px;color:var(--text-muted);line-height:1.65;background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px"><strong style="color:var(--text)">The reading rule this profile teaches:</strong> Never read the composite score before reading the pillar profile. A high composite can mask a critical pillar failure. Always ask: which pillar is furthest from the average — and why?</p>
- </div>
+  <section class="card" id="steps"></section>
 
- <!-- PROFILE B -->
- <div class="profile-panel" id="prof1">
- <div class="city-header">
- <div><p class="city-name">City B</p><span class="city-tag">The hidden vulnerability</span></div>
- <div class="composite-score"><p class="cs-label">CII composite</p><p class="cs-num">0.61</p><p class="cs-sub">Middle of the comparison group</p></div>
- </div>
- <div class="pillar-bars">
- <div class="bar-row"><span class="bar-name">Foundational</span><div class="bar-outer"><div class="bar-fill" style="width:63%;background:var(--p1)"></div></div><span class="bar-val" style="color:var(--p1)">0.63</span></div>
- <div class="bar-row"><span class="bar-name">Innovator</span><div class="bar-outer"><div class="bar-fill" style="width:72%;background:var(--p2)"></div></div><span class="bar-val" style="color:var(--p2)">0.72</span></div>
- <div class="bar-row"><span class="bar-name">Integrator</span><div class="bar-outer"><div class="bar-fill" style="width:68%;background:var(--p3)"></div></div><span class="bar-val" style="color:var(--p3)">0.68</span></div>
- <div class="bar-row"><span class="bar-name">Regenerative</span><div class="bar-outer"><div class="bar-fill" style="width:65%;background:var(--p4)"></div></div><span class="bar-val" style="color:var(--p4)">0.65</span></div>
- <div class="bar-row"><span class="bar-name">Connected</span><div class="bar-outer"><div class="bar-fill" style="width:61%;background:var(--p5)"></div></div><span class="bar-val" style="color:var(--p5)">0.61</span></div>
- <div class="bar-row"><span class="bar-name">Healthy Society</span><div class="bar-outer"><div class="bar-fill" style="width:38%;background:var(--p6)"></div></div><span class="bar-val" style="color:var(--p6)">0.38</span></div>
- </div>
- <div class="interp-grid">
- <div class="interp-card strength"><p class="ic-label">What the profile reveals</p><p class="ic-text">City B looks balanced at first glance — all pillars except Healthy Society are in the 0.61–0.72 range. A composite of 0.61 places it competently in the middle. There are no dramatic high performers creating obvious questions.</p></div>
- <div class="interp-card tension"><p class="ic-label">The critical tension</p><p class="ic-text">The Healthy Society score of 0.38 is not just a low number — it is a structural warning. In a city where every other dimension is performing moderately well, a Healthy Society score this low suggests that urban outputs are systematically failing to translate into population wellbeing.</p></div>
- <div class="interp-card hidden"><p class="ic-label">What the composite score hides</p><p class="ic-text">The apparent balance of City B's profile is misleading. Moderate performance across five pillars does not compensate for critically low Healthy Society performance. The question this city must answer is not "how do we improve on average?" but "why is our Healthy Society pillar structurally decoupled from the rest?"</p></div>
- <div class="interp-card question"><p class="ic-label">The question this profile opens</p><p class="ic-text">City B's Foundational score of 0.63 suggests that the population has basic capabilities. But Healthy Society is critically low. This combination asks: are the health system, the urban environment, and the social infrastructure failing to convert foundational capabilities into actual health outcomes?</p></div>
- </div>
- <p style="font-size:13px;color:var(--text-muted);line-height:1.65;background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px"><strong style="color:var(--text)">The reading rule this profile teaches:</strong> Moderate composite scores can be the most dangerous — because they create complacency. City B's profile contains a health crisis masked by average performance. Always read the outlier pillar first, not the composite.</p>
- </div>
+  <section class="card">
+    <h2>Your reading note</h2>
+    <p class="small muted">Built from your answers. Copy it into a briefing, a paper or the next section's diagnostic template.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the note</button><button class="btn ghost" onclick="window.print()">Save as PDF</button></div>
+  </section>
 
- <!-- PROFILE C -->
- <div class="profile-panel" id="prof2">
- <div class="city-header">
- <div><p class="city-name">City C</p><span class="city-tag">The underestimated city</span></div>
- <div class="composite-score"><p class="cs-label">CII composite</p><p class="cs-num">0.58</p><p class="cs-sub">Near the bottom of the comparison group</p></div>
- </div>
- <div class="pillar-bars">
- <div class="bar-row"><span class="bar-name">Foundational</span><div class="bar-outer"><div class="bar-fill" style="width:72%;background:var(--p1)"></div></div><span class="bar-val" style="color:var(--p1)">0.72</span></div>
- <div class="bar-row"><span class="bar-name">Innovator</span><div class="bar-outer"><div class="bar-fill" style="width:41%;background:var(--p2)"></div></div><span class="bar-val" style="color:var(--p2)">0.41</span></div>
- <div class="bar-row"><span class="bar-name">Integrator</span><div class="bar-outer"><div class="bar-fill" style="width:69%;background:var(--p3)"></div></div><span class="bar-val" style="color:var(--p3)">0.69</span></div>
- <div class="bar-row"><span class="bar-name">Regenerative</span><div class="bar-outer"><div class="bar-fill" style="width:74%;background:var(--p4)"></div></div><span class="bar-val" style="color:var(--p4)">0.74</span></div>
- <div class="bar-row"><span class="bar-name">Connected</span><div class="bar-outer"><div class="bar-fill" style="width:45%;background:var(--p5)"></div></div><span class="bar-val" style="color:var(--p5)">0.45</span></div>
- <div class="bar-row"><span class="bar-name">Healthy Society</span><div class="bar-outer"><div class="bar-fill" style="width:68%;background:var(--p6)"></div></div><span class="bar-val" style="color:var(--p6)">0.68</span></div>
- </div>
- <div class="interp-grid">
- <div class="interp-card strength"><p class="ic-label">What the profile reveals</p><p class="ic-text">City C has a strong Foundational base, strong Regenerative performance, solid Integrator capacity, and a healthy Healthy Society score. Its residents have good capabilities, live in a healthy environment, and receive coherent public services. For its population, this is a liveable, functioning city.</p></div>
- <div class="interp-card tension"><p class="ic-label">The critical tension</p><p class="ic-text">Low Innovator (0.41) and Connected (0.45) scores mean the city is not generating new knowledge or linking effectively to the world. Its current strengths — foundational, regenerative, integrator — are stable but not dynamic. The city is well-run but not positioned to shape its own future.</p></div>
- <div class="interp-card hidden"><p class="ic-label">What the composite score hides</p><p class="ic-text">A composite of 0.58 places City C near the bottom of conventional rankings. A traditional index would rank it as underperforming. The CII reveals a more nuanced picture: for its residents' daily lives, it outperforms City A on the dimensions that matter most — health, environment, governance quality.</p></div>
- <div class="interp-card question"><p class="ic-label">The question this profile opens</p><p class="ic-text">City C has the social and institutional foundations for innovation — but the knowledge engine hasn't been built yet. Is this a path-dependent gap (historical underinvestment in R&D) or a structural one (no university-industry linkage)? The CII identifies the gap; the policy question is whether it is closable and at what cost.</p></div>
- </div>
- <p style="font-size:13px;color:var(--text-muted);line-height:1.65;background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px"><strong style="color:var(--text)">The reading rule this profile teaches:</strong> Composite rankings systematically undervalue cities that invest in people over performance metrics. City C's residents live better lives than City A's — but City A "wins" on the composite. Always ask: which composite are you reading, and for whom?</p>
- </div>
-
- <div class="sec-label">Five rules for reading any CII profile</div>
-
- <div class="rule-list">
- <div class="rule-item"><div class="rule-header"><span class="rule-num r-teal">1</span><p class="rule-title">Read the outlier pillar first, not the composite</p></div><p class="rule-text">The composite score averages across pillars and conceals the most important information. The pillar furthest from the average — either high or low — is where the city's most important structural story lives. Always start there.</p></div>
- <div class="rule-item"><div class="rule-header"><span class="rule-num r-teal">2</span><p class="rule-title">Look for contradictions between connected pillars</p></div><p class="rule-text">Some pillars should move together: Foundational and Healthy Society, Innovator and Connected, Integrator and Regenerative. When they diverge sharply, something structural is interrupting the expected relationship. That interruption is a diagnostic signal worth investigating.</p></div>
- <div class="rule-item"><div class="rule-header"><span class="rule-num r-teal">3</span><p class="rule-title">The score tells you where to look — not what you will find</p></div><p class="rule-text">A low Integrator score does not tell you whether the failure is in governance structure, administrative capacity, political will, or coordination architecture. It tells you the system is failing to coordinate. The explanation requires additional investigation.</p></div>
- <div class="rule-item"><div class="rule-header"><span class="rule-num r-warn">4</span><p class="rule-title">Never use the CII to rank cities — use it to understand them</p></div><p class="rule-text">The CII is designed as a diagnostic instrument, not a competition. Using composite scores to rank cities misrepresents the tool's purpose and produces the same distortions as every other ranking system. The question is not "which city is best?" but "what does each city's profile reveal about its structural capacity?"</p></div>
- <div class="rule-item"><div class="rule-header"><span class="rule-num r-warn">5</span><p class="rule-title">Ask whose experience the score reflects</p></div><p class="rule-text">A city-level composite can mask profound within-city inequality. A Healthy Society score of 0.70 may reflect average health outcomes that conceal a 10-year life expectancy gap between wealthy and peripheral districts. Always ask: who in the city does this score represent — and who does it not?</p></div>
- </div>
-
- <div class="sec-label">Common misreadings — and what to say instead</div>
- <div class="misread-grid">
- <div class="mr-card">
- <div class="mr-wrong"><p class="mr-label">Misreading</p>"City X has a higher CII score, so it's a better city."</div>
- <div class="mr-right"><p class="mr-label">Accurate reading</p>"City X has a higher composite score. The pillar breakdown tells us which structural capacities are driving that score — and whether it is translating into residents' quality of life."</div>
- </div>
- <div class="mr-card">
- <div class="mr-wrong"><p class="mr-label">Misreading</p>"Our low Innovator score means we need to invest more in R&D."</div>
- <div class="mr-right"><p class="mr-label">Accurate reading</p>"Our low Innovator score signals that our knowledge creation and/or translation capacity is weak. Understanding which indicators drive the score tells us whether the problem is in generation, translation, or both."</div>
- </div>
- <div class="mr-card">
- <div class="mr-wrong"><p class="mr-label">Misreading</p>"Our Healthy Society score improved — our health policies are working."</div>
- <div class="mr-right"><p class="mr-label">Accurate reading</p>"Our Healthy Society score improved. Healthy Society outcomes are shaped by decisions in every domain — transport, housing, education, environmental policy. Attribution requires additional analysis beyond the CII score."</div>
- </div>
- <div class="mr-card">
- <div class="mr-wrong"><p class="mr-label">Misreading</p>"We score similarly to Copenhagen, so we face similar challenges."</div>
- <div class="mr-right"><p class="mr-label">Accurate reading</p>"Similar composite scores can reflect entirely different pillar profiles. The diagnostic value of the CII is in understanding how each city's structural configuration produces its outcomes — not in assuming similar scores mean similar situations."</div>
- </div>
- </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. The three profiles are real cities from the City Intelligence Index, version 1, shown without names as on fatimebarbara.vision. City names and full results will be published with the book.</p>
 </div>
-<script>
-function showProfile(n){
- document.querySelectorAll('.profile-panel').forEach(function(p){p.classList.remove('visible')});
- document.querySelectorAll('.prof-tab').forEach(function(t){t.classList.remove('active')});
- document.getElementById('prof'+n).classList.add('visible');
- document.querySelectorAll('.prof-tab')[n].classList.add('active');
-}
-</script>
 
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const COL=['#185FA5','#534AB7','#3B6D11','#D85A30','#BA7517','#993556'];
+const EU=[60.7,35.3,59.9,58.1,41.6,64.4];
+const X=[
+ {k:'City A',t:'Capital metropolis',r:'Central Europe',h:'A strong base with a weak social core.',
+  s24:[74.5,46.4,62.8,58.4,50.9,42.0],s20:[63.1,49.7,58.8,52.2,48.1,37.7],o:[55.8,51.6],
+  shape:'Healthy Society sits 22 points below the European average while Foundational and Innovator sit well above it. Economic and digital strength is not reaching how people live.',
+  dir:'Foundational rose by 11 points, the largest move. Innovator is the only pillar that fell.',
+  open:{policy:'Why are digital access and skills rising fast while health, wellbeing and access to care stay far behind? Which service would show it first?',research:'Does the Healthy Society gap follow the city’s age structure, its access to care or its wellbeing items? Which indicator inside the pillar drives it?'}},
+ {k:'City B',t:'Industrial, ageing metro',r:'Eastern Europe',h:'A fast climber from a low base.',
+  s24:[49.7,19.5,48.4,57.9,41.7,40.5],s20:[38.6,17.7,44.3,58.9,33.3,37.4],o:[43.0,38.4],
+  shape:'Below the European average on most pillars, with Healthy Society 24 points behind and Innovator among the lowest in Europe. Regenerative is the one pillar at the European level.',
+  dir:'Foundational rose by 11 points and Connected by 8. Innovator barely moved, and Regenerative slipped by one point.',
+  open:{policy:'Digital gains carried this city a long way. What will carry it further once access is in place? Who in the city owns that question?',research:'How much of the rise is a national catching-up that every city in the country shared? Compare the city’s change with its country’s before attributing it.'}},
+ {k:'City C',t:'Dense, prosperous metro',r:'Western Europe',h:'High scores with two pillars heading down.',
+  s24:[67.9,41.7,68.7,72.9,46.0,61.4],s20:[65.3,40.8,73.9,68.7,45.6,66.4],o:[59.8,60.1],
+  shape:'Above the European average on five pillars, furthest ahead on Regenerative. Healthy Society is the only pillar below it, by three points.',
+  dir:'Integrator fell by about five points and Healthy Society by five. The overall index barely moved, so the average hides both falls.',
+  open:{policy:'What changed in how the city’s institutions work together since 2020, and could it be reaching residents’ wellbeing already?',research:'Are the falls in Integrator and Healthy Society linked, or two separate stories? Which indicators inside each pillar moved?'}}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s3_bm2',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={c:2,a:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const A=()=>{S.a[S.c]=S.a[S.c]||{};return S.a[S.c]};
+const sgn=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+function far(x){let b=0;x.s24.forEach((v,i)=>{if(Math.abs(v-EU[i])>Math.abs(x.s24[b]-EU[b]))b=i});return b}
+function moved(x){let b=0;x.s24.forEach((v,i)=>{if(Math.abs(v-x.s20[i])>Math.abs(x.s24[b]-x.s20[b]))b=i});return b}
+
+function chart(x){
+  const W=640,H=270,x0=40,y0=226,hmax=200,bw=(W-x0-10)/6,sc=v=>y0-v/100*hmax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.k)}: pillar scores 2020 and 2024 against the European average">`;
+  [0,25,50,75,100].forEach(v=>{s+=`<line x1="${x0}" y1="${sc(v)}" x2="${W-6}" y2="${sc(v)}" stroke="#efe9dc"/><text x="${x0-8}" y="${sc(v)+4}" font-family="Work Sans,Arial" font-size="10.5" fill="#5a6860" text-anchor="end">${v}</text>`});
+  x.s24.forEach((v,i)=>{const cx=x0+bw*i+bw/2,w=bw*.28;
+    s+=`<rect x="${cx-w-2}" y="${sc(x.s20[i])}" width="${w}" height="${y0-sc(x.s20[i])}" fill="#cfc6b3" rx="2"/>
+    <rect x="${cx+2}" y="${sc(v)}" width="${w}" height="${y0-sc(v)}" fill="${COL[i]}" rx="2"/>
+    <line x1="${cx-w-8}" x2="${cx+w+8}" y1="${sc(EU[i])}" y2="${sc(EU[i])}" stroke="#b04522" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="${cx+2+w/2}" y="${Math.min(sc(v),sc(EU[i]))-6}" font-family="Work Sans,Arial" font-size="11" font-weight="600" fill="${COL[i]}" text-anchor="middle">${v.toFixed(0)}</text>
+    <text x="${cx}" y="${y0+16}" font-family="Work Sans,Arial" font-size="11" fill="#0e3b2c" text-anchor="middle">${N[i].replace('Healthy Society','Healthy Soc.')}</text>
+    <text x="${cx}" y="${y0+31}" font-family="Work Sans,Arial" font-size="10.5" fill="${v-x.s20[i]>=0?'#3B6D11':'#9a3a1a'}" text-anchor="middle">${sgn(v-x.s20[i])}</text>`});
+  return s+'</svg>';
+}
+function pickStep(no,key,title,prompt,correct,reveal){
+  const a=A(),got=a[key];
+  return `<div class="step ${got!=null?'done':''}"><h3><i>${no}</i>${title}</h3><p class="small" style="margin:0">${prompt}</p>
+  <div class="picks">${N.map((n,i)=>`<button type="button" class="pick ${got!=null?(i===correct?'right':(i===got?'wrong':'')):''}" data-k="${key}" data-i="${i}" ${got!=null?'disabled':''}>${n}</button>`).join('')}</div>
+  ${got!=null?`<div class="ans">${got===correct?'<b>Yes.</b> ':'<b>Look again: '+N[correct]+'.</b> '}${esc(reveal)}</div>`:''}</div>`;
+}
+function steps(){
+  const x=X[S.c],a=A(),f=far(x),m=moved(x);
+  let h=`<h2>Read ${esc(x.k)} in four steps</h2>`;
+  h+=pickStep(1,'shape','Read the shape','Which pillar sits furthest from the European average in 2024?',f,x.shape);
+  h+=pickStep(2,'dir','Read the direction','Which pillar moved most between 2020 and 2024?',m,x.dir);
+  h+=`<div class="step ${a.surp?'done':''}"><h3><i>3</i>Open the pillar that surprised you</h3><p class="small" style="margin:0">Which pillar would you open first in the CII Pillars Explorer, and why?</p>
+   <div class="picks">${N.map((n,i)=>`<button type="button" class="pick ${a.surp===i?'right':''}" data-s="${i}">${n}</button>`).join('')}</div>
+   <textarea id="why" placeholder="It surprised me because…">${esc(a.why||'')}</textarea></div>`;
+  h+=`<div class="step ${(a.q||'').trim().length>20?'done':''}"><h3><i>4</i>Write the question the data leaves open</h3><p class="small" style="margin:0 0 8px">The index shows where to look. People who know the city tell you what you will find there. What would you ask them?</p>
+   <textarea id="q" placeholder="My question for the people who know this city…">${esc(a.q||'')}</textarea>
+   <div class="rl"><strong>${ROLES[role]}, one possible question:</strong> ${esc(x.open[role])}</div></div>`;
+  $('#steps').innerHTML=h;
+  $$('[data-k]').forEach(b=>b.onclick=()=>{A()[b.dataset.k]=+b.dataset.i;save();render()});
+  $$('[data-s]').forEach(b=>b.onclick=()=>{A().surp=+b.dataset.s;save();render()});
+  $('#why').oninput=e=>{A().why=e.target.value;save();note()};
+  $('#q').oninput=e=>{A().q=e.target.value;save();note()};
+}
+function note(){
+  const x=X[S.c],a=A(),f=far(x),m=moved(x);
+  $('#note').textContent=`${x.k} (${x.t}, ${x.r}). CII version 1, 2020 and 2024.
+Shape: ${N[f]} sits furthest from the European average (${sgn(x.s24[f]-EU[f])} points).
+Direction: ${N[m]} moved most (${sgn(x.s24[m]-x.s20[m])} points). Overall index ${x.o[1].toFixed(1)} → ${x.o[0].toFixed(1)}.
+Pillar to open first: ${a.surp!=null?N[a.surp]:'…'}${a.why?' — '+a.why.trim():''}
+Open question: ${a.q&&a.q.trim()?a.q.trim():'…'}`;
+}
+function render(){
+  $('#cities').innerHTML=X.map((x,i)=>`<button type="button" class="city" aria-pressed="${S.c===i}" data-c="${i}"><b>${x.k}</b><span>${x.t} · ${x.r}</span><br><span style="color:var(--teal-dark)">${x.h}</span></button>`).join('');
+  $$('[data-c]').forEach(b=>b.onclick=()=>{S.c=+b.dataset.c;save();render()});
+  const x=X[S.c];
+  $('#ctitle').textContent=`${x.k}: ${x.h}`;$('#csub').textContent=`${x.t} · ${x.r}`;
+  $('#chart').innerHTML=chart(x);
+  const d=x.o[0]-x.o[1];
+  $('#overall').innerHTML=`<span>Overall index <b>${x.o[1].toFixed(1)} → ${x.o[0].toFixed(1)}</b> (${sgn(d)})</span><span>${Math.abs(d)<1?'The overall index barely moved. Look at the pillars underneath.':'The overall index moved, and the pillars show which capacities carried it.'}</span>`;
+  steps();note();
+}
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the note',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+render();
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
