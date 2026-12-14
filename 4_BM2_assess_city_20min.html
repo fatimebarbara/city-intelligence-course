@@ -1,287 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 · Assess Your City in 20 Minutes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5 · Assess Your City in 20 Minutes · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;
-    --blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;
-    --green:#3B6D11;--green-pale:#EAF3DE;
-    --pink:#993556;--pink-pale:#FBEAF0;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:24px}
-  .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
-  textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;outline:none;transition:border-color .15s;min-height:72px}
-  textarea:focus{border-color:var(--teal-light)}
-  textarea::placeholder{color:#b0b0b0}
 
-  /* Timer */
-  .timer-bar{background:var(--teal);border-radius:var(--radius);padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .timer-label{font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
-  .timer-display{font-size:28px;font-weight:700;color:#fff;letter-spacing:.05em;font-variant-numeric:tabular-nums;min-width:80px;text-align:right}
-  .timer-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 18px;font-size:13px;font-weight:600;color:#fff;cursor:pointer;transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
-  .timer-btn:hover{background:rgba(255,255,255,.3)}
-  .timer-progress{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}
-  .timer-fill{height:100%;background:rgba(255,255,255,.8);border-radius:3px;transition:width 1s linear;width:100%}
-
-  /* Phase cards */
-  .phase{border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px;transition:border-color .2s}
-  .phase.active{border-color:var(--teal-light);background:var(--teal-faint)}
-  .phase.complete{border-color:var(--border-light);background:var(--bg-soft)}
-  .phase-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
-  .phase-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-muted)}
-  .phase.active .phase-num{background:var(--teal);border-color:var(--teal);color:#fff}
-  .phase.complete .phase-num{background:var(--green-pale);border-color:#97C459;color:var(--green)}
-  .phase-title-wrap{flex:1}
-  .phase-time{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:3px}
-  .phase.complete .phase-time{color:var(--green)}
-  .phase-title{font-size:15px;font-weight:700;color:var(--text)}
-  .phase-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px}
-  .phase-task{background:var(--bg);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:14px;margin-bottom:8px}
-  .task-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
-  .phase.active .task-label{color:var(--teal-mid)}
-
-  /* Brief output */
-  .brief-section{margin-bottom:20px}
-  .brief-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--teal-pale)}
-  .brief-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
-  .brief-field{background:var(--bg-soft);border-radius:var(--radius-sm);padding:12px}
-  .bf-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
-  .bf-val{font-size:13px;color:var(--text);line-height:1.55;min-height:20px;font-family:'Fraunces',Georgia,serif;font-style:italic}
-  .bf-empty{color:var(--text-muted);font-style:normal;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px}
-
-  .start-box{background:var(--teal-pale);border-radius:var(--radius);padding:24px 28px;text-align:center;margin-bottom:28px;border:1px solid var(--teal-light)}
-  .start-title{font-size:18px;font-weight:700;color:var(--teal-dark);margin-bottom:8px;font-family:'Fraunces',Georgia,serif}
-  .start-sub{font-size:13px;color:var(--teal-mid);line-height:1.65;margin-bottom:16px}
-  .start-btn{background:var(--teal);color:#fff;border:none;border-radius:24px;padding:12px 32px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
-  .start-btn:hover{background:var(--teal-mid)}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+[hidden]{display:none!important}
+/* ==== 20-minute assessment ==== */
+.timer{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0;margin:0 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clock{font:500 30px/1 var(--serif);color:var(--teal-dark);min-width:84px}
+.clock.low{color:var(--copper)}
+.tbar{flex:1;min-width:160px;height:8px;background:#e6e0d3;border-radius:4px;overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b04522,#d27a55);transition:width .5s linear}
+.tlab{font-size:13px;color:var(--muted);width:100%}
+.phase{border-top:1px solid var(--line);padding:20px 0 6px}
+.phase:first-of-type{border-top:0;padding-top:0}
+.phase .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.phase h3{font:500 21px/1.3 var(--serif);margin:4px 0 6px}
+.phase.now{background:#fdf7f2;margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:4px}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:12px 0 6px}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+textarea{min-height:78px}
+select{max-width:340px}
+textarea:focus,select:focus{outline:3px solid var(--p5);border-color:transparent}
+.sig label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.sig label:first-child{border-top:0}
+.sig input{margin-top:4px;accent-color:#b04522}
+.sig small{display:block;color:var(--muted);font-size:13px}
+.brief{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:16px 18px;font:400 16px/1.55 var(--serif)}
+.brief dt{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-top:10px}
+.brief dt:first-child{margin-top:0}
+.brief dd{margin:2px 0 0;white-space:pre-wrap}
+.brief dd.e{color:var(--muted);font-style:italic}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Section 5</div>
-  <h1 class="bm-title">Assess your city in 20 minutes</h1>
-  <p class="bm-sub">A timed guided exercise. Four phases. One focused diagnostic brief you can use immediately — in a meeting, a research proposal, or a policy conversation. Start the timer and work through each phase without stopping.</p>
-
-  <div class="start-box" id="start-box">
-    <p class="start-title">Before you begin</p>
-    <p class="start-sub">Have your city in mind. Have a specific decision or question you want this diagnosis to serve. The timer is a tool for focus — not for pressure. If you need more time on a phase, keep going. The 20 minutes is a guide, not a deadline.</p>
-    <button class="start-btn" onclick="startTimer()">Start the 20-minute exercise</button>
-  </div>
-
-  <div class="timer-bar" id="timer-bar" style="display:none">
-    <div>
-      <p class="timer-label">Time remaining</p>
-      <div class="timer-progress"><div class="timer-fill" id="timer-fill"></div></div>
-    </div>
-    <span class="timer-display" id="timer-display">20:00</span>
-    <button class="timer-btn" onclick="pauseTimer()" id="pause-btn">Pause</button>
-  </div>
-
-  <!-- PHASE 1 -->
-  <div class="phase active" id="ph1">
-    <div class="phase-header">
-      <div class="phase-num">1</div>
-      <div class="phase-title-wrap">
-        <p class="phase-time">Minutes 1–3 · 3 minutes</p>
-        <p class="phase-title">Name your city and your question</p>
-      </div>
-    </div>
-    <p class="phase-desc">Write fast. Don't edit. The goal is to fix your context before you start reading data — not to produce perfect sentences.</p>
-    <div class="phase-task">
-      <p class="task-label">Your city and the one outcome you care most about</p>
-      <textarea id="p1a" rows="2" placeholder="City: [name]. Outcome I care most about: [what changes in people's lives if this works]" oninput="updateBrief()"></textarea>
-    </div>
-    <div class="phase-task">
-      <p class="task-label">The specific decision or question this diagnosis serves</p>
-      <textarea id="p1b" rows="2" placeholder="This diagnosis is meant to inform: [decision / research question]" oninput="updateBrief()" style="min-height:56px"></textarea>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 5 · Bonus Material 2</div>
+  <h1>Assess Your City in 20 Minutes<span class="pq">Three steps, four phases, one page you can use tomorrow</span></h1>
+  <p class="lede">A timed run through the three-step diagnosis from video 4_2, on your own city. Write fast and do not edit. You leave with a one-page brief for a meeting, a proposal or a paper.</p>
+  <div class="rolebar no-print">
+    <span>Show me the prompts for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge" id="bridge">From video 4_2: read the outlier, find the broken connection, ask the attribution question. A weak signal is cheap to act on and costly to ignore.</div>
 
-  <!-- PHASE 2 -->
-  <div class="phase" id="ph2">
-    <div class="phase-header">
-      <div class="phase-num">2</div>
-      <div class="phase-title-wrap">
-        <p class="phase-time">Minutes 4–9 · 6 minutes</p>
-        <p class="phase-title">Read the pillar profile — start with the outlier</p>
-      </div>
-    </div>
-    <p class="phase-desc">Do not start with the composite score. Find the pillar that diverges most from the average. Name it. Then describe what the profile tells you as a pattern — not as a list of scores.</p>
-    <div class="phase-task">
-      <p class="task-label">The outlier pillar and what it reveals</p>
-      <textarea id="p2a" rows="2" placeholder="The outlier pillar is [name]. It matters because [structural meaning — not just the score]." oninput="updateBrief()"></textarea>
-    </div>
-    <div class="phase-task">
-      <p class="task-label">The overall profile pattern in one sentence</p>
-      <textarea id="p2b" rows="2" placeholder="The profile shows a city that is [strong in / weak in / structured around]..." oninput="updateBrief()" style="min-height:52px"></textarea>
-    </div>
-  </div>
+  <div class="timer no-print"><span class="clock" id="clock">20:00</span><div class="tbar"><i id="tbar"></i></div><button class="btn" id="go">Start the 20 minutes</button><button class="btn ghost" id="stop" hidden>Pause</button><span class="tlab" id="tlab">The timer is there for focus. If a phase needs longer, keep writing.</span></div>
 
-  <!-- PHASE 3 -->
-  <div class="phase" id="ph3">
-    <div class="phase-header">
-      <div class="phase-num">3</div>
-      <div class="phase-title-wrap">
-        <p class="phase-time">Minutes 10–15 · 6 minutes</p>
-        <p class="phase-title">Detect the structural gap and broken connection</p>
-      </div>
-    </div>
-    <p class="phase-desc">Look for the two pillars whose performance diverges most unexpectedly. Not just the lowest score — the missing connection between two dimensions that should be aligned.</p>
-    <div class="phase-task">
-      <p class="task-label">The structural gap — two pillars and the broken connection between them</p>
-      <textarea id="p3a" rows="2" placeholder="The gap between [pillar] and [pillar] — in this city, [what should connect them but doesn't]." oninput="updateBrief()"></textarea>
-    </div>
-    <div class="phase-task">
-      <p class="task-label">One weak signal that is visible now but not yet in the headline data</p>
-      <textarea id="p3b" rows="2" placeholder="A weak signal currently visible in [domain / indicator]: [what it means structurally if unaddressed]." oninput="updateBrief()" style="min-height:52px"></textarea>
-    </div>
-  </div>
+  <section class="card" id="phases"></section>
 
-  <!-- PHASE 4 -->
-  <div class="phase" id="ph4">
-    <div class="phase-header">
-      <div class="phase-num">4</div>
-      <div class="phase-title-wrap">
-        <p class="phase-time">Minutes 16–20 · 5 minutes</p>
-        <p class="phase-title">Formulate the attribution question and first move</p>
-      </div>
-    </div>
-    <p class="phase-desc">This is the output phase. Write the one question this diagnosis opens — and the one structural move it points to. These two outputs are what you take out of this exercise.</p>
-    <div class="phase-task">
-      <p class="task-label">The attribution question — which decisions are producing this pattern?</p>
-      <textarea id="p4a" rows="3" placeholder="The [outlier/gap] in [city] is most likely produced by decisions in [domain] — specifically [mechanism]. If [structural change], then [predicted impact]." oninput="updateBrief()" style="min-height:80px"></textarea>
-    </div>
-    <div class="phase-task">
-      <p class="task-label">The first structural move this diagnosis points to</p>
-      <textarea id="p4b" rows="2" placeholder="The first structural move is [specific change] — not [common surface response], because [reason it goes deeper]." oninput="updateBrief()" style="min-height:56px"></textarea>
-    </div>
-  </div>
+  <section class="card">
+    <h2>Your one-page brief</h2>
+    <p class="small muted">Updates as you write. Copy it, save it as PDF, or carry it into the Synthesis Reflection.</p>
+    <dl class="brief" id="brief"></dl>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the brief</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Start again</button></div>
+  </section>
 
-  <div class="divider"></div>
-
-  <!-- BRIEF OUTPUT -->
-  <p style="font-size:18px;font-weight:700;font-family:'Fraunces',Georgia,serif;margin-bottom:6px">Your diagnostic brief</p>
-  <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6">This brief is built from your responses above. It updates as you write. Copy it, save it, or use it directly in a meeting or proposal.</p>
-
-  <div class="brief-section">
-    <p class="brief-label">Context</p>
-    <div class="brief-row">
-      <div class="brief-field"><p class="bf-name">City & outcome</p><p class="bf-val" id="br-p1a"><span class="bf-empty">Complete Phase 1</span></p></div>
-      <div class="brief-field"><p class="bf-name">Decision or question</p><p class="bf-val" id="br-p1b"><span class="bf-empty">—</span></p></div>
-    </div>
-  </div>
-  <div class="brief-section">
-    <p class="brief-label">Profile reading</p>
-    <div class="brief-row">
-      <div class="brief-field"><p class="bf-name">Outlier pillar</p><p class="bf-val" id="br-p2a"><span class="bf-empty">—</span></p></div>
-      <div class="brief-field"><p class="bf-name">Profile pattern</p><p class="bf-val" id="br-p2b"><span class="bf-empty">—</span></p></div>
-    </div>
-  </div>
-  <div class="brief-section">
-    <p class="brief-label">Structural diagnosis</p>
-    <div class="brief-row">
-      <div class="brief-field"><p class="bf-name">Structural gap</p><p class="bf-val" id="br-p3a"><span class="bf-empty">—</span></p></div>
-      <div class="brief-field"><p class="bf-name">Weak signal</p><p class="bf-val" id="br-p3b"><span class="bf-empty">—</span></p></div>
-    </div>
-  </div>
-  <div class="brief-section">
-    <p class="brief-label">Attribution and action</p>
-    <div class="brief-field" style="margin-bottom:10px"><p class="bf-name">Attribution question</p><p class="bf-val" id="br-p4a"><span class="bf-empty">—</span></p></div>
-    <div class="brief-field" style="background:var(--teal-faint);border:1px solid var(--teal-pale)"><p class="bf-name" style="color:var(--teal-mid)">First structural move</p><p class="bf-val" id="br-p4b"><span class="bf-empty">—</span></p></div>
-  </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. The weak signals listed are changes seen across Europe between 2020 and 2024 in the City Intelligence Index, version 1.</p>
 </div>
+
 <script>
-var totalSecs=1200, remaining=1200, running=false, interval=null;
-
-function startTimer(){
-  document.getElementById('start-box').style.display='none';
-  document.getElementById('timer-bar').style.display='flex';
-  running=true;
-  interval=setInterval(tick,1000);
-  markPhase(1);
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const SIG=[
+ {t:'Fewer residents say they have someone to talk to',p:'Healthy Society'},
+ {t:'Life satisfaction is slipping',p:'Healthy Society'},
+ {t:'More residents name the car as their main way of getting around',p:'Regenerative'},
+ {t:'Public contracts attract fewer bidders',p:'Integrator'},
+ {t:'Trust in public institutions is slipping while access to services rises',p:'Foundational'},
+ {t:'Research and innovation measures have stalled or gone backwards',p:'Innovator'}
+];
+const PH=[
+ {min:3,t:'Name your city and your question',k:'Minutes 1 to 3',
+  intro:'Fix the context before you look at any score.',
+  f:[{id:'city',l:'Your city, and the one outcome you care most about'},{id:'use',l:{policy:'The decision this serves, with its date',research:'The research question this serves'}}],
+  h:{policy:'Choose a decision that is coming up in the next six months. A diagnosis with no decision attached tends to stay in a drawer.',research:'Write the question in one sentence. If it needs two, keep the one a reviewer would remember.'}},
+ {min:6,t:'Read the outlier',k:'Minutes 4 to 9 · Step 1',
+  intro:'Skip the overall score. Which pillar sits furthest from the rest of your city’s profile, or from cities like yours? Use the Diagnostic Template if you built a profile there.',
+  sel:'outl',f:[{id:'outw',l:'What the outlier tells you, in one or two sentences'}],
+  h:{policy:'If the outlier sits outside your remit, keep it. The diagnosis is meant to show you past the edge of your department.',research:'Check the outlier against peers as well as Europe before you treat it as a finding.'}},
+ {min:6,t:'Find the broken connection, and one weak signal',k:'Minutes 10 to 15 · Step 2',
+  intro:'Which two pillars should move together in your city and don’t? Then tick any weak signal you already see, even if no one has reported it yet.',
+  f:[{id:'gap',l:'The two pillars and the link between them that seems broken'}],sig:true,
+  h:{policy:'Name the two departments that sit on either side of the connection. When did they last plan together?',research:'State the link you expect and how long it should take to show before you test it.'}},
+ {min:5,t:'Ask the attribution question',k:'Minutes 16 to 20 · Step 3',
+  intro:'Which decisions, in which departments, could be producing this pattern? Then name the person who could tell you.',
+  f:[{id:'attr',l:'Your attribution question'},{id:'who',l:'Who could answer it, and by when'}],
+  h:{policy:'Ask it in the next meeting where both departments are in the room, and write down who answers first.',research:'Write it as a claim with a direction, a lag and the evidence that would refute it.'}}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s4_bm2',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>({t:{},outl:'',sig:[],left:1200});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tick=null;
+const lab=f=>typeof f.l==='string'?f.l:f.l[role];
+function phaseNow(){const el=1200-S.left;let acc=0;for(let i=0;i<PH.length;i++){acc+=PH[i].min*60;if(el<acc)return i}return PH.length-1}
+function draw(){
+  const now=tick?phaseNow():-1;
+  $('#phases').innerHTML=PH.map((p,i)=>`<div class="phase ${i===now?'now':''}" id="ph${i}"><div class="k">Phase ${i+1} · ${p.k} · ${p.min} minutes</div><h3>${p.t}</h3><p style="margin:0">${esc(p.intro)}</p>
+   ${p.sel?`<label class="f" for="outl">The outlier pillar</label><select id="outl"><option value="">Choose a pillar…</option>${N.map(n=>`<option ${S.outl===n?'selected':''}>${n}</option>`).join('')}</select>`:''}
+   ${p.f.map(f=>`<label class="f" for="t_${f.id}">${lab(f)}</label><textarea id="t_${f.id}" data-t="${f.id}" placeholder="Write fast…">${esc(S.t[f.id]||'')}</textarea>`).join('')}
+   ${p.sig?`<label class="f">Weak signals you already see</label><div class="sig">${SIG.map((s,j)=>`<label><input type="checkbox" data-g="${j}" ${S.sig.includes(j)?'checked':''}><span>${s.t}<small>${s.p}</small></span></label>`).join('')}</div>`:''}
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(p.h[role])}</div></div>`).join('');
+  $$('[data-t]').forEach(e=>e.oninput=()=>{S.t[e.dataset.t]=e.value;save();brief()});
+  $('#outl').onchange=e=>{S.outl=e.target.value;save();brief()};
+  $$('[data-g]').forEach(e=>e.onchange=()=>{const j=+e.dataset.g;S.sig=e.checked?[...new Set([...S.sig,j])]:S.sig.filter(x=>x!==j);save();brief()});
+  brief();clock();
 }
-
-function tick(){
-  if(!running) return;
-  remaining--;
-  var m=Math.floor(remaining/60), s=remaining%60;
-  document.getElementById('timer-display').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-  document.getElementById('timer-fill').style.width=(remaining/totalSecs*100)+'%';
-  var elapsed=totalSecs-remaining;
-  if(elapsed>=180) markPhase(2);
-  if(elapsed>=540) markPhase(3);
-  if(elapsed>=900) markPhase(4);
-  if(remaining<=0){clearInterval(interval);document.getElementById('timer-display').textContent='Done';}
+function brief(){
+  const v=k=>S.t[k]&&S.t[k].trim()?esc(S.t[k].trim()):'';
+  const row=(dt,dd)=>`<dt>${dt}</dt><dd class="${dd?'':'e'}">${dd||'Not written yet'}</dd>`;
+  $('#brief').innerHTML=row('City and outcome',v('city'))+row(role==='policy'?'Decision this serves':'Research question',v('use'))+row('Outlier',(S.outl?esc(S.outl)+(v('outw')?'. ':''):'')+v('outw'))+row('Broken connection',v('gap'))+row('Weak signals seen',S.sig.length?S.sig.map(j=>esc(SIG[j].t)+' ('+SIG[j].p+')').join('; '):'')+row('Attribution question',v('attr'))+row('Who to ask, and by when',v('who'));
 }
-
-function pauseTimer(){
-  running=!running;
-  document.getElementById('pause-btn').textContent=running?'Pause':'Resume';
+function clock(){
+  const m=Math.floor(S.left/60),s=S.left%60;$('#clock').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  $('#clock').classList.toggle('low',S.left<=300);$('#tbar').style.width=((1200-S.left)/1200*100)+'%';
+  if(tick){const p=phaseNow();$('#tlab').textContent=S.left>0?`Phase ${p+1}: ${PH[p].t}`:'Time. Read your brief once, then copy it.'}
 }
-
-var activePhase=1;
-function markPhase(n){
-  if(n<=activePhase) return;
-  for(var i=1;i<n;i++){
-    document.getElementById('ph'+i).classList.remove('active');
-    document.getElementById('ph'+i).classList.add('complete');
-    document.getElementById('ph'+i).querySelector('.phase-num').textContent='✓';
-  }
-  document.getElementById('ph'+n).classList.add('active');
-  activePhase=n;
-}
-
-function updateBrief(){
-  var ids=['p1a','p1b','p2a','p2b','p3a','p3b','p4a','p4b'];
-  ids.forEach(function(id){
-    var val=document.getElementById(id).value.trim();
-    var el=document.getElementById('br-'+id);
-    el.innerHTML=val?val:'<span class="bf-empty">—</span>';
-  });
-}
+function start(){if(tick)return;if(S.left<=0)S.left=1200;let last=-1;tick=setInterval(()=>{S.left=Math.max(0,S.left-1);save();const p=phaseNow();if(p!==last){last=p;draw();$('#ph'+p).scrollIntoView({behavior:'smooth',block:'start'})}else clock();if(S.left<=0){pause();clock()}},1000);$('#go').hidden=true;$('#stop').hidden=false;draw()}
+function pause(){clearInterval(tick);tick=null;$('#go').hidden=false;$('#go').textContent=S.left>0&&S.left<1200?'Resume':'Start the 20 minutes';$('#stop').hidden=true;draw()}
+$('#go').onclick=start;$('#stop').onclick=pause;
+$('#reset').onclick=()=>{if(confirm('Clear your answers and reset the timer?')){pause();S=blank();save();$('#go').textContent='Start the 20 minutes';draw()}};
+$('#copy').onclick=()=>{const t=[...$$('#brief dt')].map((d,i)=>d.textContent+': '+$$('#brief dd')[i].textContent).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#brief'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the brief',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+try{const d=JSON.parse(localStorage.getItem('cim_s4_bm1')||'{}');const o=d.own||{};if(!S.t.city&&o.city){S.t.city=o.city;S.t.use=o.use||'';if(o.outl!=null)S.outl=N[o.outl];S.t.outw=o.outw||'';S.t.attr=o.attr||'';S.t.who=o.who||'';save();$('#bridge').textContent+=' Your answers from the Diagnostic Template are filled in below. Sharpen them against the clock.'}}catch(e){}
+if(S.left<1200&&S.left>0)$('#go').textContent='Resume';
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
