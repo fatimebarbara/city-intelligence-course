@@ -1,418 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 Quiz — From Insight to Intervention</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6 · Quiz · City Intelligence Mastercourse</title>
 <style>
-
-:root{--teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;--correct:#15503c;--correct-pale:#efe8da;--correct-border:#d27a55;--wrong:#9a3a1a;--wrong-pale:#fbefe9;--wrong-border:#efc9b8;--text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;--border:#e6e0d3;--bg:#f8f5ee;--card:#FFFFFF;--radius:12px;--radius-sm:8px;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
-.quiz-wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-.quiz-header{text-align:center;margin-bottom:40px}
-.q-section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:12px}
-.q-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px}
-.q-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto}
-.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
-.progress-outer{flex:1;height:6px;background:#e6e0d3;border-radius:3px;overflow:hidden}
-.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;transition:width .4s ease;width:0%}
-.progress-text{font-size:12px;font-weight:600;color:var(--teal-mid);white-space:nowrap}
-.score-display{font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap}
-.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;display:none;animation:slideIn .3s ease}
-.q-card.active{display:block}
-@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.q-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:3px 10px;border-radius:20px}
-.q-type{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
-.q-text{font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.55;color:var(--text);margin-bottom:20px}
-.multi-note{font-size:12px;color:var(--text-muted);margin-bottom:10px;font-style:italic}
-.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--card)}
-.opt:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint)}
-.opt.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.opt.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.opt.disabled{cursor:default;opacity:.75}
-.opt-marker{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:700;color:var(--text-muted)}
-.opt.correct .opt-marker{border-color:var(--correct);background:var(--correct);color:#fff}
-.opt.wrong .opt-marker{border-color:var(--wrong);background:var(--wrong);color:#fff}
-.opt-text{font-size:14px;color:var(--text-mid);line-height:1.55;padding-top:1px}
-.tf-row{display:flex;gap:10px;margin-bottom:20px}
-.tf-btn{flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:all .15s;background:var(--card);color:var(--text-muted)}
-.tf-btn:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint);color:var(--teal-dark)}
-.tf-btn.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.tf-btn.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.tf-btn.disabled{cursor:default}
-.match-grid{display:grid;gap:8px;margin-bottom:20px}
-.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.match-left{padding:10px 12px;background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--teal-dark);text-align:right}
-.match-arrow{color:var(--text-muted);font-size:14px;text-align:center}
-.match-select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:'Work Sans',sans-serif;background:var(--card);color:var(--text);outline:none;cursor:pointer;width:100%}
-.match-select.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.match-select.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.check-match-btn{padding:9px 20px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;margin-bottom:16px}
-.check-match-btn:hover{background:var(--teal-mid)}
-.check-match-btn:disabled{background:#ccc;cursor:default}
-.blank-input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:'Work Sans',sans-serif;color:var(--text);background:var(--card);outline:none;margin-bottom:16px;transition:border-color .15s}
-.blank-input.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.blank-input.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.submit-blank{padding:9px 20px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;margin-bottom:16px}
-.feedback-box{display:none;padding:16px 18px;border-radius:var(--radius-sm);margin-bottom:20px;font-size:13px;line-height:1.7}
-.feedback-box.correct{background:var(--correct-pale);border:1px solid var(--correct-border);color:var(--teal-dark)}
-.feedback-box.wrong{background:var(--wrong-pale);border:1px solid var(--wrong-border);color:#7f2e14}
-.feedback-box .fb-verdict{font-weight:700;display:block;margin-bottom:4px}
-.q-nav{display:flex;justify-content:flex-end}
-.next-btn{padding:10px 24px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;display:none}
-.next-btn:hover{background:var(--teal-mid)}
-.results-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;text-align:center;display:none}
-.results-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 24px rgba(176,69,34,.25)}
-.results-pct{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:#fff}
-.results-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
-.results-sub{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px}
-.results-detail{display:flex;gap:16px;justify-content:center;margin-bottom:24px}
-.rd-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center}
-.rd-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--teal)}
-.rd-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.retry-btn{padding:11px 28px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif}
-.pass-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
-.pass-badge.pass{background:var(--correct-pale);color:var(--correct);border:1px solid var(--correct-border)}
-.pass-badge.fail{background:var(--wrong-pale);color:var(--wrong);border:1px solid var(--wrong-border)}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="quiz-wrap">
-  <div class="quiz-header">
-    <p class="q-section-label">Section 5 · City Intelligence Mastercourse</p>
-    <h1 class="q-title">From insight to intervention</h1>
-    <p class="q-desc">A good diagnosis earns you the right to design a good intervention. This quiz tests whether you can make that crossing — distinguishing structural from surface, identifying which trap a given intervention has fallen into. 10 questions.</p>
-  </div>
-  <div class="progress-wrap">
-    <div class="progress-outer"><div class="progress-inner" id="progress-bar"></div></div>
-    <span class="progress-text" id="progress-text">0 / 10</span>
-    <span class="score-display" id="score-display">Score: 0</span>
-  </div>
+<div class="wrap">
 
-  <div class="q-card active" id="q1">
-    <div class="q-meta"><span class="q-num">Question 1</span><span class="q-type">True / False</span></div>
-    <p class="q-text">"A high-intelligence intervention is one that directly targets the outcome that the CII score shows is underperforming — investing more resources in the weakest pillar to improve its score."</p>
-    <div class="tf-row">
-      <button class="tf-btn" onclick="checkTF('q1',this,'True','False')">True</button>
-      <button class="tf-btn" onclick="checkTF('q1',this,'False','False')">False</button>
+  <div class="no-print">
+    <div class="eyebrow">City Intelligence Mastercourse · Section 6 · Quiz</div>
+    <h1>From Insight to Intervention</h1>
+    <p class="lede">This quiz asks whether you can tell a design aimed at the link from one aimed at the score, judge it on the right clock and spot the trap before the money is spent. 10 questions, the last one about your own design. Every answer opens an explanation, so a miss teaches as much as a hit.</p>
+    <div class="rolebar">
+      <span>Explain it to me as a…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+        <button type="button" data-role="research" aria-pressed="false">researcher</button>
+      </div>
     </div>
-    <div class="feedback-box" id="fb-q1"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q1" onclick="nextQ(1,2)">Next question →</button></div>
   </div>
 
-  <div class="q-card" id="q2">
-    <div class="q-meta"><span class="q-num">Question 2</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Which of the following best describes what distinguishes a structural intervention from a symptom response?</p>
-    <div class="options" id="opts-q2">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">A structural intervention is more expensive and takes longer to implement</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">A structural intervention is designed by a cross-departmental team</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">A structural intervention addresses the broken connection or missing architecture that is producing the problem — not only the visible outcome it creates</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">A structural intervention produces measurable results within a standard reporting cycle</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q2"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q2" onclick="nextQ(2,3)">Next question →</button></div>
-  </div>
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
 
-  <div class="q-card" id="q3">
-    <div class="q-meta"><span class="q-num">Question 3</span><span class="q-type">Match and sort</span></div>
-    <p class="q-text">Match each policy trap to its correct description.</p>
-    <div class="match-grid" id="match-q3">
-      <div class="match-row"><div class="match-left">Scaling too fast</div><div class="match-arrow">→</div><select class="match-select" id="m3-1"><option value="">— select —</option><option>Replicating before confirmation the first move worked in this context</option><option>Underfunding structural work because it doesn't generate press releases</option><option>Abandoning an intervention because results haven't appeared within the political cycle</option><option>Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses</option><option>Producing an outcome the system cannot learn from or replicate</option></select></div>
-      <div class="match-row"><div class="match-left">Optimising for visibility</div><div class="match-arrow">→</div><select class="match-select" id="m3-2"><option value="">— select —</option><option>Replicating before confirmation the first move worked in this context</option><option>Underfunding structural work because it doesn't generate press releases</option><option>Abandoning an intervention because results haven't appeared within the political cycle</option><option>Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses</option><option>Producing an outcome the system cannot learn from or replicate</option></select></div>
-      <div class="match-row"><div class="match-left">Ignoring system delays</div><div class="match-arrow">→</div><select class="match-select" id="m3-3"><option value="">— select —</option><option>Replicating before confirmation the first move worked in this context</option><option>Underfunding structural work because it doesn't generate press releases</option><option>Abandoning an intervention because results haven't appeared within the political cycle</option><option>Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses</option><option>Producing an outcome the system cannot learn from or replicate</option></select></div>
-      <div class="match-row"><div class="match-left">The single-pillar fix</div><div class="match-arrow">→</div><select class="match-select" id="m3-4"><option value="">— select —</option><option>Replicating before confirmation the first move worked in this context</option><option>Underfunding structural work because it doesn't generate press releases</option><option>Abandoning an intervention because results haven't appeared within the political cycle</option><option>Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses</option><option>Producing an outcome the system cannot learn from or replicate</option></select></div>
-      <div class="match-row"><div class="match-left">No feedback mechanism</div><div class="match-arrow">→</div><select class="match-select" id="m3-5"><option value="">— select —</option><option>Replicating before confirmation the first move worked in this context</option><option>Underfunding structural work because it doesn't generate press releases</option><option>Abandoning an intervention because results haven't appeared within the political cycle</option><option>Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses</option><option>Producing an outcome the system cannot learn from or replicate</option></select></div>
-    </div>
-    <button class="check-match-btn" id="check-q3" onclick="checkMatch5('q3')">Check answers</button>
-    <div class="feedback-box" id="fb-q3"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q3" onclick="nextQ(3,4)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q4">
-    <div class="q-meta"><span class="q-num">Question 4</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">After a CII diagnosis, a city commissions an 18-month review of coordination mechanisms. A city intelligence practitioner says: "That is not a first move — that is a delay." Why?</p>
-    <div class="options" id="opts-q4">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Because 18 months is too long — structural interventions must begin immediately</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Because independent reviews are rarely implemented</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Because commissioning a study of structural problems is not the same as making a structural change — the intervention has not yet been designed, only the process of designing it has begun</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Because the Integrator pillar requires interventions in transport and services, not governance reviews</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q4"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q4" onclick="nextQ(4,5)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q5">
-    <div class="q-meta"><span class="q-num">Question 5</span><span class="q-type">Fill in the blank</span></div>
-    <p class="q-text">Complete the sentence: "In complex systems, the smallest intervention often creates the largest shift — if placed ______."</p>
-    <input type="text" class="blank-input" id="blank-q5" placeholder="Type your answer..." />
-    <button class="submit-blank" onclick="checkBlank('q5',['correctly','at the right leverage point','at the right point','at the leverage point'])">Submit</button>
-    <div class="feedback-box" id="fb-q5"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q5" onclick="nextQ(5,6)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q6">
-    <div class="q-meta"><span class="q-num">Question 6</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A well-evidenced transport intervention to improve peripheral district mobility has shown no significant ridership increase at 18 months. The minister proposes abandoning the programme. Which policy trap has this scenario fallen into?</p>
-    <div class="options" id="opts-q6">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Scaling too fast — the programme expanded before results were confirmed</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The single-pillar fix — transport cannot improve without Foundational improvements first</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Ignoring system delays — mobility behaviour change typically takes 3–5 years to appear in ridership data, but political tolerance was set at 18 months</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">No feedback mechanism — the programme lacks indicators to understand what actually changed</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q6"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q6" onclick="nextQ(6,7)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q7">
-    <div class="q-meta"><span class="q-num">Question 7</span><span class="q-type">Multiple response</span></div>
-    <p class="q-text">Which of the following are hallmarks of a high-intelligence intervention? Select all that apply.</p>
-    <p class="multi-note">Select all that apply, then click Check.</p>
-    <div class="options" id="opts-q7">
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It addresses the structural gap identified in the diagnosis — not the symptom it produces</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It produces visible results within one political cycle</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It accounts for the time delays specific to how this type of system changes</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It is designed by a cross-departmental team with equal representation from all departments</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It creates measurable spillover effects in at least one adjacent CII pillar</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">It includes a feedback mechanism designed in from the start — not added as a post-hoc evaluation</span></div>
-    </div>
-    <button class="check-match-btn" id="check-q7" onclick="checkMulti('q7',['It addresses the structural gap identified in the diagnosis — not the symptom it produces','It accounts for the time delays specific to how this type of system changes','It creates measurable spillover effects in at least one adjacent CII pillar','It includes a feedback mechanism designed in from the start — not added as a post-hoc evaluation'])">Check answers</button>
-    <div class="feedback-box" id="fb-q7"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q7" onclick="nextQ(7,8)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q8">
-    <div class="q-meta"><span class="q-num">Question 8</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A researcher designed a study to test whether improving digital skills in low-income adults improves health outcomes. At 12 months, health outcomes have not improved significantly. The researcher concludes the intervention was ineffective. Which policy trap does this reflect?</p>
-    <div class="options" id="opts-q8">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Scaling too fast — the study should have tested at smaller scale first</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The single-pillar fix — digital skills alone cannot improve health without other Foundational conditions</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Ignoring system delays — the pathway from digital skill improvement to health outcome change operates over a longer time horizon than 12 months</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">No feedback mechanism — the study lacks the indicators to understand what actually changed</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q8"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q8" onclick="nextQ(8,9)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q9">
-    <div class="q-meta"><span class="q-num">Question 9</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A policymaker says: "Our intervention is structural — but we need 4 years for results. With only 18 months before budget review, we're adding a community health fair for political cover." Is this a good decision?</p>
-    <div class="options" id="opts-q9">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">No — adding a surface component to a structural intervention compromises its integrity</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">No — political reality should not influence the design of an evidence-based intervention</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Yes — protecting a structural intervention's timeline by designing a short-term visibility element is intelligent stewardship, provided the structural element remains the primary investment</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Yes — but only if the health fair is designed to serve the same population as the structural intervention</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q9"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q9" onclick="nextQ(9,10)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q10">
-    <div class="q-meta"><span class="q-num">Question 10</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Which of the following is the strongest test that a proposed change is genuinely structural rather than cosmetic?</p>
-    <div class="options" id="opts-q10">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">It has been approved by a cross-departmental committee</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">It involves significant financial investment</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">If the political or administrative leadership changed tomorrow, the structural element would persist — because it changes an architecture, not a person's commitment</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">It has been recommended in an independent evaluation report</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q10"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q10" onclick="showResults()">See my results →</button></div>
-  </div>
-
-  <div class="results-card" id="results">
-    <div class="results-circle"><span class="results-pct" id="res-pct">—</span></div>
-    <span class="pass-badge" id="pass-badge">—</span>
-    <h2 class="results-title" id="res-title">—</h2>
-    <p class="results-sub" id="res-sub">—</p>
-    <div class="results-detail">
-      <div class="rd-box"><div class="rd-num" id="res-correct">—</div><div class="rd-label">Correct</div></div>
-      <div class="rd-box"><div class="rd-num">10</div><div class="rd-label">Questions</div></div>
-      <div class="rd-box"><div class="rd-num" id="res-score">—</div><div class="rd-label">Points</div></div>
-    </div>
-    <button class="retry-btn" onclick="retryQuiz()">Retake quiz</button>
-  </div>
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. Cities B and C are real profiles from the City Intelligence Index, version 1, shown without names as on fatimebarbara.vision. European averages come from the same source.</p>
 </div>
 
 <script>
-var TOTAL=10;
-var state={answered:0,correct:0,points:0};
-var mcCorrect={'q2':'C','q4':'C','q6':'C','q8':'C','q9':'C','q10':'C'};
-var trap5correct=['Replicating before confirmation the first move worked in this context','Underfunding structural work because it doesn\'t generate press releases','Abandoning an intervention because results haven\'t appeared within the political cycle','Designing an intervention that reaches a ceiling set by adjacent pillar weaknesses','Producing an outcome the system cannot learn from or replicate'];
-var feedbacks={
-  'q1':'The correct answer is False. A high-intelligence intervention does not target the outcome — it targets the structure that is producing the outcome. A low Healthy Society score does not mean the health sector needs more investment. It means something in the city\'s structural configuration is producing poor health outcomes — and the intervention must address that structural cause. The four intelligence criteria require addressing the structural gap, accounting for system delays, creating spillover effects, and including a feedback mechanism.',
-  'q2':'The correct answer is that a structural intervention addresses the broken connection or missing architecture that is producing the problem. Cost and timeframe are not the defining characteristics — a structural intervention can be cheap if placed at the right leverage point. Cross-departmental design is often associated with structural work but is not the definition of it. Short-term measurability is actually more characteristic of symptom responses.',
-  'q3':'The correct matching is: Scaling too fast → Replicating before confirmation; Optimising for visibility → Underfunding structural work; Ignoring system delays → Abandoning before results appear; The single-pillar fix → Ceiling set by adjacent weaknesses; No feedback mechanism → Outcome the system cannot learn from. Each trap has a distinct root cause — and each requires a different countermeasure.',
-  'q4':'The correct answer is that commissioning a study is not the same as making a structural change. The diagnostic framework is designed to produce an attribution question and a first structural move — not another study. Reviews and working groups are frequently used as substitutes for structural action. They generate activity and create the appearance of progress while delaying the moment when a structural decision must actually be made.',
-  'q5':'The correct answer is "correctly" — or more precisely, at the right leverage point. Scale is not the determining factor of impact in complex systems. Placement is. An intervention at the right leverage point — the point where the system\'s structural pattern is being produced — will have more impact than a large intervention at the wrong point.',
-  'q6':'The correct answer is ignoring system delays. Mobility behaviour change is well-documented as a slow process — it typically takes 3–5 years for new transport infrastructure to change established travel patterns. The absence of results at 18 months is not evidence of failure; it is evidence that the system is still in the adaptation phase. The policy trap was set at the design stage when a long-horizon system process was given a short-horizon political tolerance.',
-  'q7':'The four correct answers are: addressing the structural gap, accounting for time delays, creating spillover effects, and including a built-in feedback mechanism. Visible results within one political cycle is not a hallmark of city intelligence — many structural interventions produce their most important results well outside the political cycle. Cross-departmental design is often associated with intelligent interventions but is not a defining criterion.',
-  'q8':'The correct answer is ignoring system delays. The causal pathway from digital skill improvement to health outcome change is mediated by multiple intermediate steps — each of which takes time to accumulate into measurable health outcomes. A 12-month follow-up is almost certainly too short for this pathway. The correct analytical conclusion is "no effect detected at 12 months" — not "ineffective."',
-  'q9':'The correct answer is yes — provided the structural element remains the primary investment. A short-term visibility element that provides political cover for a structural intervention\'s longer timeline is intelligent stewardship, not a compromise. The trap to avoid is the visibility element growing to dominate the intervention. Naming the distinction explicitly and protecting the resource allocation for the structural element is the intelligent design decision.',
-  'q10':'The correct answer is that the structural element would persist if the political leadership changed — because it changes an architecture, not a person\'s commitment. Committee approval, financial investment, and evaluation recommendations are all surface indicators. They can be reversed by a new administration. A structural change — redesigned accountability, a new feedback loop, a rebuilt access pathway — persists because it changes how the system works, not who is committed to it.'
+const KEY='cim_s5_quiz',ROLEKEY='cim_role';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const PARTS={A:'Part A · Read the instrument',B:'Part B · Apply it',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={
+  B1:()=>{const sc=v=>v*2.6,row=(y,lab,v,eu,c,d)=>`<text x="20" y="${y+16}" font-family="Work Sans,Arial" font-size="13" fill="#0e3b2c">${lab}</text><rect x="150" y="${y}" width="${sc(v)}" height="22" rx="3" fill="${c}"/><line x1="${150+sc(eu)}" x2="${150+sc(eu)}" y1="${y-5}" y2="${y+27}" stroke="#b04522" stroke-width="2" stroke-dasharray="4 3"/><text x="${150+Math.max(sc(v),sc(eu))+8}" y="${y+16}" font-family="Work Sans,Arial" font-size="12.5" font-weight="600" fill="${c}">${v} · ${d}</text>`;
+   return `<figure class="vis"><svg viewBox="0 0 560 128" role="img" aria-label="City B: Foundational 49.7, up 11 since 2020; Innovator 19.5, up 1.8 since 2020 and far below the European average">
+   <text x="20" y="18" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#534AB7">CITY B · 2024 · DASHED LINE = EUROPEAN AVERAGE</text>
+   ${row(34,'Foundational',49.7,60.7,'#185FA5','+11 since 2020')}${row(72,'Innovator',19.5,35.3,'#534AB7','+1.8 since 2020')}
+   <text x="20" y="122" font-family="Work Sans,Arial" font-size="11.5" fill="#5a6860">Source: City Intelligence Index, version 1, fatimebarbara.vision</text></svg></figure>`}
 };
 
-function showFeedback(qId,isCorrect,p){
-  var el=document.getElementById('fb-'+qId);
-  el.style.display='block';
-  el.className='feedback-box '+(isCorrect?'correct':'wrong');
-  el.innerHTML='<span class="fb-verdict">'+(isCorrect?'✓ Correct':'✗ Not quite')+'</span>'+feedbacks[qId];
-  document.getElementById('next-'+qId).style.display='block';
-  state.answered++;
-  if(isCorrect){state.correct++;state.points+=(p||1);}
-  var pct=Math.round((state.answered/TOTAL)*100);
-  document.getElementById('progress-bar').style.width=pct+'%';
-  document.getElementById('progress-text').textContent=state.answered+' / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: '+state.correct;
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',
+ stem:'City B’s Innovator score is among the lowest in Europe.',
+ q:'True or false: an intervention that raises that score directly, such as a start-up prize, is intelligent by definition.',answer:false,
+ fb:'<p><b>False.</b> An intelligent intervention aims at the link the diagnosis found. In City B, that link runs from rising skills and access to new firms and knowledge jobs. A start-up prize may help a few founders, and it leaves people with new skills and local firms that could hire them as far apart as before.</p><p>Aiming at the lowest score feels decisive. Without the diagnosis, it treats the result and leaves the cause in place.</p>',
+ keep:'The low score tells you where to look. The broken connection tells you what to build.',
+ roles:{policy:'Ask of every proposal: which link does this build, and between whom?',research:'Evaluate an intervention against the connection it was meant to build, alongside the score it was meant to raise.'}},
+
+{id:'A2',part:'A',type:'mc',kind:'Multiple choice',
+ stem:'A design builds the broken connection, should strengthen a neighbouring pillar, and states how long the change will take to show.',
+ q:'Which of the four tests has it still to pass?',
+ opts:['A larger budget, so the effect is big enough to see.','Feedback: a way to tell the city early whether it is working.','A launch event, so residents know about it.','A second target pillar, to spread the risk.'],answer:1,
+ fb:'<p><b>Feedback: a way to tell the city early whether it is working.</b> The four tests are the gap, time, spillover and feedback. This design passes three. Without a signal that moves within a year, the city waits for the next edition of the index and learns nothing in between.</p><p>Budget, publicity and extra targets may matter for other reasons. None of them tells the city whether the link is forming.</p>',
+ keep:'Pick one signal that moves within a year, and name who reads it.',
+ roles:{policy:'Ask for the fast signal and its owner in the same paper as the budget.',research:'Add a leading indicator to the design, and say in advance what value would count as no effect.'}},
+
+{id:'A3',part:'A',type:'match',kind:'Match and sort',
+ stem:'Five traps undo good designs on the way to a result.',
+ q:'Match each trap to the situation that shows it.',
+ rows:[
+  {t:'Scaling too fast',a:[0]},
+  {t:'Optimising for visibility',a:[1]},
+  {t:'Ignoring system delays',a:[2]},
+  {t:'The single-pillar fix',a:[3]},
+  {t:'Designing without feedback',a:[4]}],
+ choices:['A pilot in two districts goes to all twenty before anyone knows why it worked.','A new park gets the budget. A shared planning team for two departments does not.','A skills programme is closed after one year because no new firms have appeared.','A wellbeing campaign answers a fall that began when services stopped working together.','The city will find out whether it worked when the next edition of the index appears.'],
+ fb:'<p><b>Scaling too fast is the early rollout. Optimising for visibility is the park over the planning team. Ignoring system delays is the programme closed after a year. The single-pillar fix is the campaign aimed at a problem another pillar produces. Designing without feedback is waiting for the index.</b></p><p>The five share one root: the design stops at the edge of one department, one budget year or one score.</p>',
+ keep:'Every trap starts where the design stops at an edge.',
+ roles:{policy:'Run each proposal through the five traps before it reaches a vote.',research:'When an intervention disappoints, check the five traps before concluding the idea was wrong.'}},
+
+{id:'B1',part:'B',type:'mc',kind:'Multiple choice',vis:'B1',
+ stem:'City B, an industrial, ageing metro: Foundational up 11 points since 2020, Innovator up less than 2 and among the lowest in Europe.',
+ q:'Which response aims at the broken connection?',
+ opts:['An innovation hub in the city centre, with a start-up prize.','Tie the city’s digital skills courses to local employers and to public contracts, so trained people meet firms that need them.','Extend broadband to the last districts without it.','A campaign to bring a large firm from abroad.'],answer:1,
+ fb:'<p><b>Tie the city’s digital skills courses to local employers and to public contracts.</b> The diagnosis found that skills and access rose while firms and knowledge jobs stayed behind. This design brings the two sides together: employers shape the courses, and small local firms can win city work that lets them hire.</p><p>A hub and a prize aim at the low score. More broadband adds to the pillar that is already rising. A large firm from abroad may help, and it does nothing for the link between residents’ new skills and local firms.</p>',
+ keep:'Aim at the link, and the score has a reason to follow.',
+ roles:{policy:'Name the two teams whose work meets because of the design. If you cannot, it is aimed at a score.',research:'State the mechanism by which the leading pillar should start to feed the one behind.'}},
+
+{id:'B2',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'City B adopts the skills-to-employers design. After one year, its Innovator indicators have not moved, and a councillor proposes closing it.',
+ q:'What is the most useful response?',
+ opts:['Close it. One year is long enough to see an effect.','Look at the fast signal agreed at the start, such as how many graduates now work in local firms, and judge the pillar on the clock agreed at launch.','Double the budget, so the effect shows sooner.','Switch to a start-up prize, which shows results faster.'],answer:1,
+ fb:'<p><b>Look at the fast signal agreed at the start, and judge the pillar on the clock agreed at launch.</b> Innovator moved less than 2 points in four years while Foundational moved 11. A pillar that slow cannot be judged on one year of data. The fast signal shows whether the link is forming long before the pillar does.</p><p>Closing it now is the trap of ignoring system delays. More money and a quicker, more visible programme both trade the structure for a result that can be shown sooner.</p>',
+ keep:'Agree the date of judgement before the launch, in writing.',
+ roles:{policy:'Write the date of judgement and the fast signal into the decision itself.',research:'Set the evaluation window to the lag you expect, and say why.'}},
+
+{id:'B3',part:'B',type:'multi',kind:'Multiple response',
+ stem:'City C, a dense, prosperous metro: above the European average on five pillars. Between 2020 and 2024, its overall score went from 60.1 to 59.8.',
+ q:'Which statements are fair readings? Choose every one that applies.',
+ opts:['The overall score barely moved.','Integrator and Healthy Society each fell by about five points in the same years.','Because the overall score held steady, no pillar needs attention.','The fall in Healthy Society must come from the health services.'],answer:[0,1],
+ fb:'<p><b>The overall score barely moved, and Integrator and Healthy Society each fell by about five points.</b> The average hid both falls. A city that watched only its overall score would have seen nothing happen.</p><p>A steady average says nothing about the pillars inside it. And with Integrator falling at the same time, the fall in Healthy Society may come from services that stopped working together. Blaming the health services alone is the single-pillar reading.</p>',
+ keep:'An average can hold two falls and show neither.',
+ roles:{policy:'Ask for the six pillars and the direction of each whenever an overall score is reported to you.',research:'Report pillar changes alongside any composite, and test whether falls in two pillars are linked.'}},
+
+{id:'B4',part:'B',type:'slider',kind:'Estimate',min:0,max:12,start:6,unit:' points',tol:1,
+ stem:'In City B, Foundational rose by 11 points between 2020 and 2024.',
+ q:'Go with your instinct: by how many points did Innovator rise in the same years?',answer:2,
+ fb:'<p><b>About 2 points: 1.8, from 17.7 to 19.5.</b> Skills and access rose six times faster than the pillar they were meant to feed. Firms and knowledge jobs take years to respond, even when the link is in place.</p><p>That difference is why the second test asks about time. A design judged on the fast pillar’s clock will look like a failure on the slow one.</p>',
+ keep:'Different pillars run on different clocks. Judge each on its own.',
+ roles:{policy:'When you report progress, say which clock each figure runs on.',research:'Estimate the lag between pillars from the data before you set an evaluation window.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'City C’s health department proposes a citywide wellbeing campaign, with a wellbeing hub in every district within twelve months.',
+ q:'What is the most useful first response?',
+ opts:['Approve it quickly. Wellbeing is falling and the city should act.','Reject it. Campaigns never change anything.','Ask what changed in how services work together since 2020, and bring social services into the design before any hub is built. Start in two districts, with a fast signal.','Double the number of hubs, to reach more people sooner.'],answer:2,
+ fb:'<p><b>Ask what changed in how services work together, bring social services into the design, and start in two districts with a fast signal.</b> Integrator fell by about five points in the same years as Healthy Society. A plan run by one department, rolled out everywhere and judged on the index, falls into three traps at once.</p><p>Approving it quickly or doubling it adds speed to a design aimed at the wrong place. Rejecting it on principle throws away the energy behind it.</p>',
+ keep:'Redesign before you reject. Most weak proposals hold a good intention.',
+ roles:{policy:'Return the proposal with the Trap Test attached, and ask for a revised version in two districts.',research:'Treat Integrator as a possible cause of the Healthy Society fall, and design the evaluation to test it.'}},
+
+{id:'C2',part:'C',type:'mc',kind:'Judgement',
+ stem:'An evaluation finds that an intervention which looked well designed produced no measurable change after two years.',
+ q:'What should come first?',
+ opts:['Conclude that the idea does not work, and stop.','Check the five traps: was the window shorter than the system’s delay, was there a fast signal, did a neighbouring pillar set a ceiling, was it scaled before it was understood?','Repeat it at a larger scale, so the effect becomes visible.','Replace it with a more visible programme that residents will notice.'],answer:1,
+ fb:'<p><b>Check the five traps first.</b> A sound idea can fail on the way to a result because the window was too short, no early signal was collected, a neighbouring pillar capped the effect or the rollout outran the learning. Each of these points to a different fix.</p><p>Stopping at once, scaling up blindly or switching to something more visible all skip the question of why it produced nothing.</p>',
+ keep:'Before you call an idea wrong, ask which trap caught it.',
+ roles:{policy:'Ask the evaluators which of the five traps they ruled out before you decide to stop.',research:'Report which traps your design could and could not rule out, so readers can judge the null result.'}},
+
+{id:'C3',part:'C',type:'open',kind:'Your intervention',
+ stem:'Now your own design.',
+ q:'Write your intervention in three sentences: the link it builds, the fast signal that will tell you early whether it works, and the trap you will watch for.',
+ keep:'Every design I propose names a link, a fast signal and the trap it could fall into.'}
+];
+
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
 }
 
-function checkTF(qId,btn,chosen,c){
-  document.getElementById(qId).querySelectorAll('.tf-btn').forEach(function(b){b.classList.add('disabled')});
-  btn.classList.add(chosen===c?'correct':'wrong');
-  showFeedback(qId,chosen===c,1);
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
 }
-
-function checkMC(qId,opt,chosen){
-  var c=mcCorrect[qId];
-  document.getElementById('opts-'+qId).querySelectorAll('.opt').forEach(function(o,i){
-    o.classList.add('disabled');o.onclick=null;
-    if(String.fromCharCode(65+i)===c) o.classList.add('correct');
-  });
-  if(chosen!==c) opt.classList.add('wrong');
-  var p=(qId==='q6'||qId==='q9'||qId==='q10')?2:1;
-  showFeedback(qId,chosen===c,p);
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all ten lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
 }
-
-function toggleMulti(opt){
-  if(opt.classList.contains('disabled')) return;
-  opt.classList.toggle('selected');
-  opt.querySelector('.opt-marker').textContent=opt.classList.contains('selected')?'✓':'□';
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(q.roles[role])}</div></div>`;
 }
-
-function checkMulti(qId,correctList){
-  var opts=document.getElementById('opts-'+qId).querySelectorAll('.multi-opt');
-  var selected=[];
-  opts.forEach(function(o){if(o.classList.contains('selected'))selected.push(o.querySelector('.opt-text').textContent.trim())});
-  opts.forEach(function(o){
-    o.classList.add('disabled');o.onclick=null;
-    var txt=o.querySelector('.opt-text').textContent.trim();
-    if(correctList.includes(txt)) o.classList.add('correct');
-    else if(o.classList.contains('selected')) o.classList.add('wrong');
-  });
-  document.getElementById('check-'+qId).disabled=true;
-  var ok=correctList.every(function(c){return selected.includes(c)})&&selected.length===correctList.length;
-  showFeedback(qId,ok,2);
-}
-
-function checkMatch5(qId){
-  var correct=trap5correct;
-  var allCorrect=true;
-  for(var i=1;i<=5;i++){
-    var s=document.getElementById('m3-'+i);
-    s.disabled=true;
-    if(s.value===correct[i-1]) s.classList.add('correct');
-    else{s.classList.add('wrong');allCorrect=false;}
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
   }
-  document.getElementById('check-'+qId).disabled=true;
-  showFeedback(qId,allCorrect,2);
-}
-
-function checkBlank(qId,acceptedAnswers){
-  var input=document.getElementById('blank-'+qId);
-  var val=input.value.trim().toLowerCase();
-  var ok=acceptedAnswers.some(function(a){return val.includes(a.toLowerCase().split(' ')[0])||val===a.toLowerCase()});
-  input.classList.add(ok?'correct':'wrong');
-  input.disabled=true;
-  document.querySelector('#'+qId+' .submit-blank').disabled=true;
-  showFeedback(qId,ok,1);
-}
-
-function nextQ(c,n){
-  document.getElementById('q'+c).classList.remove('active');
-  document.getElementById('q'+n).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showResults(){
-  document.getElementById('q10').classList.remove('active');
-  document.getElementById('results').style.display='block';
-  var pct=Math.round((state.correct/TOTAL)*100);
-  var pass=pct>=70;
-  document.getElementById('res-pct').textContent=pct+'%';
-  document.getElementById('pass-badge').textContent=pass?'PASSED':'KEEP GOING';
-  document.getElementById('pass-badge').className='pass-badge '+(pass?'pass':'fail');
-  document.getElementById('res-title').textContent=pass?'Well done.':'Keep working at it.';
-  document.getElementById('res-sub').textContent=pass?'You can distinguish structural from surface — and you can see the traps before you fall into them. Section 6 applies this design logic across all six pillars.':'Review the intervention design canvas and the real examples. The structural vs. surface distinction and the five policy traps are the core frameworks. Work through a real intervention from your context and test it against both.';
-  document.getElementById('res-correct').textContent=state.correct;
-  document.getElementById('res-score').textContent=state.points;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function retryQuiz(){
-  state={answered:0,correct:0,points:0};
-  document.getElementById('progress-bar').style.width='0%';
-  document.getElementById('progress-text').textContent='0 / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: 0';
-  document.getElementById('results').style.display='none';
-  document.querySelectorAll('.q-card').forEach(function(c){c.classList.remove('active')});
-  document.getElementById('q1').classList.add('active');
-  document.querySelectorAll('.feedback-box').forEach(function(f){f.style.display='none'});
-  document.querySelectorAll('.next-btn').forEach(function(b){b.style.display='none'});
-  document.querySelectorAll('.opt').forEach(function(o){o.className='opt'});
-  document.querySelectorAll('.tf-btn').forEach(function(b){b.className='tf-btn'});
-  document.querySelectorAll('.blank-input').forEach(function(i){i.value='';i.className='blank-input';i.disabled=false});
-  document.querySelectorAll('.submit-blank').forEach(function(b){b.disabled=false});
-  document.querySelectorAll('.match-select').forEach(function(s){s.value='';s.className='match-select';s.disabled=false});
-  document.querySelectorAll('.check-match-btn').forEach(function(b){b.disabled=false});
-  document.querySelectorAll('.multi-opt').forEach(function(o){
-    o.classList.remove('selected','correct','wrong','disabled');
-    o.querySelector('.opt-marker').textContent='□';
-    o.onclick=function(){toggleMulti(this)};
-  });
-  bindAll();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function bindAll(){
-  for(var qId in mcCorrect){
-    (function(id){
-      document.getElementById('opts-'+id).querySelectorAll('.opt').forEach(function(o,i){
-        o.onclick=function(){checkMC(id,this,String.fromCharCode(65+i))};
-      });
-    })(qId);
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
   }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const prev=(()=>{try{const m=JSON.parse(localStorage.getItem('cim_s5_bm1')||'null');const o=m&&m.own;if(!o||!(o.gap||o.str))return'';return [o.city,o.gap,o.str,o.fast?'Fast signal: '+o.fast:''].filter(x=>x&&x.trim()).join('. ')}catch(e){return''}})();
+    h+=`${prev?`<div class="ctx small"><b>From your Intervention Design Canvas:</b> ${esc(prev)}</div>`:''}
+    <p class="hint">Three short sentences are enough: the link your design builds, the fast signal, and the trap you will watch for.</p>
+    <textarea id="open" placeholder="My design builds the link between… The fast signal is… The trap I will watch for is…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Example, City B:</b> The design ties the city’s digital skills courses to local employers and to public contracts, building the link from rising skills to new firms and knowledge jobs.</p><p>The fast signal is the share of course graduates working in a local firm twelve months later, read every quarter by the economy and skills directors together.</p><p style="margin:0"><b>The trap to watch:</b> ignoring system delays. Innovator moves slowly, so the pillar is judged only after five years.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['My design names two pillars and the link it builds between them.','My fast signal moves within a year, and someone is named to read it.','I named the trap my own institution falls into most often.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Take this design into the next section, where you decide which step has to come first.':'Use the same three sentences as the intervention logic of your next proposal or evaluation.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
 }
-bindAll();
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=7?'You can tell a design aimed at the link from one aimed at the score. The real test is the meeting where the visible option is on the table and the structural one is not.':straight>=5?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';
+  return `<div class="eyebrow">Section 6 · What you take away</div>
+  <h2>Does my design build the link?</h2>
+  <p class="printonly small muted">City Intelligence Mastercourse · Section 6 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#efe8da"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">My design: the link, the fast signal and the trap</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='policy'?'On Monday morning':'In your next study'}:</strong> ${role==='policy'?'put the four tests on the cover sheet of the next proposal you sign off, with one line of evidence under each.':'when an intervention disappoints, check the five traps before you conclude the idea was wrong.'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
+}
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
+}
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
+}
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

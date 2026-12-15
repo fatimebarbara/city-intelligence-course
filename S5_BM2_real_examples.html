@@ -1,277 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 · Real Examples — High-Intelligence Interventions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6 · The Trap Test · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
-    --pink:#993556;--pink-pale:#FBEAF0;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:24px}
-  .divider{border:none;border-top:1px solid var(--border-light);margin:24px 0}
-  .sec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:20px 0 12px;display:flex;align-items:center;gap:10px}
-  .sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
 
-  /* Pillar nav */
-  .pillar-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:24px}
-  .pnav{border:1.5px solid var(--border);border-radius:var(--radius);padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg-soft)}
-  .pnav:hover{transform:translateY(-1px)}
-  .pnav-num{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;color:var(--text-muted)}
-  .pnav-name{font-size:11px;font-weight:600;line-height:1.3;color:var(--text)}
-  .pnav.p1.active{background:var(--blue-pale);border-color:var(--blue)} .pnav.p1.active .pnav-num{color:var(--blue)} .pnav.p1.active .pnav-name{color:#0C447C}
-  .pnav.p2.active{background:var(--purple-pale);border-color:var(--purple)} .pnav.p2.active .pnav-num{color:var(--purple)} .pnav.p2.active .pnav-name{color:var(--purple-mid)}
-  .pnav.p3.active{background:var(--green-pale);border-color:var(--green)} .pnav.p3.active .pnav-num{color:var(--green)} .pnav.p3.active .pnav-name{color:#27500A}
-  .pnav.p4.active{background:var(--coral-pale);border-color:var(--coral)} .pnav.p4.active .pnav-num{color:var(--coral)} .pnav.p4.active .pnav-name{color:#712B13}
-  .pnav.p5.active{background:var(--amber-pale);border-color:var(--amber)} .pnav.p5.active .pnav-num{color:var(--amber)} .pnav.p5.active .pnav-name{color:#633806}
-  .pnav.p6.active{background:var(--pink-pale);border-color:var(--pink)} .pnav.p6.active .pnav-num{color:var(--pink)} .pnav.p6.active .pnav-name{color:#72243E}
-
-  /* Panel */
-  .panel{display:none}
-  .panel.visible{display:block}
-  .p-header{border-radius:var(--radius);padding:18px 20px;margin-bottom:20px}
-  .ph-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
-  .ph-name{font-size:20px;font-weight:700;font-family:'Fraunces',Georgia,serif;margin-bottom:6px}
-  .ph-q{font-size:14px;font-weight:600;font-style:italic;margin-bottom:8px}
-  .ph-context{font-size:13px;line-height:1.7}
-
-  /* Example cards */
-  .examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
-  .ex-card{border-radius:var(--radius);padding:18px;border:1px solid var(--border)}
-  .ex-card.symptom{background:#FFF8F7;border-color:#F5C4B3}
-  .ex-card.structural{background:var(--teal-faint);border-color:var(--teal-pale)}
-  .ex-type{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-  .ex-card.symptom .ex-type{color:var(--coral)}
-  .ex-card.structural .ex-type{color:var(--teal-mid)}
-  .ex-title{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.4}
-  .ex-card.symptom .ex-title{color:#712B13}
-  .ex-card.structural .ex-title{color:var(--teal-dark)}
-  .ex-text{font-size:13px;line-height:1.65;color:var(--text-mid);margin-bottom:10px}
-  .ex-why{font-size:12px;padding:8px 10px;border-radius:var(--radius-sm);line-height:1.55}
-  .ex-card.symptom .ex-why{background:#FAECE7;color:#993C1D}
-  .ex-card.structural .ex-why{background:var(--teal-pale);color:var(--teal-dark)}
-
-  /* Audience analysis */
-  .aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-  .aud-card{border-radius:var(--radius-sm);padding:14px}
-  .aud-card.pm{background:var(--teal-faint);border:1px solid var(--teal-pale)}
-  .aud-card.rs{background:#F5F0FF;border:1px solid #D8D4F8}
-  .aud-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
-  .aud-card.pm .aud-label{color:var(--teal-mid)}
-  .aud-card.rs .aud-label{color:var(--purple)}
-  .aud-text{font-size:13px;line-height:1.6;color:var(--text-mid)}
-
-  /* Spillover and traps */
-  .intel-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .intel-tag{font-size:11px;font-weight:600;padding:4px 11px;border-radius:12px}
-  .it-met{background:var(--green-pale);color:var(--green)}
-  .it-risk{background:var(--coral-pale);color:var(--coral)}
-
-  .diagnostic-q{background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px;margin-top:4px}
-  .dq-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px}
-  .dq-text{font-size:14px;font-weight:600;color:var(--text);line-height:1.5;font-family:'Fraunces',Georgia,serif}
-
-  .ph-p1{background:var(--blue-pale)} .ph-p1 .ph-num,.ph-p1 .ph-q{color:var(--blue)} .ph-p1 .ph-name,.ph-p1 .ph-context{color:#0C447C}
-  .ph-p2{background:var(--purple-pale)} .ph-p2 .ph-num,.ph-p2 .ph-q{color:var(--purple)} .ph-p2 .ph-name,.ph-p2 .ph-context{color:var(--purple-mid)}
-  .ph-p3{background:var(--green-pale)} .ph-p3 .ph-num,.ph-p3 .ph-q{color:var(--green)} .ph-p3 .ph-name,.ph-p3 .ph-context{color:#27500A}
-  .ph-p4{background:var(--coral-pale)} .ph-p4 .ph-num,.ph-p4 .ph-q{color:var(--coral)} .ph-p4 .ph-name,.ph-p4 .ph-context{color:#712B13}
-  .ph-p5{background:var(--amber-pale)} .ph-p5 .ph-num,.ph-p5 .ph-q{color:var(--amber)} .ph-p5 .ph-name,.ph-p5 .ph-context{color:#633806}
-  .ph-p6{background:var(--pink-pale)} .ph-p6 .ph-num,.ph-p6 .ph-q{color:var(--pink)} .ph-p6 .ph-name,.ph-p6 .ph-context{color:#72243E}
-
-  @media(max-width:560px){.pillar-nav{grid-template-columns:repeat(3,1fr)}.examples-grid,.aud-grid{grid-template-columns:1fr}}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Trap test ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.plan{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;font:400 16px/1.55 var(--serif);margin:12px 0 0}
+.plan b{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:84px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.trap{border-top:1px solid var(--line);padding:16px 0 6px}
+.trap:first-child{border-top:0;padding-top:0}
+.trap h3{font:500 20px/1.3 var(--serif);margin:0 0 2px}
+.trap .d{font-size:14px;color:var(--muted);margin:0 0 8px}
+.st{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.st:first-of-type{border-top:0}
+.tri{display:flex;gap:4px}
+.tri button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 12.5px var(--sans);padding:6px 10px;cursor:pointer;color:var(--teal-dark);white-space:nowrap}
+.tri button[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.tri button[aria-pressed="true"][data-v="2"]{background:#9a3a1a;border-color:#9a3a1a}
+.tri button[aria-pressed="true"][data-v="1"]{background:#BA7517;border-color:#BA7517}
+.tri button:disabled{cursor:default}
+.res{display:grid;gap:10px}
+.rrow{display:grid;grid-template-columns:200px 1fr 70px;gap:12px;align-items:center;font-size:14.5px}
+.rrow b{font:600 14.5px var(--sans);color:var(--teal-dark)}
+.meter{height:10px;background:#efe9dc;border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px}
+.lvl{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.fix{background:var(--teal-faint);border-radius:4px;padding:12px 14px;margin:14px 0 0;font-size:15px}
+.fix b.h{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:680px){.modes{grid-template-columns:1fr}.st{grid-template-columns:1fr}.rrow{grid-template-columns:1fr 60px}.rrow .meter{grid-column:1/3;grid-row:2}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Section 5 · Real examples</div>
-  <h1 class="bm-title">High-intelligence interventions — what they look like across the six pillars</h1>
-  <p class="bm-sub">For each CII pillar: a symptom response, a structural intervention, what makes the difference, and the intelligence criteria each approach satisfies — or doesn't. Select a pillar to explore.</p>
-
-  <div class="pillar-nav">
-    <div class="pnav p1 active" onclick="show(1)"><p class="pnav-num">01</p><p class="pnav-name">Foundational</p></div>
-    <div class="pnav p2" onclick="show(2)"><p class="pnav-num">02</p><p class="pnav-name">Innovator</p></div>
-    <div class="pnav p3" onclick="show(3)"><p class="pnav-num">03</p><p class="pnav-name">Integrator</p></div>
-    <div class="pnav p4" onclick="show(4)"><p class="pnav-num">04</p><p class="pnav-name">Regenerative</p></div>
-    <div class="pnav p5" onclick="show(5)"><p class="pnav-num">05</p><p class="pnav-name">Connected</p></div>
-    <div class="pnav p6" onclick="show(6)"><p class="pnav-num">06</p><p class="pnav-name">Healthy Society</p></div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 6 · Bonus Material 2</div>
+  <h1>The Trap Test<span class="pq">Twelve statements, five traps, one honest report</span></h1>
+  <p class="lede">Run a design through the five traps that undo good diagnoses. Mark each statement true, partly true or not true. The statements change with your role. Start with City C’s wellbeing plan, then test your own design from the Canvas. You leave with a trap report and the fix for your weakest point.</p>
+  <div class="rolebar no-print">
+    <span>Show me the statements for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
   </div>
+  <div class="bridge">From video 5_2: a diagnosis tells you where to act. The traps decide whether the action lasts.</div>
 
-  <!-- PANEL 1: FOUNDATIONAL -->
-  <div class="panel visible" id="pan1">
-    <div class="p-header ph-p1"><p class="ph-num">Pillar 01 — Foundational</p><p class="ph-name">Building the floor, not the ceiling</p><p class="ph-q">Problem: digital exclusion is concentrating in specific population groups despite city-wide broadband investment.</p><p class="ph-context">A city has invested heavily in broadband infrastructure. Coverage is near-universal. But digital skill levels among adults over 50 and recent migrants remain critically low, and online public service adoption in these groups is minimal. The city's Foundational score looks reasonable at the aggregate — but the distribution hides a structural gap.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Launch a digital literacy campaign</p><p class="ex-text">The city funds an awareness campaign about digital services, produces multilingual leaflets, and creates a website explaining how to access public services online. Uptake remains flat. The populations targeted do not change their behaviour.</p><p class="ex-why">Why it fails: The campaign assumes the barrier is awareness. The structural barrier is skill, trust, and access — none of which a campaign addresses.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Redesign the access pathway — not the infrastructure</p><p class="ex-text">The city partners with existing trusted institutions — libraries, community centres, faith organisations, migrant support networks — to embed digital skill-building at the point of existing community contact. The pathway to digital participation is redesigned around where the excluded populations already are, not where the city expects them to go.</p><p class="ex-why">Why it works: It closes the gap between the infrastructure that exists and the populations who are not yet reaching it — which is the structural problem.</p></div>
+  <section class="card">
+    <h2>Which design are you testing?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="ex"><b>City C’s wellbeing plan</b><span>The imagined plan from video 5_2, with the answers filled in and explained.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My intervention</b><span>Your design from the Intervention Design Canvas, or any proposal on your desk.</span></button>
     </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses structural gap ✓</span>
-      <span class="intel-tag it-met">Spillover into Healthy Society ✓</span>
-      <span class="intel-tag it-met">Feedback mechanism: uptake tracking ✓</span>
-      <span class="intel-tag it-risk">System delay risk: behaviour change is slow</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">The structural lesson here is about distribution, not investment. The question to ask before any infrastructure investment is: who will this not reach, and why? Redesigning the access pathway is usually cheaper and more effective than adding more infrastructure to a system that is already bypassing specific populations.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">This example illustrates the difference between input indicators (broadband coverage) and outcome indicators (actual digital participation). For researchers, it raises the methodological question: at what level of disaggregation does the Foundational score need to be read to reveal this gap? City-level aggregates will not show it.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: which Foundational investment currently exists but is not reaching the populations who most need it? What is the structural barrier between the investment and those populations?</p></div>
-  </div>
+    <div id="plan"></div>
+  </section>
 
-  <!-- PANEL 2: INNOVATOR -->
-  <div class="panel" id="pan2">
-    <div class="p-header ph-p2"><p class="ph-num">Pillar 02 — Innovator</p><p class="ph-name">From knowledge generation to knowledge translation</p><p class="ph-q">Problem: strong R&D investment is producing patents but not jobs or social value in the city that funded it.</p><p class="ph-context">A city has a world-class university, strong Horizon Europe participation, and rising patent output. Its Innovator score is high on generation indicators. But knowledge-intensive employment is not growing. Start-up survival rates are low. The innovation is happening — and leaving.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Increase the R&D budget</p><p class="ex-text">The city allocates additional funding to university research programmes and announces a new innovation district. Research output continues to rise. Knowledge-intensive employment remains flat. The talent that generates the patents relocates to cities with better translation infrastructure.</p><p class="ex-why">Why it fails: More investment in the same direction amplifies the generation capacity without addressing the translation gap — the structural failure between knowledge creation and application.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Build the translation infrastructure</p><p class="ex-text">The city redesigns the pathway between university output and local economic application: technology transfer offices with commercial mandates, procurement policies that favour local start-ups, mentorship structures that connect researchers to entrepreneurs, and residency schemes that keep innovating talent in the city during the critical translation phase.</p><p class="ex-why">Why it works: It addresses the structural gap between generation and translation — which is where the city's Innovator performance is actually breaking down.</p></div>
-    </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses translation gap ✓</span>
-      <span class="intel-tag it-met">Spillover into Foundational (employment) ✓</span>
-      <span class="intel-tag it-risk">Long system delay: 5–8 years for labour market effect</span>
-      <span class="intel-tag it-risk">Visibility trap: translation infrastructure is unglamorous</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">The political economy of innovation policy systematically favours visible inputs — laboratories, campuses, announcement events — over structural translation infrastructure. The diagnosis test: if your city's Innovator score is high but knowledge-intensive employment is not growing, the problem is translation, not generation. The intervention should be in the pathway between them.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">This example illustrates the generation-translation distinction that most innovation indices collapse. For researchers, the CII's separation of input indicators from output indicators within the Innovator pillar is analytically important — it allows you to distinguish cities that are generating knowledge from cities that are converting it into social and economic value.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: is your city's innovation performance concentrated in generation or translation? What is the structural mechanism that is blocking the conversion of knowledge into local economic and social value?</p></div>
-  </div>
+  <section class="card"><h2>The statements</h2><p class="small muted">True means the statement describes the design as it stands. Be strict: a trap you mark now costs less than one you find later.</p><div id="traps"></div></section>
 
-  <!-- PANEL 3: INTEGRATOR -->
-  <div class="panel" id="pan3">
-    <div class="p-header ph-p3"><p class="ph-num">Pillar 03 — Integrator</p><p class="ph-name">When coordination architecture is the intervention</p><p class="ph-q">Problem: health, transport, and housing departments are each performing their mandates well — but the intersections between them are producing outcomes none of them is responsible for.</p><p class="ph-context">A city's departments each report positive output metrics. The transport department is meeting mobility targets. The housing department is meeting construction targets. The health department is meeting care access targets. But chronic disease rates in peripheral areas are rising, and the data shows the cause is a combination of poor transport access, inadequate housing quality, and food environment — all of which fall between departmental mandates.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Create an inter-departmental working group</p><p class="ex-text">A working group is formed, meets quarterly, and produces a joint report. Departments continue to operate to their existing mandates and metrics. The working group has no authority over resource allocation, no shared accountability for cross-domain outcomes, and no mandate to change the structural conditions that produced the problem.</p><p class="ex-why">Why it fails: A working group changes the communication without changing the architecture. It is a coordination gesture, not a coordination mechanism.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Redesign the accountability architecture</p><p class="ex-text">The city creates a shared accountability framework for the cross-domain outcome — chronic disease in peripheral areas — with joint metrics that cut across departmental boundaries. Resource allocation for transport, housing, and food environment is tied to movement on the shared metric. Departments retain their mandates but gain a shared accountability layer they cannot individually satisfy alone.</p><p class="ex-why">Why it works: It changes what departments are accountable for — not just who they talk to. Shared outcomes require shared accountability architecture, not just shared communication.</p></div>
-    </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses structural gap in coordination ✓</span>
-      <span class="intel-tag it-met">Spillover into Healthy Society ✓</span>
-      <span class="intel-tag it-met">Feedback: shared metric creates built-in loop ✓</span>
-      <span class="intel-tag it-risk">High political resistance: shared accountability is threatening</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">The Integrator trap is that coordination is treated as a communication problem rather than an accountability design problem. If your departments are talking more but outcomes at the intersections are not improving, the missing element is not communication — it is shared accountability for the cross-domain outcome.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">This example is a natural experiment in institutional design. For researchers, the CII's Integrator indicators — particularly government effectiveness, open data maturity, and cross-departmental planning — can serve as proxies for accountability architecture quality. Cities with high coordination scores should show better outcomes at pillar intersections.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: where are the most costly outcomes being produced at the intersections between departmental mandates? Who is currently accountable for those outcomes — and who should be?</p></div>
-  </div>
+  <section class="card">
+    <h2>Your trap profile</h2>
+    <div class="res" id="res"></div>
+    <div class="fix" id="fix"></div>
+  </section>
 
-  <!-- PANEL 4: REGENERATIVE -->
-  <div class="panel" id="pan4">
-    <div class="p-header ph-p4"><p class="ph-num">Pillar 04 — Regenerative</p><p class="ph-name">Beyond mitigation — designing for restoration</p><p class="ph-q">Problem: the city is reducing its carbon emissions but not addressing the environmental health burden concentrated in specific districts.</p><p class="ph-context">A city is on track to meet its carbon reduction targets. Its aggregate Regenerative score is improving. But air quality in industrial-adjacent districts is significantly worse than the city average. The populations in these districts have higher rates of respiratory disease, lower life expectancy, and lower Foundational scores. The environmental investment is distributed equally — but the environmental burden is not.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Expand the city-wide green transition programme</p><p class="ex-text">The city accelerates its renewable energy programme and expands its urban greening initiative across all districts equally. The aggregate Regenerative score improves. Air quality in the affected districts improves marginally. The health gap between districts does not close.</p><p class="ex-why">Why it fails: Equal distribution of investment in a context of unequal environmental burden is not a structural response — it is a symmetrical response to an asymmetrical problem.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Target environmental investment by burden, not by geography</p><p class="ex-text">The city maps environmental health burden at district level and redesigns investment allocation to be proportional to burden rather than equal by area. Industrial buffer zones, green infrastructure, transport electrification, and air quality monitoring are concentrated in the highest-burden districts. Progress is measured by the gap between districts, not the aggregate.</p><p class="ex-why">Why it works: It addresses the structural distribution of environmental burden rather than the aggregate environmental performance — which is where the health gap is actually produced.</p></div>
-    </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses structural gap (distribution) ✓</span>
-      <span class="intel-tag it-met">Spillover into Healthy Society and Foundational ✓</span>
-      <span class="intel-tag it-risk">Long system delay: environmental health takes years to respond</span>
-      <span class="intel-tag it-risk">Political resistance: reallocation away from other districts</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">The key diagnostic question for Regenerative intervention design is not "how much are we investing in the green transition?" but "where is the environmental burden concentrated — and is our investment proportional to that burden?" City-level aggregates mask district-level inequity that can persist for decades even as aggregate scores improve.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">The methodological challenge in Regenerative research is the unit of analysis. At city level, environmental performance looks good. At district level, the distribution reveals structural inequity. For researchers, this is an argument for within-city, disaggregated analysis — the CII's city-level scores are a starting point, not an endpoint.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: is your city's environmental investment proportional to its environmental burden — or is it distributed equally in a context where the burden is highly unequal?</p></div>
-  </div>
+  <section class="card">
+    <h2>Your trap report</h2>
+    <p class="small muted">Copy it into the proposal, or keep it for the Synthesis Reflection.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the report</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
-  <!-- PANEL 5: CONNECTED -->
-  <div class="panel" id="pan5">
-    <div class="p-header ph-p5"><p class="ph-num">Pillar 05 — Connected</p><p class="ph-name">When connectivity produces exclusion</p><p class="ph-q">Problem: the city's connectivity infrastructure is world-class — but its benefits are concentrated in central districts and high-income populations.</p><p class="ph-context">A city scores highly on Connected indicators — broadband speed, air connectivity, international networks. It is a genuine hub in European knowledge and economic networks. But mobility access for peripheral residents is poor, data infrastructure is not open, and the city's international connectivity benefits primarily its already-advantaged population. Connection without inclusion is the structural problem.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Market the city's connectivity assets to attract international talent</p><p class="ex-text">The city invests in attracting international talent and remote workers, marketing its connectivity infrastructure. New residents arrive. Housing costs in connected areas rise. The gap between well-connected and poorly-connected districts widens. The city's aggregate Connected score improves further.</p><p class="ex-why">Why it fails: Intensifying use of high-connectivity areas without extending connectivity to excluded populations and districts amplifies the structural gap rather than closing it.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Extend the connectivity benefit — not just the infrastructure</p><p class="ex-text">The city redesigns its connected infrastructure strategy around inclusion: transport connections to peripheral districts linked to employment and education hubs, open data governance that makes city data accessible to local organisations and researchers, and international partnership benefits directed at communities rather than only at institutions. The metric shifts from connectivity assets to connectivity access.</p><p class="ex-why">Why it works: It distinguishes between connectivity infrastructure and connectivity benefit — and addresses the structural barrier between them.</p></div>
-    </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses structural gap (inclusion) ✓</span>
-      <span class="intel-tag it-met">Spillover into Foundational ✓</span>
-      <span class="intel-tag it-met">Feedback: district-level access metrics ✓</span>
-      <span class="intel-tag it-risk">Visibility trap: open data governance is not photogenic</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">The diagnostic question for Connected interventions is: who is the connectivity for? High aggregate connectivity scores can coexist with structural exclusion at the district or demographic level. The structural intervention targets the access pathway — not the infrastructure — for the populations currently not reaching the connectivity benefit.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">For researchers, this panel illustrates the Connected-Foundational relationship that the CII is designed to surface. High Connected performance with low Foundational performance signals a city where connectivity infrastructure exists but is not universally accessible. This is one of the most analytically rich pillar divergences in the framework.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: who is benefiting from your city's connectivity infrastructure — and who is structurally excluded from that benefit? What is the pathway from the infrastructure to the excluded population?</p></div>
-  </div>
-
-  <!-- PANEL 6: HEALTHY SOCIETY -->
-  <div class="panel" id="pan6">
-    <div class="p-header ph-p6"><p class="ph-num">Pillar 06 — Healthy Society</p><p class="ph-name">Health as the accountability outcome — not the target sector</p><p class="ph-q">Problem: avoidable mortality is rising among working-age adults in specific districts, despite the health system meeting access targets.</p><p class="ph-context">A city's health system is performing to target on access indicators — GP coverage, hospital beds, preventive care uptake. Avoidable mortality among working-age adults in two peripheral districts is rising. The health department has investigated and concluded the health system is not the cause. The cause is the intersection of poor housing quality, food insecurity, transport barriers to employment, and social isolation — none of which is within the health mandate.</p></div>
-    <div class="examples-grid">
-      <div class="ex-card symptom"><p class="ex-type">Symptom response</p><p class="ex-title">Expand health system capacity in the affected districts</p><p class="ex-text">The city funds additional GP surgeries and a mobile health unit for the affected districts. Care access improves. Avoidable mortality continues to rise. The health system is treating the consequences of conditions it did not create and cannot structurally address.</p><p class="ex-why">Why it fails: Expanding health system capacity in areas where the health burden is produced by housing, food, transport, and social isolation addresses the wrong lever entirely.</p></div>
-      <div class="ex-card structural"><p class="ex-type">Structural intervention</p><p class="ex-title">Redesign accountability for the cross-domain health determinants</p><p class="ex-text">The city establishes a shared outcome framework for the affected districts — tracking avoidable mortality alongside housing quality, food environment, transport access, and social isolation indicators. Departments responsible for each domain are accountable for movement on the shared metric. The health system shifts from sole accountability to one member of a coordinated accountability network.</p><p class="ex-why">Why it works: It treats health as the accountability outcome — the result — and restructures cross-domain responsibility for the conditions that produce it. This is health as invisible infrastructure made structurally explicit.</p></div>
-    </div>
-    <p class="sec-label">Intelligence criteria</p>
-    <div class="intel-row">
-      <span class="intel-tag it-met">Addresses structural gap (cross-domain accountability) ✓</span>
-      <span class="intel-tag it-met">Spillover into Integrator ✓</span>
-      <span class="intel-tag it-met">Feedback: avoidable mortality as shared metric ✓</span>
-      <span class="intel-tag it-risk">Long delay: social determinant effects take 5–10 years</span>
-    </div>
-    <div class="aud-grid">
-      <div class="aud-card pm"><p class="aud-label">For policymakers</p><p class="aud-text">This is the full realisation of the Section 4 argument. When health outcomes are driven by decisions made outside the health sector, expanding the health system is not a structural response. The structural response redesigns who is accountable for the conditions that produce the health outcome — which requires cross-domain governance architecture, not health investment.</p></div>
-      <div class="aud-card rs"><p class="aud-label">For researchers</p><p class="aud-text">For researchers, this example is a test case for the CII's cross-pillar diagnostic logic. The Healthy Society outcome is driven by Integrator failure — not by health system underperformance. Research that evaluates this intervention only through health indicators will miss the structural mechanism. Multi-pillar, longitudinal evaluation is required.</p></div>
-    </div>
-    <div class="diagnostic-q"><p class="dq-label">Diagnostic question</p><p class="dq-text">In your context: which health outcomes are being produced by decisions made outside the health sector — and who is currently accountable for those decisions? What structural change would make them accountable for the health consequence?</p></div>
-  </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City C is a real city from the City Intelligence Index, version 1, shown without its name. Its wellbeing plan is imagined for this exercise.</p>
 </div>
+
 <script>
-function show(n){
-  for(var i=1;i<=6;i++){
-    document.getElementById('pan'+i).classList.remove('visible');
-    document.querySelectorAll('.pnav')[i-1].classList.remove('active');
-  }
-  document.getElementById('pan'+n).classList.add('visible');
-  document.querySelectorAll('.pnav')[n-1].classList.add('active');
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const TRAPS=[
+ {n:'Scaling too fast',d:'Rolling out everywhere before anyone knows why it worked.',
+  s:[{policy:'The plan goes city-wide before a pilot has shown why it works.',research:'The design assumes an effect found in one setting will hold in every district.'},
+     {policy:'The rollout date was fixed before any trial results were known.',research:'There is no way to compare early sites with later ones.'}],
+  fix:{policy:'Start in two districts, and agree in advance what result would justify the next six.',research:'Stagger the rollout so that early and late districts can be compared.'},
+  ex:'Hubs in every district within twelve months leaves no time to learn what works in the first two.'},
+ {n:'Optimising for visibility',d:'Funding what can be seen over what changes the structure.',
+  s:[{policy:'The most visible part of the plan takes most of the budget.',research:'Countable outputs such as openings, events and reach are the main measures of success.'},
+     {policy:'The change in how departments work together has no budget line of its own.',research:'Changes in coordination or rules are left out of what the evaluation measures.'}],
+  fix:{policy:'Give the coordinating change its own budget line and its own name, so it can be defended in the budget round.',research:'Measure the structural change itself, alongside the outputs.'},
+  ex:'A campaign and new buildings are easy to show. Nothing in the plan changes how services work together.'},
+ {n:'Ignoring system delays',d:'Judging a slow change on a fast clock.',
+  s:[{policy:'Success will be judged within one budget year.',research:'The evaluation window is shorter than the time this pillar usually takes to move.'},
+     {policy:'Nobody has written down how long the outcome should take to show.',research:'The expected lag between action and outcome is not stated.'}],
+  fix:{policy:'Write the date of judgement into the decision, with the fast signal to watch until then.',research:'State the expected lag and set the evaluation window to match it.'},
+  ex:'The next edition of the index is a few years away, which helps. Nobody has said how long a change in wellbeing should take.'},
+ {n:'The single-pillar fix',d:'Acting on the low score while a neighbouring pillar sets the ceiling.',
+  s:[{policy:'One department owns the plan and its budget.',research:'The design models the target pillar on its own, without the pillars that set its ceiling.'},
+     {policy:'The plan does not ask what the neighbouring pillars are doing to the problem.',research:'No variable from a neighbouring pillar is included as a possible cause.'},
+     {policy:'The diagnosis points to a link between two pillars, and the plan acts only on the one with the low score.',research:'The intervention acts on an outcome, and leaves out the broken connection the diagnosis found.'}],
+  fix:{policy:'Bring the department on the other side of the broken connection into the plan, with a share of the budget.',research:'Model the neighbouring pillar as a cause, and test it.'},
+  ex:'Integrator fell by about five points in the same years as Healthy Society. The plan never asks what changed in how services work together.'},
+ {n:'Designing without feedback',d:'No early signal, so the city watches the average.',
+  s:[{policy:'The first figure the city will see is the overall score in the next edition of the index.',research:'There is no indicator that moves within a year.'},
+     {policy:'Nobody is named to read the early signal and act on it.',research:'The data plan has no point at which the design can be adjusted.'},
+     {policy:'The plan would carry on unchanged even if the first signals were poor.',research:'Results will only be reported at the end.'}],
+  fix:{policy:'Name one signal that moves within a year, and one person who reads it every quarter.',research:'Add a leading indicator and an interim point where the design can change.'},
+  ex:'City C’s overall score barely moved while two pillars fell by five. A plan judged on the index alone would see almost nothing.'}
+];
+const EXPLAN='A citywide wellbeing campaign, with a wellbeing hub opening in every district within twelve months. Run by the health department. Success judged on the Healthy Society score in the next edition of the index.';
+const EXANS=[[2,1],[2,1],[0,2],[2,2,2],[2,2,1]];
+const EXFIX='A smaller design would start in two districts, with a shared budget between social services and health, and the share of residents with someone to talk to as the fast signal, read every quarter.';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s5_bm2',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blankA=()=>TRAPS.map(t=>t.s.map(()=>null));
+let S={m:'ex',plan:'',a:blankA()};try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);if(!Array.isArray(S.a)||S.a.length!==5)S.a=blankA()}catch(e){}
+if(!S.plan){try{const c=JSON.parse(localStorage.getItem('cim_s5_bm1')||'null');const o=c&&c.own;if(o&&(o.str||o.first))S.plan=[o.city,o.str,o.first?'First move: '+o.first:''].filter(x=>x&&x.trim()).join('. ')}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const A=()=>ex()?EXANS:S.a;
+const LBL=['Not true','Partly','True'];
+function risk(i){const a=A()[i],answered=a.filter(v=>v!=null);if(!answered.length)return null;return answered.reduce((s,v)=>s+v,0)/(answered.length*2)}
+const lvl=r=>r==null?['Not marked','#5a6860']:r>=.6?['High','#9a3a1a']:r>=.3?['Watch','#BA7517']:['Low','#3B6D11'];
+function worst(){let b=-1,bi=null;TRAPS.forEach((_,i)=>{const r=risk(i);if(r!=null&&r>b){b=r;bi=i}});return b>0?bi:null}
+function draw(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  $('#plan').innerHTML=ex()?`<div class="plan"><b>City C · the plan</b>${EXPLAN}</div>`:`<label class="f" for="planbox" style="display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px">Describe the design in two or three sentences</label><textarea id="planbox" placeholder="What it does, who runs it, how success will be judged…">${esc(S.plan)}</textarea>`;
+  const pb=$('#planbox');if(pb)pb.oninput=()=>{S.plan=pb.value;save();note()};
+  $('#traps').innerHTML=TRAPS.map((t,i)=>`<div class="trap"><h3>${i+1} · ${t.n}</h3><p class="d">${t.d}</p>${t.s.map((s,j)=>`<div class="st"><span>${esc(s[role])}</span><div class="tri" role="group" aria-label="${esc(s[role])}">${LBL.map((l,v)=>`<button type="button" data-i="${i}" data-j="${j}" data-v="${v}" aria-pressed="${A()[i][j]===v}" ${ex()?'disabled':''}>${l}</button>`).join('')}</div></div>`).join('')}${ex()?`<div class="rl"><strong>City C:</strong> ${t.ex}</div>`:''}</div>`).join('');
+  $$('[data-v]').forEach(b=>b.onclick=()=>{S.a[+b.dataset.i][+b.dataset.j]=+b.dataset.v;save();draw()});
+  results();
 }
+function results(){
+  $('#res').innerHTML=TRAPS.map((t,i)=>{const r=risk(i),[l,c]=lvl(r);return `<div class="rrow"><b>${t.n}</b><div class="meter"><i style="width:${r==null?0:Math.max(4,r*100)}%;background:${c}"></i></div><span class="lvl" style="color:${c}">${l}</span></div>`}).join('');
+  const w=worst();
+  $('#fix').innerHTML=w==null?`<b class="h">Your weakest point</b>Mark the statements above to see which trap your design is most exposed to.`:`<b class="h">Your weakest point · ${TRAPS[w].n}</b>${ROLES[role]}: ${TRAPS[w].fix[role]}${ex()?`<br><br><b>For City C:</b> ${EXFIX}`:''}`;
+  note();
+}
+function note(){
+  const w=worst(),lines=TRAPS.map((t,i)=>`  ${t.n}: ${lvl(risk(i))[0]}`).join('\n');
+  const plan=ex()?EXPLAN:(S.plan.trim()||'…');
+  $('#note').textContent=`Trap report${ex()?' · City C (worked example)':' · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+Design: ${plan}
+Exposure, by trap:
+${lines}
+Weakest point: ${w==null?'…':TRAPS[w].n}
+Fix: ${w==null?'…':TRAPS[w].fix[role]}${ex()?'\n'+EXFIX:''}`;
+}
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();draw()});
+$('#reset').onclick=()=>{if(confirm('Clear your answers and your design description?')){S.a=blankA();S.plan='';save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the report',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

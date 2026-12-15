@@ -1,353 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 5 · The Intervention Design Canvas</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6 · Intervention Design Canvas · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
-    --warn:#9a3a1a;--warn-pale:#fbefe9;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
-  .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
-  .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
-  .sec-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
-  .sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
-  textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;outline:none;transition:border-color .15s;min-height:64px}
-  textarea:focus,input[type=text]:focus{border-color:var(--teal-light)}
-  textarea::placeholder,input::placeholder{color:#b0b0b0}
-  .field-group{margin-bottom:18px}
-  .field-label{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px;display:block}
-  .field-sub{font-size:12px;color:var(--text-muted);margin-bottom:7px;line-height:1.55}
 
-  /* Canvas sections */
-  .canvas-section{border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px}
-  .cs-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-  .cs-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;background:var(--teal-pale);color:var(--teal-dark);border:1px solid var(--teal-light)}
-  .cs-title{font-size:15px;font-weight:700;color:var(--text);flex:1}
-  .cs-why{font-size:12px;color:var(--text-muted);line-height:1.55;font-style:italic;margin-top:2px}
-
-  /* Intelligence test */
-  .intel-test{margin-top:20px}
-  .it-title{font-size:13px;font-weight:700;color:var(--teal-mid);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-  .it-title::after{content:'';flex:1;height:1px;background:var(--teal-pale)}
-  .it-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)}
-  .it-row:last-child{border-bottom:none}
-  .it-check{flex-shrink:0;margin-top:2px}
-  .it-check input{width:16px;height:16px;cursor:pointer;accent-color:var(--teal)}
-  .it-label{font-size:13px;color:var(--text);line-height:1.55;flex:1}
-  .it-label span{color:var(--text-muted);font-size:12px;display:block;margin-top:2px}
-
-  /* Score display */
-  .score-wrap{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-top:20px;display:none}
-  .score-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .score-title{font-size:13px;font-weight:700;color:var(--text)}
-  .score-num{font-size:24px;font-weight:700;color:var(--teal)}
-  .score-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .sbar-row{display:flex;align-items:center;gap:8px}
-  .sbar-label{font-size:12px;color:var(--text-muted);min-width:90px}
-  .sbar-outer{flex:1;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden}
-  .sbar-inner{height:100%;border-radius:3px;background:var(--teal);transition:width .4s}
-  .sbar-val{font-size:12px;font-weight:700;color:var(--teal);min-width:24px;text-align:right}
-
-  /* Trap checker */
-  .trap-card{border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;transition:border-color .2s}
-  .trap-card.flagged{border-color:#F09595;background:var(--warn-pale)}
-  .trap-card.cleared{border-color:#97C459;background:var(--green-pale)}
-  .trap-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .trap-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-  .trap-name{font-size:14px;font-weight:700;color:var(--text);flex:1}
-  .trap-status{font-size:11px;font-weight:700;padding:2px 10px;border-radius:12px}
-  .trap-card.flagged .trap-status{background:#F7C1C1;color:var(--warn)}
-  .trap-card.cleared .trap-status{background:var(--green-pale);color:var(--green)}
-  .trap-q{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:10px}
-  .trap-btns{display:flex;gap:8px}
-  .trap-btn{border:1px solid var(--border);border-radius:16px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
-  .trap-btn:hover{background:var(--bg)}
-  .trap-btn.yes-sel{background:var(--warn-pale);border-color:#F09595;color:var(--warn)}
-  .trap-btn.no-sel{background:var(--green-pale);border-color:#97C459;color:var(--green)}
-  .trap-note{margin-top:8px;display:none}
-  .trap-note textarea{min-height:48px;font-size:13px}
-
-  /* Canvas summary */
-  .canvas-summary{background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius);padding:22px;margin-top:20px}
-  .csum-title{font-size:15px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--teal-dark);margin-bottom:14px}
-  .csum-row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--teal-pale)}
-  .csum-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .csum-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:3px}
-  .csum-val{font-size:14px;color:var(--teal-dark);line-height:1.6;font-family:'Fraunces',Georgia,serif;font-style:italic}
-  .csum-empty{color:var(--text-muted);font-style:normal;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px}
-  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-  .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
-  .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
-  .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease;width:0%}
-  .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Design canvas ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.steps button{all:unset;cursor:pointer;font:600 12.5px var(--sans);padding:7px 11px;border-radius:3px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.steps button[aria-current="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.steps button.done{color:var(--copper);border-color:var(--copper)}
+.steps button:focus-visible{outline:3px solid var(--p5)}
+.panel h3{font:500 22px/1.3 var(--serif);margin:0 0 6px}
+.panel .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+textarea{min-height:78px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--p5);border-color:transparent}
+.model{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:14px 0 0;font-size:15px}
+.model b.h{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+.auto{background:var(--teal-faint);border-radius:4px;padding:12px 14px;font-size:15px;margin:10px 0 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+.vs>div{border-radius:4px;padding:12px 14px;font-size:14.5px}
+.vs .sym{background:#f3efe6;color:var(--muted)}
+.vs .str{background:#fdf7f2;border:1px solid var(--copper)}
+.vs b{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.vs .sym b{color:var(--muted)}.vs .str b{color:var(--copper)}
+.test{border-top:1px solid var(--line);padding:14px 0 4px}
+.test:first-of-type{border-top:0}
+.test h4{font:600 15.5px var(--sans);color:var(--teal-dark);margin:0 0 2px}
+.test p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+.yn{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.yn button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 13.5px var(--sans);padding:7px 12px;cursor:pointer;color:var(--teal-dark)}
+.yn button[aria-pressed="true"][data-v="Yes"]{background:#3B6D11;border-color:#3B6D11;color:#fff}
+.yn button[aria-pressed="true"][data-v="Partly"]{background:#BA7517;border-color:#BA7517;color:#fff}
+.yn button[aria-pressed="true"][data-v="No"]{background:#9a3a1a;border-color:#9a3a1a;color:#fff}
+.yn button:disabled{cursor:default}
+.score{display:flex;gap:6px;align-items:center;margin:12px 0 0;font:600 14px var(--sans)}
+.score i{display:inline-block;width:26px;height:8px;border-radius:4px;background:#e6e0d3}
+.score i.y{background:#3B6D11}.score i.p{background:#BA7517}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:680px){.modes,.vs{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Section 5 · Intervention design canvas</div>
-  <h1 class="bm-title">Designing your intelligent intervention</h1>
-  <p class="bm-sub">A structured design canvas — from the diagnosis you built in Section 4 to a fully tested intervention design. Works through the four criteria for city intelligence and stress-tests against the five policy traps.</p>
-  <div class="intro-note">Start from your Section 4 diagnosis. If you completed the diagnostic template or the 20-minute exercise, bring those outputs here. The canvas builds on that work — it does not restart from scratch.</div>
-
-  <div class="progress-row">
-    <span class="progress-label">Canvas completion</span>
-    <div class="progress-outer"><div class="progress-inner" id="pbar"></div></div>
-    <span class="progress-pct" id="pct">0%</span>
-  </div>
-
-  <!-- BLOCK 1: THE DIAGNOSIS FOUNDATION -->
-  <div class="canvas-section" id="b1">
-    <div class="cs-header">
-      <div class="cs-num">1</div>
-      <div><p class="cs-title">The diagnosis foundation</p><p class="cs-why">Your intervention must be anchored in your Section 4 diagnosis. Name the structural gap and attribution question before designing anything.</p></div>
-    </div>
-    <div class="field-group">
-      <label class="field-label">The structural gap your intervention addresses</label>
-      <p class="field-sub">Two pillars and the missing connection between them — from your Section 4 diagnosis.</p>
-      <input type="text" id="f-gap" placeholder="The gap between [pillar] and [pillar] — in my context, this manifests as..." oninput="updateCanvas()">
-    </div>
-    <div class="field-group">
-      <label class="field-label">Your attribution question</label>
-      <p class="field-sub">Which decisions, in which domains, are most likely producing the pattern you see?</p>
-      <textarea id="f-attr" placeholder="The pattern I see is most likely produced by decisions in [domain] — specifically [mechanism]..." oninput="updateCanvas()"></textarea>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 6 · Bonus Material 1</div>
+  <h1>Intervention Design Canvas<span class="pq">From the broken connection to a design worth defending</span></h1>
+  <p class="lede">Four steps: start from the gap, set the obvious response beside the structural one, run the four tests, then choose the signal that tells you early whether it works. Walk through City B first, then design your own. You leave with a one-page intervention brief.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge" id="bridge">From video 5_1: the low score tells you where to look. The broken connection tells you what to build.</div>
 
-  <!-- BLOCK 2: THE INTERVENTION -->
-  <div class="canvas-section" id="b2">
-    <div class="cs-header">
-      <div class="cs-num">2</div>
-      <div><p class="cs-title">The intervention design</p><p class="cs-why">Describe what you will actually do — at the level of structural change, not policy announcement.</p></div>
+  <section class="card">
+    <h2>Whose design?</h2>
+    <div class="modes" id="modes">
+      <button type="button" class="mode" data-m="ex"><b>City B, worked example</b><span>The city from videos 4_2 and 5_1, shown without its name. A model answer at each step.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My intervention</b><span>Start from your own diagnosis. If you filled in the Diagnostic Template in the previous section, it is brought in for you.</span></button>
     </div>
-    <div class="field-group">
-      <label class="field-label">The symptom response (what you are NOT doing)</label>
-      <p class="field-sub">Name the obvious, surface-level response to the problem — the one that would treat the symptom.</p>
-      <textarea id="f-symptom" placeholder="The surface response would be to [action] — but this addresses only [symptom], not [structural cause]..." oninput="updateCanvas()" style="min-height:52px"></textarea>
-    </div>
-    <div class="field-group">
-      <label class="field-label">The structural intervention (what you ARE doing)</label>
-      <p class="field-sub">Name the structural change — what connection are you building, what loop are you closing, what pathway are you redesigning?</p>
-      <textarea id="f-structural" placeholder="The structural intervention is [specific change] — it addresses the gap by [mechanism], rather than addressing only the symptom..." oninput="updateCanvas()"></textarea>
-    </div>
-    <div class="field-group">
-      <label class="field-label">The first move</label>
-      <p class="field-sub">The smallest, most testable action that begins the structural change. Not the whole intervention — the first step that allows the system to respond.</p>
-      <textarea id="f-firstmove" placeholder="The first move is [specific, bounded, measurable action] — it tests the hypothesis that [mechanism] by [how it tests it]..." oninput="updateCanvas()" style="min-height:52px"></textarea>
-    </div>
-  </div>
+  </section>
 
-  <!-- BLOCK 3: FOUR INTELLIGENCE CRITERIA -->
-  <div class="canvas-section" id="b3">
-    <div class="cs-header">
-      <div class="cs-num">3</div>
-      <div><p class="cs-title">The four intelligence criteria</p><p class="cs-why">Test your intervention against the four questions that determine whether it has the hallmarks of city intelligence.</p></div>
-    </div>
-    <div class="intel-test">
-      <p class="it-title">Check each criterion your intervention satisfies</p>
-      <div class="it-row"><div class="it-check"><input type="checkbox" id="ic1" onchange="updateScore();updateCanvas()"></div><label class="it-label" for="ic1">It addresses the structural gap — not just the symptom<span>The intervention targets the broken connection, not only the outcome the broken connection produces</span></label></div>
-      <div class="it-row"><div class="it-check"><input type="checkbox" id="ic2" onchange="updateScore();updateCanvas()"></div><label class="it-label" for="ic2">It accounts for system time delays<span>The design acknowledges how long this type of change takes in this type of system — and does not set expectations that will trigger premature abandonment</span></label></div>
-      <div class="it-row"><div class="it-check"><input type="checkbox" id="ic3" onchange="updateScore();updateCanvas()"></div><label class="it-label" for="ic3">It creates spillover effects in at least one adjacent pillar<span>Strengthening the target pillar will measurably improve performance in at least one connected pillar</span></label></div>
-      <div class="it-row"><div class="it-check"><input type="checkbox" id="ic4" onchange="updateScore();updateCanvas()"></div><label class="it-label" for="ic4">It includes a built-in feedback mechanism<span>A feedback loop is designed into the intervention from the start — not added as a post-hoc evaluation</span></label></div>
-    </div>
-    <div class="score-wrap" id="score-wrap">
-      <div class="score-header">
-        <span class="score-title">Intelligence score</span>
-        <span class="score-num" id="score-num">0 / 4</span>
-      </div>
-      <p id="score-text" style="font-size:13px;color:var(--text-mid);line-height:1.6;margin-bottom:12px"></p>
-    </div>
-    <div class="field-group" style="margin-top:14px">
-      <label class="field-label">For any criterion not yet satisfied — what would it take to satisfy it?</label>
-      <textarea id="f-gaps-intel" placeholder="The criteria I have not yet satisfied are [criteria]. To satisfy them, the design would need to [changes]..." oninput="updateCanvas()" style="min-height:52px"></textarea>
-    </div>
-  </div>
+  <section class="card panel">
+    <nav class="steps no-print" id="steps" aria-label="Steps"></nav>
+    <div id="panel"></div>
+    <div class="nav no-print" style="display:flex;gap:10px;margin-top:18px"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next step</button></div>
+  </section>
 
-  <!-- BLOCK 4: SPILLOVER EFFECTS -->
-  <div class="canvas-section" id="b4">
-    <div class="cs-header">
-      <div class="cs-num">4</div>
-      <div><p class="cs-title">Spillover effects across pillars</p><p class="cs-why">Map how strengthening your target pillar will affect the others. An intervention that only affects one pillar is rarely structural enough.</p></div>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Target pillar and predicted improvement</label>
-      <textarea id="f-target" placeholder="If [target pillar] strengthens through this intervention, the most likely improvement is [specific outcome]..." oninput="updateCanvas()" style="min-height:52px"></textarea>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Spillover into adjacent pillars</label>
-      <p class="field-sub">Name at least one pillar that would benefit — and what the mechanism is.</p>
-      <textarea id="f-spillover" placeholder="The most significant spillover effect is into [pillar], because [mechanism connecting the two]..." oninput="updateCanvas()"></textarea>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Risk of negative spillover</label>
-      <p class="field-sub">In complex systems, every intervention has unintended consequences. Which pillar could be negatively affected — and how would you monitor for it?</p>
-      <textarea id="f-risk" placeholder="The pillar most at risk of negative spillover is [pillar], because [mechanism]. I would monitor this by [indicator or signal]..." oninput="updateCanvas()" style="min-height:52px"></textarea>
-    </div>
-  </div>
+  <section class="card">
+    <h2>Your intervention brief</h2>
+    <p class="small muted">Builds as you work. Take it into the Trap Test next, then into a proposal, a funding bid or a research design.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the brief</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my design</button></div>
+  </section>
 
-  <!-- BLOCK 5: POLICY TRAP CHECK -->
-  <div class="canvas-section" id="b5">
-    <div class="cs-header">
-      <div class="cs-num">5</div>
-      <div><p class="cs-title">Policy trap check</p><p class="cs-why">Run your intervention through the five traps. Flag any that apply and describe how you will address them.</p></div>
-    </div>
-
-    <div class="trap-card" id="t1">
-      <div class="trap-header"><span class="trap-num">Trap 01</span><span class="trap-name">Scaling too fast</span><span class="trap-status" id="ts1">Not checked</span></div>
-      <p class="trap-q">Does your design assume the first move will be replicated at scale before results are confirmed? Is there political pressure to scale immediately?</p>
-      <div class="trap-btns"><button class="trap-btn" onclick="setTrap('t1','ts1',true,this)">Yes — this is a risk</button><button class="trap-btn" onclick="setTrap('t1','ts1',false,this)">No — design accounts for this</button></div>
-      <div class="trap-note" id="tn1"><textarea placeholder="How will you protect against premature scaling?..." oninput="updateCanvas()"></textarea></div>
-    </div>
-
-    <div class="trap-card" id="t2">
-      <div class="trap-header"><span class="trap-num">Trap 02</span><span class="trap-name">Optimising for visibility</span><span class="trap-status" id="ts2">Not checked</span></div>
-      <p class="trap-q">Is the structural element of your intervention the most visible part — or is it invisible while a more photogenic surface component gets the attention and resources?</p>
-      <div class="trap-btns"><button class="trap-btn" onclick="setTrap('t2','ts2',true,this)">Yes — this is a risk</button><button class="trap-btn" onclick="setTrap('t2','ts2',false,this)">No — design accounts for this</button></div>
-      <div class="trap-note" id="tn2"><textarea placeholder="How will you ensure structural work is resourced even when invisible?..." oninput="updateCanvas()"></textarea></div>
-    </div>
-
-    <div class="trap-card" id="t3">
-      <div class="trap-header"><span class="trap-num">Trap 03</span><span class="trap-name">Ignoring system delays</span><span class="trap-status" id="ts3">Not checked</span></div>
-      <p class="trap-q">Have you specified how long this type of structural change takes in this system — and communicated that timeline to stakeholders who control the intervention's continuity?</p>
-      <div class="trap-btns"><button class="trap-btn" onclick="setTrap('t3','ts3',true,this)">Yes — this is a risk</button><button class="trap-btn" onclick="setTrap('t3','ts3',false,this)">No — design accounts for this</button></div>
-      <div class="trap-note" id="tn3"><textarea placeholder="What is the realistic timeline — and who needs to understand it before the intervention begins?..." oninput="updateCanvas()"></textarea></div>
-    </div>
-
-    <div class="trap-card" id="t4">
-      <div class="trap-header"><span class="trap-num">Trap 04</span><span class="trap-name">The single-pillar fix</span><span class="trap-status" id="ts4">Not checked</span></div>
-      <p class="trap-q">Does your intervention depend on performance in adjacent pillars that are currently weak? Have you accounted for the ceiling those adjacent weaknesses will impose?</p>
-      <div class="trap-btns"><button class="trap-btn" onclick="setTrap('t4','ts4',true,this)">Yes — this is a risk</button><button class="trap-btn" onclick="setTrap('t4','ts4',false,this)">No — design accounts for this</button></div>
-      <div class="trap-note" id="tn4"><textarea placeholder="Which adjacent pillar weakness is most likely to limit your intervention — and how have you designed around it?..." oninput="updateCanvas()"></textarea></div>
-    </div>
-
-    <div class="trap-card" id="t5">
-      <div class="trap-header"><span class="trap-num">Trap 05</span><span class="trap-name">No feedback mechanism</span><span class="trap-status" id="ts5">Not checked</span></div>
-      <p class="trap-q">Is there a specific, designed feedback mechanism built into the intervention from the start — not added later as an evaluation?</p>
-      <div class="trap-btns"><button class="trap-btn" onclick="setTrap('t5','ts5',true,this)">Yes — this is a risk</button><button class="trap-btn" onclick="setTrap('t5','ts5',false,this)">No — design accounts for this</button></div>
-      <div class="trap-note" id="tn5"><textarea placeholder="Describe the feedback mechanism — what signal will tell you the intervention is working or not?..." oninput="updateCanvas()"></textarea></div>
-    </div>
-  </div>
-
-  <!-- CANVAS SUMMARY -->
-  <div class="canvas-summary" id="canvas-summary">
-    <p class="csum-title">Your intervention design — summary</p>
-    <div class="csum-row"><p class="csum-label">Structural gap addressed</p><p class="csum-val" id="sum-gap"><span class="csum-empty">Complete Block 1</span></p></div>
-    <div class="csum-row"><p class="csum-label">The structural intervention</p><p class="csum-val" id="sum-structural"><span class="csum-empty">—</span></p></div>
-    <div class="csum-row"><p class="csum-label">First move</p><p class="csum-val" id="sum-firstmove"><span class="csum-empty">—</span></p></div>
-    <div class="csum-row"><p class="csum-label">Intelligence criteria met</p><p class="csum-val" id="sum-intel"><span class="csum-empty">—</span></p></div>
-    <div class="csum-row"><p class="csum-label">Primary spillover effect</p><p class="csum-val" id="sum-spillover"><span class="csum-empty">—</span></p></div>
-    <div class="csum-row" style="border-bottom:none;padding-bottom:0;margin-bottom:0"><p class="csum-label">Traps flagged</p><p class="csum-val" id="sum-traps"><span class="csum-empty">—</span></p></div>
-  </div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City B is a real city from the City Intelligence Index, version 1, shown without its name as on fatimebarbara.vision. The intervention for City B is an illustration and claims no result.</p>
 </div>
+
 <script>
-var trapStates={t1:null,t2:null,t3:null,t4:null,t5:null};
-
-function setTrap(cardId,statusId,isRisk,btn){
-  var card=document.getElementById(cardId);
-  var status=document.getElementById(statusId);
-  var note=document.getElementById('t'+cardId.slice(-1)+'n'.replace('tn',''));
-  var noteId='tn'+cardId.slice(-1);
-  var noteEl=document.getElementById(noteId);
-
-  card.querySelectorAll('.trap-btn').forEach(function(b){b.classList.remove('yes-sel','no-sel')});
-  if(isRisk){
-    btn.classList.add('yes-sel');
-    card.className='trap-card flagged';
-    status.textContent='Flagged';
-    noteEl.style.display='block';
-    trapStates[cardId]=true;
-  } else {
-    btn.classList.add('no-sel');
-    card.className='trap-card cleared';
-    status.textContent='Cleared';
-    noteEl.style.display='none';
-    trapStates[cardId]=false;
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const PAIRS=[[0,5],[2,5],[0,1],[4,1],[3,5]];
+const STEPS=['The gap','The design','Four tests','Signals and time'];
+const TESTS=[
+ {k:'gap',t:'The gap',q:'Does it build the broken connection, or does it lift one score on its own?'},
+ {k:'time',t:'Time',q:'Does it say how long this system takes to respond, and judge itself on that clock?'},
+ {k:'spill',t:'Spillover',q:'Does it strengthen at least one neighbouring pillar?'},
+ {k:'feed',t:'Feedback',q:'Does it tell the city early whether it is working?'}
+];
+const EX={
+ city:'City B, an industrial, ageing metro in Eastern Europe',
+ gap:'Foundational → Innovator. Foundational rose by 11 points since 2020; Innovator rose by less than 2 and sits among the lowest in Europe. Skills and access have yet to feed new firms and knowledge jobs.',
+ sym:'An innovation hub in the city centre, with a start-up prize and a campaign to bring a large firm from abroad.',
+ str:'Tie the city’s digital skills courses to local employers and to public contracts. Employers help shape each course and offer paid placements before it starts. City contracts are split into lots that small local firms can bid for.',
+ first:'In one district, three local employers design one course with the skills provider, with placements agreed before the first session.',
+ tests:{gap:['Yes','It builds the link between people with new skills and firms that could hire them.'],time:['Yes','Innovator moved less than 2 points in four years. The design is judged on a fast signal at 12 months and on the pillar only in the next edition of the index.'],spill:['Yes','Steady work for residents of an ageing city should show, years later, in Healthy Society.'],feed:['Yes','Graduates working in a local firm 12 months on, and the number of local firms bidding for city contracts, both reported every quarter.']},
+ fast:'Share of course graduates working in a local firm 12 months after finishing; number of local firms bidding for city contracts.',
+ slow:'Innovator pillar and its indicators on new firms and knowledge jobs, read in the next edition of the index.',
+ when:{policy:'Fast signal reviewed every quarter by the economy and skills directors together. The pillar judged after five years, before any decision to stop.',research:'Fast signal compared with a matched district without the course, at 12 and 24 months. Pillar change tested against the country’s average change, to separate local effect from national catching-up.'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s5_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>({city:'',gap:'',sym:'',str:'',first:'',tests:{gap:['',''],time:['',''],spill:['',''],feed:['','']},fast:'',slow:'',when:''});
+let S={m:'ex',st:0,own:blank()};try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);S.own=Object.assign(blank(),o.own||{});S.own.tests=Object.assign(blank().tests,(o.own||{}).tests||{})}catch(e){}
+let diag=null;try{const m=JSON.parse(localStorage.getItem('cim_s4_bm1')||'null');if(m&&m.own&&m.own.city)diag=m.own}catch(e){}
+if(diag&&!S.own.city&&!S.own.gap){S.own.city=diag.city||'';if(diag.pair!=null)S.own.gap=N[PAIRS[diag.pair][0]]+' → '+N[PAIRS[diag.pair][1]]+'. '+(diag.pairw||'').trim()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const T=()=>ex()?EX.tests:S.own.tests;
+const model=t=>ex()?`<div class="model"><b class="h">City B · model answer</b>${t}</div>`:'';
+function field(lab,key,ph,sub=''){return ex()?'':`<label class="f" for="f_${key}">${lab}${sub?`<small>${sub}</small>`:''}</label><textarea id="f_${key}" data-f="${key}" placeholder="${ph}">${esc(S.own[key]||'')}</textarea>`}
+function scoreBar(){const t=T(),y=TESTS.filter(x=>t[x.k][0]==='Yes').length;return `<div class="score" aria-label="${y} of 4 tests passed">${TESTS.map(x=>`<i class="${t[x.k][0]==='Yes'?'y':t[x.k][0]==='Partly'?'p':''}"></i>`).join('')}<span>${y} of 4 tests passed</span></div>`}
+function panel(){
+  const st=S.st;let h=`<div class="k">Step ${st+1} of 4</div>`;
+  if(st===0){
+    h+=`<h3>Start from the gap</h3><p style="margin:0">An intervention answers a diagnosis. Name the broken connection it is meant to build, in a sentence a colleague from another department would understand.</p>`;
+    if(!ex()&&diag)h+=`<div class="auto">Brought in from your Diagnostic Template: <b>${esc(diag.city)}</b>${diag.pair!=null?`, broken connection <b>${esc(N[PAIRS[diag.pair][0]]+' → '+N[PAIRS[diag.pair][1]])}</b>`:''}${diag.attr?`. Your attribution question: ${esc(diag.attr)}`:''}</div>`;
+    if(!ex())h+=`<label class="f" for="f_city">The city or system</label><input type="text" id="f_city" data-f="city" placeholder="City, region or district" value="${esc(S.own.city)}">`;
+    h+=field('The broken connection this intervention should build','gap','The first pillar is ahead, yet…','Two pillars, and the link you expect between them.');
+    h+=model(`<b>${EX.city}.</b><br>${EX.gap}`);
+    h+=`<div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'If you cannot name the gap in one sentence, the proposal is still a wish. Go back to the diagnosis before you design.':'State the connection as a hypothesis: which pillar should lead, which should follow, and through what mechanism.'}</div>`;
   }
-  updateCanvas();
+  if(st===1){
+    h+=`<h3>Set the obvious response beside the structural one</h3><p style="margin:0">Write down the response that arrives first, then the one that builds the link. Seeing them side by side is often enough to change the proposal.</p>`;
+    if(ex())h+=`<div class="vs"><div class="sym"><b>Aimed at the score</b>${EX.sym}</div><div class="str"><b>Aimed at the link</b>${EX.str}</div></div>`;
+    h+=field('The obvious response','sym','The response most people in the room would propose first…','It may still be useful. Write it down so you can see what it leaves untouched.');
+    h+=field('The structural response','str','What connection does it build, which loop does it close, whose work does it bring together?');
+    h+=field('The first move','first','The smallest step that lets the system respond…','Small enough to start this year, real enough to learn from.');
+    h+=model(`<b>First move:</b> ${EX.first}`);
+    h+=`<div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Check who would have to change how they work for the structural response to happen. If the answer is nobody, it is probably the obvious one in disguise.':'Say what would distinguish the two responses in your data. If both would move the same indicator, you will need a second one.'}</div>`;
+  }
+  if(st===2){
+    h+=`<h3>Run the four tests</h3><p style="margin:0">Answer each one with a line of evidence. A no is useful: it tells you what to fix before the money is spent.</p>`;
+    const t=T();
+    h+=TESTS.map((x,i)=>`<div class="test"><h4>${i+1} · ${x.t}</h4><p>${x.q}</p><div class="yn">${['Yes','Partly','No'].map(v=>`<button type="button" data-t="${x.k}" data-v="${v}" aria-pressed="${t[x.k][0]===v}" ${ex()?'disabled':''}>${v}</button>`).join('')}</div>${ex()?`<div class="model"><b class="h">City B</b>${t[x.k][1]}</div>`:`<input type="text" data-te="${x.k}" aria-label="Evidence for ${x.t}" placeholder="One line of evidence…" value="${esc(t[x.k][1])}">`}</div>`).join('');
+    h+=scoreBar();
+    h+=`<div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Put these four lines on the cover sheet of the proposal. A reviewer who sees a “Partly” early can help you turn it into a yes.':'Use the four tests as evaluation criteria and score each one before you see the outcome data, so the result cannot shape the score.'}</div>`;
+  }
+  if(st===3){
+    h+=`<h3>Choose the signals and the clock</h3><p style="margin:0">Pick one signal that moves within a year, the slower outcome it should lead to, and when each will be judged. This protects the design from being closed too early.</p>`;
+    h+=field('The fast signal','fast','Something you can count within twelve months…','It should move if the link is forming, long before the pillar does.');
+    h+=field('The slow outcome','slow','The pillar or indicator you expect to move over years…');
+    h+=field(role==='policy'?'Who reviews it, and when?':'How you will test it, and when?','when',role==='policy'?'Who looks at the signal, how often, and when the outcome is judged…':'Comparison, timing and what would count as no effect…');
+    h+=model(`<b>Fast:</b> ${EX.fast}<br><b>Slow:</b> ${EX.slow}<br><b>${role==='policy'?'Review':'Test'}:</b> ${EX.when[role]}`);
+    h+=`<div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Agree the date of judgement before the launch, in writing. It is far harder to argue for patience once the first figures are disappointing.':'Name the lag you expect between the fast signal and the slow outcome. It is your main claim about how the system works.'}</div>`;
+  }
+  $('#panel').innerHTML=h;
+  $('#steps').innerHTML=STEPS.map((t,i)=>`<button type="button" data-st="${i}" aria-current="${i===st}" class="${i<st?'done':''}">${i+1} · ${t}</button>`).join('');
+  $$('[data-st]').forEach(b=>b.onclick=()=>{S.st=+b.dataset.st;save();panel()});
+  $$('[data-f]').forEach(e=>e.oninput=()=>{S.own[e.dataset.f]=e.value;save();note()});
+  $$('[data-t]').forEach(b=>b.onclick=()=>{S.own.tests[b.dataset.t][0]=b.dataset.v;save();panel()});
+  $$('[data-te]').forEach(e=>e.oninput=()=>{S.own.tests[e.dataset.te][1]=e.value;save();note()});
+  $('#prev').disabled=st===0;$('#next').textContent=st===3?'Back to the start':'Next step';
+  note();
 }
-
-function updateScore(){
-  var checks=['ic1','ic2','ic3','ic4'];
-  var score=checks.filter(function(id){return document.getElementById(id).checked}).length;
-  var wrap=document.getElementById('score-wrap');
-  wrap.style.display='block';
-  document.getElementById('score-num').textContent=score+' / 4';
-  var texts=['Your intervention currently meets none of the four intelligence criteria. Revisit the design before moving forward — a well-diagnosed problem deserves a structurally intelligent response.',
-    'Your intervention meets one criterion. The design is beginning to take structural shape, but three of the four hallmarks of city intelligence are still missing.',
-    'Your intervention meets two criteria. You are halfway to a fully intelligent design. Focus on the two unchecked criteria — they are likely the ones that distinguish a structural intervention from a sector-level response.',
-    'Your intervention meets three of the four criteria. One criterion is missing — and that one is likely the most politically difficult. It is worth naming why it is missing and what it would take to address it.',
-    'Your intervention meets all four criteria. It has the hallmarks of a high-intelligence intervention. The next test is the five policy traps.'];
-  document.getElementById('score-text').textContent=texts[score];
+function note(){
+  const t=T(),y=TESTS.filter(x=>t[x.k][0]==='Yes').length;
+  const tl=TESTS.map((x,i)=>`  ${i+1} ${x.t}: ${t[x.k][0]||'…'}${t[x.k][1]?'. '+t[x.k][1]:''}`).join('\n');
+  if(ex()){$('#note').textContent=`Intervention brief: ${EX.city}. CII version 1, 2024.
+Gap: ${EX.gap}
+Obvious response: ${EX.sym}
+Structural response: ${EX.str}
+First move: ${EX.first}
+Four tests (${y} of 4):
+${tl}
+Fast signal: ${EX.fast}
+Slow outcome: ${EX.slow}
+${role==='policy'?'Review':'Test'}: ${EX.when[role]}`;return}
+  const o=S.own,v=s=>s&&s.trim()?s.trim():'…';
+  $('#note').textContent=`Intervention brief: ${v(o.city)}. ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.
+Gap: ${v(o.gap)}
+Obvious response: ${v(o.sym)}
+Structural response: ${v(o.str)}
+First move: ${v(o.first)}
+Four tests (${y} of 4):
+${tl}
+Fast signal: ${v(o.fast)}
+Slow outcome: ${v(o.slow)}
+${role==='policy'?'Review':'Test'}: ${v(o.when)}`;
 }
-
-function updateCanvas(){
-  function val(id){return document.getElementById(id)?document.getElementById(id).value.trim():'';}
-  function set(id,v){var el=document.getElementById(id);if(el)el.innerHTML=v?v:'<span class="csum-empty">—</span>';}
-
-  set('sum-gap',val('f-gap'));
-  set('sum-structural',val('f-structural'));
-  set('sum-firstmove',val('f-firstmove'));
-
-  var checks=['ic1','ic2','ic3','ic4'],labels=['Structural gap','System delays','Spillover effects','Feedback mechanism'];
-  var met=checks.map(function(id,i){return document.getElementById(id).checked?labels[i]:null}).filter(Boolean);
-  set('sum-intel',met.length?met.join(' · ')+'  ('+met.length+'/4)':null);
-  set('sum-spillover',val('f-spillover'));
-
-  var flagged=Object.keys(trapStates).filter(function(k){return trapStates[k]===true});
-  var names={t1:'Scaling too fast',t2:'Visibility optimisation',t3:'System delays',t4:'Single-pillar fix',t5:'No feedback mechanism'};
-  set('sum-traps',flagged.length?flagged.map(function(k){return names[k]}).join(' · '):'No traps flagged yet');
-
-  // Progress
-  var filled=0,total=8;
-  ['f-gap','f-attr','f-symptom','f-structural','f-firstmove','f-spillover'].forEach(function(id){if(val(id).length>15)filled++;});
-  var trapped=Object.values(trapStates).filter(function(v){return v!==null}).length;
-  if(trapped>=3) filled++;
-  if(met.length>=2) filled++;
-  var pct=Math.round((filled/total)*100);
-  document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('pct').textContent=pct+'%';
-}
+function render(){$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));panel()}
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();render()});
+$('#prev').onclick=()=>{if(S.st>0){S.st--;save();panel()}};
+$('#next').onclick=()=>{S.st=S.st===3?0:S.st+1;save();panel();$('.panel').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#reset').onclick=()=>{if(confirm('Clear everything you entered for your own design?')){S.own=blank();save();render()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the brief',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+render();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
