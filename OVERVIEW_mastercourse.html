@@ -1,983 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>City Intelligence Mastercourse — Policymakers & Researchers</title>
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Intelligence Mastercourse · Course overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --teal-dark: #063D30;
-  --teal-deep: #0e3b2c;
-  --teal-mid: #15503c;
-  --teal: #b04522;
-  --teal-light: #d27a55;
-  --teal-pale: #efe8da;
-  --teal-faint: #f8f5ee;
-  --gold: #C4965A;
-  --gold-light: #D4AF7A;
-  --gold-pale: #FAF0E0;
-  --text: #0e3b2c;
-  --text-mid: #2e4a3f;
-  --text-muted: #5a6860;
-  --border: #e2d9c5;
-  --border-light: #efe9dc;
-  --bg: #FAFAF7;
-  --white: #ffffff;
-  --radius: 12px;
-}
+:root{--bottle:#0e3b2c;--deep:#082a1f;--b2:#15503c;--night:#061e16;--bone:#ede5d3;--ivory:#f8f5ee;--paper:#fdfbf7;--copper:#b04522;--cdeep:#9a3a1a;--clight:#de8a68;--ink2:#2e4a3f;--muted:#5a6860;--rule:#e6e0d3;
+--metal:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+--edge:0 1px 0 #c99a78,0 2px 0 #c99a78,0 3px 0 #d7b394;--lift:0 12px 18px rgba(5,30,22,.09),0 30px 54px rgba(5,30,22,.12)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ivory);color:var(--bottle);font:15.5px/1.6 var(--sans);overflow-x:hidden}
+::selection{background:var(--copper);color:var(--bone)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.lab{font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cdeep);margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.lab:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+h2{font:500 clamp(25px,3.2vw,34px)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--cdeep)}
+.lede{color:var(--ink2);max-width:700px;margin:0 0 22px}
+section.blk{margin-top:64px}
+/* opening band */
+.band{position:relative;overflow:hidden;border-radius:22px;padding:clamp(34px,6vw,64px) clamp(24px,5vw,60px) 34px;color:var(--bone);
+background:radial-gradient(110% 130% at 15% 20%,#1a5b45 0%,#0e3b2c 38%,#061e16 78%);box-shadow:0 14px 22px rgba(5,30,22,.2),0 40px 70px rgba(5,30,22,.24),inset 0 1px 0 rgba(255,255,255,.07)}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--metal)}
+.band .orb{position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(222,138,104,.55),rgba(176,69,34,.15) 55%,transparent 70%);pointer-events:none}
+.band .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(237,229,211,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,229,211,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.eyebrow{position:relative;font:600 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clight)}
+.bigq{position:relative;font:500 clamp(36px,6.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:14px 0 20px;max-width:900px;
+background:linear-gradient(180deg,#f6e9d8 0%,#f3c7ae 45%,#e39373 75%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(222,138,104,.12)}
+.why{position:relative;max-width:690px;font:400 17px/1.6 var(--sans);color:rgba(237,229,211,.88);margin:0}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{border:1px solid rgba(237,229,211,.16);background:rgba(6,30,22,.35);border-radius:14px;padding:16px 16px 14px;backdrop-filter:blur(2px);transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(222,138,104,.5)}
+.stat b{display:block;font:500 clamp(30px,3.6vw,40px)/1 var(--serif);color:#f3c7ae}
+.stat span{display:block;margin-top:8px;font:600 10.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(237,229,211,.72)}
+/* cards */
+.card{background:#fff;border:1px solid #e2d9c5;border-radius:18px;padding:24px 26px;box-shadow:var(--edge),var(--lift)}
+.try{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center;background:linear-gradient(135deg,#fff 0%,var(--paper) 100%)}
+.try h3{font:500 23px/1.25 var(--serif);margin:0 0 10px}
+.try p{margin:0 0 12px;color:var(--ink2)}
+.inv{display:inline-block;font:600 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed #cdbfa5;border-radius:20px;padding:4px 10px;margin-top:4px}
+.btn{font:600 13px var(--sans);letter-spacing:.04em;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;color:var(--clight);background:var(--bottle);box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.25);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{background:var(--metal);color:#fbf4e8}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #04150f,0 6px 14px rgba(5,30,22,.25)}
+.btn[aria-pressed=true]{background:var(--metal);color:#fbf4e8;box-shadow:0 4px 0 #561c0a,0 10px 22px rgba(176,69,34,.35)}
+.seg{display:inline-flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.stage{background:var(--night);color:var(--bone);border-radius:16px;padding:22px;min-height:250px;box-shadow:inset 0 2px 16px rgba(0,0,0,.35),0 16px 30px rgba(5,30,22,.18);position:relative;overflow:hidden}
+.stage .say{font:500 18px/1.4 var(--serif);color:#f3c7ae;margin:12px 0 0;min-height:52px}
+.stage small{display:block;color:rgba(237,229,211,.7);font-size:13px;line-height:1.5}
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.caps .cap{grid-column:span 2}.caps.five .cap:nth-child(n+4){grid-column:span 3}
+.cap{position:relative;padding:22px 22px 20px;transition:transform .25s,box-shadow .25s}
+.cap:hover{transform:translateY(-4px);box-shadow:var(--edge),0 18px 26px rgba(5,30,22,.12),0 40px 64px rgba(5,30,22,.14)}
+.cap .n{font:500 34px/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--acc);margin-bottom:12px}
+.cap h3{font:500 18px/1.3 var(--serif);margin:0 0 8px}
+.cap p{margin:0;font-size:14.5px;color:var(--ink2)}
+/* journey */
+.jr{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.part{margin:0 0 14px}
+.part .pt{font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.part .pt b{color:var(--cdeep)}
+.secs{display:flex;flex-direction:column;gap:6px;position:relative}
+.sec{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;cursor:pointer;padding:10px 14px 10px 10px;border-radius:12px;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.sec:hover{background:#fff;border-color:#e2d9c5;transform:translateX(3px)}
+.sec:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.sec .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);color:var(--bottle);background:#fff;border:1px solid #d9ccb2;box-shadow:0 2px 0 #d7b394}
+.sec .t{font:500 15.5px/1.3 var(--serif)}
+.sec[aria-selected=true]{background:#fff;border-color:#e2d9c5;box-shadow:var(--edge),0 10px 18px rgba(5,30,22,.08)}
+.sec[aria-selected=true] .dot{background:var(--metal);color:#fbf4e8;border-color:#8a3316;box-shadow:0 2px 0 #561c0a}
+.panel{position:sticky;top:16px;background:radial-gradient(120% 120% at 20% 10%,#15503c 0%,#061e16 75%);color:var(--bone);border-radius:18px;padding:28px 28px 24px;box-shadow:0 14px 22px rgba(5,30,22,.18),0 34px 60px rgba(5,30,22,.22);min-height:390px;overflow:hidden}
+.panel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--metal)}
+.panel .num{position:absolute;right:18px;top:-6px;font:500 120px/1 var(--serif);color:rgba(237,229,211,.06)}
+.panel .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clight);position:relative}
+.panel h3{position:relative;font:500 22px/1.25 var(--serif);margin:8px 0 6px;color:var(--bone)}
+.panel .pq{position:relative;font:italic 400 21px/1.35 var(--serif);color:#f3c7ae;margin:0 0 18px}
+.panel dl{position:relative;margin:0;display:grid;gap:14px}
+.panel dt{font:600 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(237,229,211,.62)}
+.panel dd{margin:4px 0 0;color:rgba(237,229,211,.92);font-size:15px}
+.panel .fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* build */
+.build{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.hero-b{background:radial-gradient(120% 120% at 80% 0%,#fff7ef 0%,#fff 60%);border-color:#e7cbb4;position:relative;overflow:hidden}
+.hero-b .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cdeep)}
+.hero-b h3{font:500 26px/1.2 var(--serif);margin:8px 0 10px}
+.hero-b p{color:var(--ink2);margin:0}
+.pages{display:flex;gap:10px;margin-top:18px}
+.pages i{flex:1;height:90px;border-radius:6px;background:repeating-linear-gradient(180deg,#fff 0 14px,#f1e9da 14px 16px);border:1px solid #e2d9c5;box-shadow:0 8px 16px rgba(5,30,22,.1);transform:rotate(-2deg)}
+.pages i:nth-child(2){transform:rotate(1.5deg) translateY(4px)}
+.pages i:nth-child(3){transform:rotate(-.5deg)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fff;border:1px solid #e2d9c5;border-radius:12px;padding:12px 14px;box-shadow:0 2px 0 #e9dcc5;transition:transform .2s}
+.parts li:hover{transform:translateX(3px)}
+.parts .w{font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--cdeep);white-space:nowrap;padding-top:3px;min-width:86px}
+.parts b{display:block;font:500 15.5px/1.3 var(--serif)}
+.parts span{font-size:14px;color:var(--ink2)}
+/* who */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.role{padding:22px 24px;border-top:4px solid var(--acc2,var(--copper))}
+.role h3{font:500 20px/1.25 var(--serif);margin:0 0 6px}
+.role p{margin:0 0 12px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 12.5px/1 var(--sans);padding:7px 11px;border-radius:20px;background:var(--ivory);border:1px solid #e2d9c5}
+/* path */
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.arr{align-self:center;font:400 26px var(--serif);color:var(--clight)}
+.crs{position:relative;border-radius:16px;padding:20px 20px 18px;background:#fff;border:1px solid #e2d9c5;box-shadow:0 3px 0 #e9dcc5;text-decoration:none;color:inherit;display:block;transition:transform .2s}
+a.crs:hover{transform:translateY(-3px)}
+.crs .k{font:600 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.crs h3{font:500 18px/1.25 var(--serif);margin:6px 0 6px}
+.crs p{margin:0;font-size:14px;color:var(--ink2)}
+.crs.here{background:radial-gradient(120% 140% at 20% 10%,#15503c 0%,#061e16 78%);color:var(--bone);border-color:#0e3b2c;box-shadow:0 12px 22px rgba(5,30,22,.22)}
+.crs.here .k{color:var(--clight)}.crs.here p{color:rgba(237,229,211,.85)}
+.crs.here:before{content:"You are here";position:absolute;top:-11px;right:16px;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--metal);color:#fbf4e8;padding:6px 10px;border-radius:20px;box-shadow:0 3px 0 #561c0a}
+.close{margin:70px auto 10px;text-align:center;max-width:760px}
+.close p{font:italic 400 clamp(22px,2.8vw,30px)/1.35 var(--serif);margin:0;color:var(--bottle)}
+.close small{display:block;margin-top:14px;font:600 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.close:before{content:"";display:block;width:60px;height:3px;margin:0 auto 26px;background:var(--metal);border-radius:2px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.panel .fade{animation:none}*{scroll-behavior:auto}}
+@media (max-width:860px){.caps{grid-template-columns:1fr 1fr}.caps .cap,.caps.five .cap:nth-child(n+4){grid-column:auto}.try,.jr,.build{grid-template-columns:1fr}.panel{position:relative;top:0;min-height:0}.stats{grid-template-columns:repeat(2,1fr)}.path{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center;line-height:1}}
+@media (max-width:560px){.caps{grid-template-columns:1fr}}
+@media (max-width:420px){.wrap{padding:16px 12px 30px}.card{padding:20px 18px}.band{border-radius:16px}.why{font-size:16px}}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Work Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── HERO ── */
-.hero {
-  background: var(--teal-dark);
-  position: relative;
-  overflow: hidden;
-  padding: 72px 40px 64px;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -80px; right: -80px;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(176,69,34,.18) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -40px; left: -60px;
-  width: 280px; height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(196,150,90,.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-.hero-badge {
-  font-family: 'Work Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--teal-light);
-  border: 1px solid rgba(210,122,85,.3);
-  border-radius: 20px;
-  padding: 4px 14px;
-}
-.hero-line {
-  flex: 1;
-  height: 1px;
-  background: rgba(255,255,255,.1);
-}
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 6vw, 62px);
-  font-weight: 300;
-  color: var(--white);
-  line-height: 1.1;
-  letter-spacing: -.5px;
-  margin-bottom: 20px;
-}
-.hero-title em {
-  font-style: italic;
-  color: var(--teal-light);
-}
-.hero-sub {
-  font-size: 16px;
-  color: rgba(255,255,255,.7);
-  line-height: 1.75;
-  max-width: 560px;
-  margin-bottom: 36px;
-}
-.hero-meta {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.hero-stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  font-weight: 600;
-  color: var(--white);
-  line-height: 1;
-}
-.hero-stat-label {
-  font-size: 11px;
-  color: rgba(255,255,255,.5);
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-.hero-divider {
-  width: 1px;
-  height: 40px;
-  background: rgba(255,255,255,.15);
-  align-self: center;
-}
-.hero-audience {
-  display: flex;
-  gap: 8px;
-  margin-top: 28px;
-  flex-wrap: wrap;
-}
-.aud-tag {
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,.9);
-  background: rgba(255,255,255,.1);
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 20px;
-  padding: 5px 14px;
-}
-
-/* ── CENTRAL QUESTION ── */
-.central-q {
-  background: var(--gold-pale);
-  border-top: 3px solid var(--gold);
-  padding: 48px 40px;
-}
-.central-q-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 40px;
-  align-items: start;
-}
-.cq-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-.cq-aside {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-weight: 300;
-  color: var(--text-mid);
-  line-height: 1.55;
-  font-style: italic;
-  border-left: 2px solid var(--gold-light);
-  padding-left: 20px;
-}
-.cq-main {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 300;
-  color: var(--text);
-  line-height: 1.45;
-  letter-spacing: -.2px;
-}
-.cq-main strong {
-  font-weight: 600;
-}
-
-/* ── FIVE CAPABILITIES ── */
-.capabilities {
-  padding: 64px 40px;
-  max-width: 860px;
-  margin: 0 auto;
-}
-.section-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--teal-mid);
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.section-label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border-light);
-}
-.cap-intro {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  font-weight: 300;
-  color: var(--text);
-  line-height: 1.5;
-  margin-bottom: 36px;
-  max-width: 600px;
-}
-.cap-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--border-light);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.cap-item {
-  background: var(--white);
-  padding: 24px 28px;
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  transition: background .15s;
-}
-.cap-item:hover {
-  background: var(--teal-faint);
-}
-.cap-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 300;
-  color: var(--teal-light);
-  line-height: 1;
-  min-width: 36px;
-  margin-top: -3px;
-}
-.cap-body {}
-.cap-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 5px;
-}
-.cap-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-.cap-desc em {
-  color: var(--teal-mid);
-  font-style: normal;
-  font-weight: 500;
-}
-
-/* ── SIX PILLARS ── */
-.pillars-section {
-  background: var(--teal-deep);
-  padding: 64px 40px;
-}
-.pillars-inner {
-  max-width: 860px;
-  margin: 0 auto;
-}
-.pillars-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.5);
-  margin-bottom: 12px;
-}
-.pillars-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: 300;
-  color: var(--white);
-  line-height: 1.3;
-  margin-bottom: 10px;
-}
-.pillars-sub {
-  font-size: 14px;
-  color: rgba(255,255,255,.6);
-  line-height: 1.7;
-  max-width: 520px;
-  margin-bottom: 40px;
-}
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.pillar-cell {
-  background: rgba(255,255,255,.04);
-  padding: 22px 20px;
-  transition: background .15s;
-  cursor: default;
-}
-.pillar-cell:hover {
-  background: rgba(255,255,255,.09);
-}
-.pillar-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  margin-bottom: 12px;
-}
-.p1 { background: #5B8ED4; }
-.p2 { background: #8B80E0; }
-.p3 { background: #5EAA7A; }
-.p4 { background: #E07A50; }
-.p5 { background: #D4A840; }
-.p6 { background: #C46080; }
-
-.pillar-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: rgba(255,255,255,.95);
-  margin-bottom: 4px;
-}
-.pillar-q {
-  font-size: 12px;
-  color: rgba(255,255,255,.5);
-  line-height: 1.55;
-  font-style: italic;
-  font-family: 'Cormorant Garamond', serif;
-}
-.pillar-hs-note {
-  margin-top: 20px;
-  padding: 16px 20px;
-  background: rgba(176,69,34,.15);
-  border: 1px solid rgba(210,122,85,.2);
-  border-radius: 8px;
-  font-size: 13px;
-  color: rgba(255,255,255,.8);
-  line-height: 1.65;
-}
-.pillar-hs-note strong {
-  color: var(--teal-light);
-}
-
-/* ── COURSE ARC ── */
-.arc-section {
-  padding: 64px 40px;
-  max-width: 860px;
-  margin: 0 auto;
-}
-.arc-intro {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  font-weight: 300;
-  color: var(--text);
-  line-height: 1.55;
-  margin-bottom: 36px;
-  max-width: 580px;
-}
-.arc-list {
-  display: grid;
-  gap: 2px;
-}
-.arc-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 14px 16px;
-  border-radius: 8px;
-  transition: background .15s;
-}
-.arc-item:hover {
-  background: var(--teal-faint);
-}
-.arc-ch {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--teal-light);
-  min-width: 28px;
-  padding-top: 1px;
-}
-.arc-line {
-  flex: 1;
-}
-.arc-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-.arc-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.55;
-}
-.arc-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  padding: 2px 9px;
-  border-radius: 10px;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.badge-foundation { background: var(--teal-pale); color: var(--teal-mid); }
-.badge-diagnostic { background: #E6F1FB; color: #185FA5; }
-.badge-design { background: #EAF3DE; color: #3B6D11; }
-.badge-governance { background: #FAEEDA; color: #BA7517; }
-.badge-ethics { background: #EEEDFE; color: #534AB7; }
-.badge-mindset { background: var(--teal-pale); color: var(--teal-dark); }
-.badge-capstone { background: #F5EDD8; color: #8B6020; }
-
-/* ── WHAT YOU BUILD ── */
-.build-section {
-  background: var(--bg);
-  border-top: 1px solid var(--border-light);
-  padding: 64px 40px;
-}
-.build-inner {
-  max-width: 860px;
-  margin: 0 auto;
-}
-.build-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 28px;
-}
-.build-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-}
-.bc-icon {
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-.bc-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 5px;
-}
-.bc-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-/* ── AUTHOR ── */
-.author-section {
-  padding: 64px 40px;
-  max-width: 860px;
-  margin: 0 auto;
-}
-.author-block {
-  background: var(--teal-dark);
-  border-radius: var(--radius);
-  padding: 40px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 36px;
-  align-items: start;
-}
-.author-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.5);
-  margin-bottom: 8px;
-}
-.author-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
-  font-weight: 300;
-  color: var(--white);
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-.author-title {
-  font-size: 12px;
-  color: rgba(255,255,255,.55);
-  line-height: 1.6;
-}
-.author-body {
-  font-size: 14px;
-  color: rgba(255,255,255,.75);
-  line-height: 1.75;
-  margin-bottom: 20px;
-}
-.author-links {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.author-link {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--teal-light);
-  text-decoration: none;
-  border: 1px solid rgba(210,122,85,.25);
-  border-radius: 20px;
-  padding: 5px 14px;
-  transition: all .15s;
-}
-.author-link:hover {
-  background: rgba(210,122,85,.1);
-  border-color: rgba(210,122,85,.5);
-}
-
-/* ── CLOSING ── */
-.closing {
-  background: var(--teal-dark);
-  padding: 64px 40px;
-  text-align: center;
-}
-.closing-inner {
-  max-width: 580px;
-  margin: 0 auto;
-}
-.closing-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(26px, 4vw, 40px);
-  font-weight: 300;
-  color: var(--white);
-  line-height: 1.25;
-  margin-bottom: 16px;
-}
-.closing-title em {
-  font-style: italic;
-  color: var(--teal-light);
-}
-.closing-body {
-  font-size: 15px;
-  color: rgba(255,255,255,.65);
-  line-height: 1.75;
-  margin-bottom: 32px;
-}
-.closing-cta {
-  display: inline-block;
-  background: var(--teal);
-  color: var(--white);
-  text-decoration: none;
-  border-radius: 4px;
-  padding: 14px 36px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .03em;
-  transition: background .15s;
-}
-.closing-cta:hover {
-  background: var(--teal-mid);
-}
-.closing-sub {
-  margin-top: 14px;
-  font-size: 12px;
-  color: rgba(255,255,255,.35);
-}
-
-.hero-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-.hero-text {}
-.hero-video {
-  min-width: 0;
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 640px) {
-  .hero, .central-q, .capabilities, .arc-section,
-  .build-section, .author-section, .closing { padding: 48px 20px; }
-  .pillars-section { padding: 48px 20px; }
-  .hero-two-col { grid-template-columns: 1fr; gap: 28px; }
-  .central-q-inner { grid-template-columns: 1fr; gap: 20px; }
-  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-  .build-grid { grid-template-columns: 1fr; }
-  .author-block { grid-template-columns: 1fr; }
-  .hero-meta { gap: 16px; }
-}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero-title { animation: fadeUp .7s ease both; }
-.hero-sub { animation: fadeUp .7s .12s ease both; }
-.hero-meta { animation: fadeUp .7s .22s ease both; }
-.hero-audience { animation: fadeUp .7s .3s ease both; }
-
-@media print {
-  .closing-cta { display: none; }
-  .hero::before, .hero::after { display: none; }
-}
-
-/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
- box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
-::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
-/* ==== end site design ==== */
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+:root{--acc:#534AB7}
+.pbar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:112px 1fr 64px;gap:10px;align-items:center;cursor:pointer;padding:5px 8px;border-radius:8px;transition:background .2s}
+.pbar:hover,.pbar[aria-pressed=true]{background:rgba(237,229,211,.08)}.pbar:focus-visible{outline:2px solid #de8a68}
+.pn{font:500 13px var(--sans);color:#ede5d3}.pv{font:600 13px var(--sans);color:#f3c7ae;text-align:right}.pv small{color:rgba(237,229,211,.6);font-weight:500}
+.pt{position:relative;height:12px;border-radius:6px;background:rgba(237,229,211,.1)}.pt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.pt em{position:absolute;left:56%;top:-4px;bottom:-4px;border-left:2px dashed rgba(237,229,211,.55)}
+@media(max-width:420px){.pbar{grid-template-columns:92px 1fr 54px;gap:6px}.pn{font-size:12px}}</style>
 </head>
 <body>
+<div class="wrap">
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">
-      <span class="hero-badge">Future of Cities Learning Hub</span>
-      <div class="hero-line"></div>
-    </div>
-    <h1 class="hero-title">
-      City Intelligence<br>
-      <em>Mastercourse</em>
-    </h1>
-    <p class="hero-sub">
-      A rigorous programme for policymakers and researchers who need more than data — who need a framework for reading cities structurally, designing interventions that compound, and governing strategies that survive.
-    </p>
-    <div class="hero-meta">
-      <div class="hero-stat">
-        <span class="hero-stat-num">12</span>
-        <span class="hero-stat-label">Sections</span>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">4–5</span>
-        <span class="hero-stat-label">Hours of study</span>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">6</span>
-        <span class="hero-stat-label">CII pillars</span>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">1</span>
-        <span class="hero-stat-label">City intelligence blueprint</span>
-      </div>
-    </div>
-    <div class="hero-audience">
-      <span class="aud-tag">Urban policymakers</span>
-      <span class="aud-tag">Urban researchers</span>
-      <span class="aud-tag">City strategy teams</span>
-      <span class="aud-tag">Public sector leaders</span>
-    </div>
-  </div>
+<header class="band">
+ <div class="grid"></div><div class="orb"></div>
+ <div class="eyebrow">City Intelligence Mastercourse · Course overview</div>
+ <p class="bigq">How do we move from measuring cities to understanding them?</p>
+ <p class="why">Cities are more measured than ever and many are still not becoming healthier, more resilient or more inclusive. This course gives policymakers and researchers one framework, built on the City Intelligence Index, to read a city’s structural performance, design interventions that build on each other and protect a strategy once it is in place.</p>
+ <div class="stats"><div class="stat"><b data-count=12>12</b><span>Sections</span></div><div class="stat"><b>4–5</b><span>Hours of study</span></div><div class="stat"><b data-count=6>6</b><span>CII pillars</span></div><div class="stat"><b data-count=1>1</b><span>City Intelligence Blueprint</span></div></div>
+</header>
+
+<section class="blk rv">
+ <p class="lab">Try it first</p>
+ <div class="card try">
+  <div><h3>Where would you start?</h3><p>Six pillars of one city, with the change since 2020. Choose the pillar you would look at first and see how the course reads it.</p><br><span class="inv">Invented for training, not real data</span></div>
+  <div class="stage" id="stage"><small>City A · 2024 · change since 2020 · dashed line: European average</small>
+<div id="bars" style="margin-top:12px;display:grid;gap:7px"></div>
+<p class="say" id="tsay" style="font-size:16px">Tap a pillar.</p></div>
+ </div>
 </section>
 
-
-
-<!-- ── CENTRAL QUESTION ── -->
-<section class="central-q">
-  <div class="central-q-inner">
-    <div>
-      <p class="cq-label">The course question</p>
-      <p class="cq-aside">How do we move from measuring cities to understanding them — and from understanding them to governing and researching them with greater intelligence?</p>
-    </div>
-    <p class="cq-main">
-      Most cities have <strong>more data than they can use</strong>. They are failing not because of data scarcity — but because the people responsible for urban decisions do not have a framework for reading structural performance, connecting evidence to mechanism, and designing interventions that change the structural conditions rather than manage their symptoms.
-    </p>
-  </div>
+<section class="blk">
+ <p class="lab">What you will be able to do</p>
+ <h2 class="rv">Five capabilities <em>for policy and research</em></h2>
+ <p class="lede rv">Each section adds one piece. By the end they form a single way of working.</p>
+ <div class="caps five"><div class="card cap rv"><div class="n">01</div><h3>Read a city diagnostically</h3><p>See structural performance as a map of which conditions produce which outcomes and where the binding constraint sits.</p></div><div class="card cap rv"><div class="n">02</div><h3>Design interventions that reach the mechanism</h3><p>Aim at the conditions that produce a problem so that the outcome changes at scale.</p></div><div class="card cap rv"><div class="n">03</div><h3>Sequence steps that compound</h3><p>Order your interventions so each one raises the chance of success for the next.</p></div><div class="card cap rv"><div class="n">04</div><h3>Protect the strategy</h3><p>Build governance that holds against mandate fragmentation, metric substitution, the political cycle and institutional capture.</p></div><div class="card cap rv"><div class="n">05</div><h3>Apply the equity lens</h3><p>Ask whose intelligence counts, who disappears in the average and what responsible use of the framework asks of you.</p></div></div>
 </section>
 
-<!-- ── FIVE CAPABILITIES ── -->
-<section style="padding: 64px 40px;">
-  <div class="capabilities" style="padding:0;max-width:860px;margin:0 auto">
-    <p class="section-label">What you will be able to do</p>
-    <p class="cap-intro">You leave this course with five capabilities that most practitioners and researchers do not currently have.</p>
-    <div class="cap-grid">
-      <div class="cap-item">
-        <span class="cap-num">01</span>
-        <div class="cap-body">
-          <p class="cap-title">Read a city's structural performance diagnostically</p>
-          <p class="cap-desc">Not as a ranking or a score. As a map of which structural conditions are producing which outcomes — and where the <em>blocking constraints</em> are that no amount of investment in the wrong place will remove.</p>
-        </div>
-      </div>
-      <div class="cap-item">
-        <span class="cap-num">02</span>
-        <div class="cap-body">
-          <p class="cap-title">Design interventions that address structural mechanisms</p>
-          <p class="cap-desc">Not symptoms. Not visible problems. The <em>structural conditions producing those problems</em> — and that, if changed, would change the outcome at scale rather than managing it at the surface.</p>
-        </div>
-      </div>
-      <div class="cap-item">
-        <span class="cap-num">03</span>
-        <div class="cap-body">
-          <p class="cap-title">Sequence those interventions so they compound</p>
-          <p class="cap-desc">So each step <em>raises the probability of success</em> for the next. So the strategy builds momentum rather than dissipating it across parallel initiatives that cannot reinforce each other.</p>
-        </div>
-      </div>
-      <div class="cap-item">
-        <span class="cap-num">04</span>
-        <div class="cap-body">
-          <p class="cap-title">Build the governance architecture that protects the strategy</p>
-          <p class="cap-desc">Against mandate fragmentation. Against metric substitution. Against the political cycle. Against institutional capture. The four structural failure modes that destroy well-designed strategies <em>after</em> they are built.</p>
-        </div>
-      </div>
-      <div class="cap-item">
-        <span class="cap-num">05</span>
-        <div class="cap-body">
-          <p class="cap-title">Apply the equity lens that a diagnostic instrument requires</p>
-          <p class="cap-desc">Not as a disclaimer — as a <em>substantive analytical question</em>: whose intelligence counts, who is invisible in the aggregate, and what responsible use of this framework actually demands of you professionally.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="blk">
+ <p class="lab">The journey</p>
+ <h2 class="rv">Twelve sections, <em>from framework to practice</em></h2>
+ <p class="lede rv">Each section ends with something you keep. Together they become your City Intelligence Blueprint. Choose a section to open it.</p>
+ <div class="jr rv"><div><div class="part"><div class="secs" role="tablist"><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">1</span><span class="t">Welcome and Course Orientation</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">2</span><span class="t">Why Cities Fail Despite Good Data</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">3</span><span class="t">What City Intelligence Actually Is</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">4</span><span class="t">Inside the City Intelligence Index</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">5</span><span class="t">Diagnosing Your City</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">6</span><span class="t">From Insight to Intervention</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">7</span><span class="t">From One Intervention to a Strategy</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">8</span><span class="t">Why Strategies Fail in Practice</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">9</span><span class="t">Building City Intelligence Systems</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">10</span><span class="t">Ethics, Power and Data</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">11</span><span class="t">The City Intelligence Mindset in Leadership</span></button><button type="button" class="sec" role="tab" aria-selected="false"><span class="dot">12</span><span class="t">Application and Certification</span></button></div></div></div><div class="panel" id="panel" aria-live="polite"></div></div>
 </section>
 
-<!-- ── SIX PILLARS ── -->
-<section class="pillars-section">
-  <div class="pillars-inner">
-    <p class="pillars-label">The City Intelligence Index</p>
-    <h2 class="pillars-title">Six pillars. One diagnostic instrument.</h2>
-    <p class="pillars-sub">The CII is a structured comparative framework measuring urban structural performance across six dimensions. The course builds the capability to read it analytically — not as a ranking, as a diagnostic.</p>
-    <div class="pillars-grid">
-      <div class="pillar-cell">
-        <div class="pillar-dot p1"></div>
-        <p class="pillar-name">Foundational</p>
-        <p class="pillar-q">Can people actually participate in the city's intelligence?</p>
-      </div>
-      <div class="pillar-cell">
-        <div class="pillar-dot p2"></div>
-        <p class="pillar-name">Innovator</p>
-        <p class="pillar-q">Can the city generate, translate, and deploy new knowledge?</p>
-      </div>
-      <div class="pillar-cell">
-        <div class="pillar-dot p3"></div>
-        <p class="pillar-name">Integrator</p>
-        <p class="pillar-q">Do the city's systems actually work together?</p>
-      </div>
-      <div class="pillar-cell">
-        <div class="pillar-dot p4"></div>
-        <p class="pillar-name">Regenerative</p>
-        <p class="pillar-q">Is the city restoring as well as consuming?</p>
-      </div>
-      <div class="pillar-cell">
-        <div class="pillar-dot p5"></div>
-        <p class="pillar-name">Connected</p>
-        <p class="pillar-q">How openly does the city link to the world and to its residents?</p>
-      </div>
-      <div class="pillar-cell">
-        <div class="pillar-dot p6"></div>
-        <p class="pillar-name">Healthy Society</p>
-        <p class="pillar-q">Are people actually living well?</p>
-      </div>
-    </div>
-    <div class="pillar-hs-note">
-      <strong>The accountability layer:</strong> Healthy Society is the pillar this course returns to throughout. It asks whether everything the city measures and invests in is translating into actual wellbeing for the people living in it. It is the question city intelligence never stops asking.
-    </div>
-  </div>
+<section class="blk">
+ <p class="lab">What you build</p>
+ <h2 class="rv">One blueprint, <em>built section by section</em></h2>
+ <div class="build rv">
+  <div class="card hero-b"><div class="k">Section 12</div><h3>Your City Intelligence Blueprint</h3><p>Diagnosis, intervention, sequence, governance architecture, equity statement and a three-year monitoring framework, gathered into one document you can return to when the index is next updated.</p><div class="pages"><i></i><i></i><i></i></div></div>
+  <ul class="parts"><li><span class="w">Section 5</span><div><b>A city diagnosis</b><span>The outlier, the broken connection and the attribution question.</span></div></li><li><span class="w">Section 6</span><div><b>An intervention design</b><span>Aimed at the link and tested against five traps.</span></div></li><li><span class="w">Section 7</span><div><b>A compounding sequence</b><span>Three steps where each prepares the next.</span></div></li><li><span class="w">Section 9</span><div><b>A governance architecture</b><span>The countermeasures that protect your strategy.</span></div></li><li><span class="w">Section 10</span><div><b>An equity statement</b><span>Who the average hides and what that asks of you.</span></div></li></ul>
+ </div>
 </section>
 
-<!-- ── COURSE ARC ── -->
-<section class="arc-section">
-  <p class="section-label">The learning arc</p>
-  <p class="arc-intro">Twelve sections that move from analytical framework to working practice. Each section produces a deliverable you keep.</p>
-  <div class="arc-list">
-    <div class="arc-item">
-      <span class="arc-ch">01</span>
-      <div class="arc-line">
-        <p class="arc-title">Welcome</p>
-        <p class="arc-desc">The course's governing argument and how to use the framework across both policymaking and research contexts.</p>
-      </div>
-      <span class="arc-badge badge-foundation">Foundation</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">02</span>
-      <div class="arc-line">
-        <p class="arc-title">Why cities fail despite good data</p>
-        <p class="arc-desc">The five failure modes. Why data abundance and decision quality are not correlated — and what the gap between them actually is.</p>
-      </div>
-      <span class="arc-badge badge-foundation">Foundation</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">03</span>
-      <div class="arc-line">
-        <p class="arc-title">What city intelligence actually is</p>
-        <p class="arc-desc">Four conditions: circulation, feedback, alignment, time horizon. Intelligence as a systemic property — not a dataset or a technology.</p>
-      </div>
-      <span class="arc-badge badge-foundation">Foundation</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">04</span>
-      <div class="arc-line">
-        <p class="arc-title">Inside the City Intelligence Index</p>
-        <p class="arc-desc">The CII in full: six pillars, composite methodology, reading rules. What the index measures and how to read it analytically rather than mechanically.</p>
-      </div>
-      <span class="arc-badge badge-diagnostic">Instrument</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">05</span>
-      <div class="arc-line">
-        <p class="arc-title">Diagnosing your city</p>
-        <p class="arc-desc">The attribution question. Weak signals. The three diagnostic steps. Health as invisible infrastructure — and what that reveals about the accountability layer.</p>
-      </div>
-      <span class="arc-badge badge-diagnostic">Diagnostic</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">06</span>
-      <div class="arc-line">
-        <p class="arc-title">From insight to intervention</p>
-        <p class="arc-desc">The four intelligence criteria. The five policy traps. What makes an intervention structural rather than symptomatic — and how to design one.</p>
-      </div>
-      <span class="arc-badge badge-design">Design</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">07</span>
-      <div class="arc-line">
-        <p class="arc-title">From one intervention to a strategy</p>
-        <p class="arc-desc">The pillar dependency hierarchy. The Foundational floor. How compounding sequences work — and why order is the difference between momentum and waste.</p>
-      </div>
-      <span class="arc-badge badge-design">Strategy</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">08</span>
-      <div class="arc-line">
-        <p class="arc-title">Why strategies fail in practice</p>
-        <p class="arc-desc">Mandate fragmentation. Metric substitution. Political cycle truncation. Institutional capture. Four structural failure modes — and their early-warning indicators.</p>
-      </div>
-      <span class="arc-badge badge-governance">Governance</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">09</span>
-      <div class="arc-line">
-        <p class="arc-title">Building city intelligence systems</p>
-        <p class="arc-desc">Four governance countermeasures. The four-component city intelligence system: diagnostic, strategy, governance, and learning functions.</p>
-      </div>
-      <span class="arc-badge badge-governance">Systems</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">10</span>
-      <div class="arc-line">
-        <p class="arc-title">Ethics, power and data</p>
-        <p class="arc-desc">Whose intelligence counts. What the aggregate conceals. The three equity questions. The difference between city intelligence and city efficiency.</p>
-      </div>
-      <span class="arc-badge badge-ethics">Ethics</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">11</span>
-      <div class="arc-line">
-        <p class="arc-title">The city intelligence mindset in leadership</p>
-        <p class="arc-desc">Three character demands. Three deliberate practices. What makes a practitioner more accurate — not more confident — over time.</p>
-      </div>
-      <span class="arc-badge badge-mindset">Mindset</span>
-    </div>
-    <div class="arc-item">
-      <span class="arc-ch">12</span>
-      <div class="arc-line">
-        <p class="arc-title">Application and certification</p>
-        <p class="arc-desc">The city intelligence blueprint: diagnosis, intervention, sequence, governance architecture, equity statement, 3-year monitoring framework. Certificate of completion.</p>
-      </div>
-      <span class="arc-badge badge-capstone">Capstone</span>
-    </div>
-  </div>
+<section class="blk">
+ <p class="lab">Who it is for</p>
+ <h2 class="rv">One framework, <em>two professions</em></h2>
+ <p class="lede rv">Every video and tool speaks to both audiences.</p>
+ <div class="who"><div class="card role rv" style="--acc2:#534AB7"><h3>If you make policy</h3><p>Decision frameworks you can use in your institution, with the political reality in view.</p><div class="chips"><span>Urban policymakers</span><span>City strategy teams</span><span>Public sector leaders</span></div></div><div class="card role rv" style="--acc2:#185FA5"><h3>If you do research</h3><p>Analytical lenses, comparative frameworks and their consequences for research design.</p><div class="chips"><span>Urban researchers</span><span>Policy analysts</span></div></div></div>
 </section>
 
-<!-- ── WHAT YOU BUILD ── -->
-<section class="build-section">
-  <div class="build-inner">
-    <p class="section-label">What you build</p>
-    <div class="build-grid">
-      <div class="build-card">
-        <div class="bc-icon">🗺️</div>
-        <p class="bc-title">A city diagnostic</p>
-        <p class="bc-desc">A structured reading of your city's CII profile identifying the binding structural constraint, the translation gap, and the attribution question your intervention must answer.</p>
-      </div>
-      <div class="build-card">
-        <div class="bc-icon">⚙️</div>
-        <p class="bc-title">A structural intervention design</p>
-        <p class="bc-desc">An intervention that addresses the structural mechanism rather than the visible symptom — with an explicit account of what it does not do and why that is intentional.</p>
-      </div>
-      <div class="build-card">
-        <div class="bc-icon">🔗</div>
-        <p class="bc-title">A compounding sequence</p>
-        <p class="bc-desc">A three-step strategy in which each intervention raises the probability of success for the next — and produces a compounding outcome none could achieve alone.</p>
-      </div>
-      <div class="build-card">
-        <div class="bc-icon">🏛️</div>
-        <p class="bc-title">A governance architecture</p>
-        <p class="bc-desc">The four countermeasures protecting your strategy: shared accountability, shared outcome metric, transition-proofing protocol, and structural protection mechanism.</p>
-      </div>
-      <div class="build-card">
-        <div class="bc-icon">⚖️</div>
-        <p class="bc-title">An equity statement</p>
-        <p class="bc-desc">A substantive analytical contribution naming who is not visible in the aggregate, what the CII cannot show about your strategy's impact, and what that requires of you.</p>
-      </div>
-      <div class="build-card">
-        <div class="bc-icon">📋</div>
-        <p class="bc-title">A 3-year monitoring framework</p>
-        <p class="bc-desc">CII signals at defined intervals, trajectory indicators, and the threshold that would trigger a sequence adjustment. Your strategy assessed by direction, not just current position.</p>
-      </div>
-    </div>
-  </div>
+<section class="blk rv">
+ <p class="lab">Three courses, one path</p>
+ <div class="path"><a class="crs" href="https://future-of-cities-academy.learnworlds.com/course/cities-are-alive" target="_blank" rel="noopener"><div class="k">Start here</div><h3>Cities Are Alive</h3><p>See the city as a living system of flows, feedback loops and weak signals.</p></a><div class="arr">→</div><div class="crs"><div class="k">The step between</div><h3>Reading Cities Fairly</h3><p>Read a city’s evidence fairly: which city, compared with whom and how sure.</p></div><div class="arr">→</div><div class="crs here"><div class="k">Go deeper</div><h3>City Intelligence Mastercourse</h3><p>From a diagnosis to a sequenced strategy that holds in practice.</p></div></div>
 </section>
 
-<!-- ── AUTHOR ── -->
-<section class="author-section">
-  <div class="author-block">
-    <div>
-      <p class="author-label">Course author</p>
-      <p class="author-name">Dr. Fatime Barbara Hegyi</p>
-      <p class="author-title">City intelligence researcher<br>Founder, Future of Cities Learning Hub<br>Author of the City Intelligence Index</p>
-    </div>
-    <div>
-      <p class="author-body">Dr. Hegyi's work at the Joint Research Centre of the European Commission focused on urban intelligence, innovation ecosystems, and policy evaluation across European cities. The City Intelligence Index is her primary research instrument — a structured comparative framework for reading urban structural performance that forms the analytical spine of this course. Her book <em>The Future of Cities</em> provides the intellectual foundation for everything taught here.</p>
-      <div class="author-links">
-        <a href="https://fatimebarbara.vision/learning-hub/" class="author-link" target="_blank">Learning Hub</a>
-        <a href="https://fatimebarbara.vision/publications/" class="author-link" target="_blank">Research</a>
-        <a href="https://fatimebarbara.vision/en/bio/" class="author-link" target="_blank">Speaking</a>
-        <a href="https://fatimebarbara.vision/en/books-future-of-cities/" class="author-link" target="_blank">The book</a>
-        <a href="https://fatimebarbara.vision/en/city-intelligence-index/" class="author-link" target="_blank">CII platform</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CLOSING ── -->
-<section class="closing">
-  <div class="closing-inner">
-    <h2 class="closing-title">What you will not find here<br>is a <em>reassuring</em> set of best practices.</h2>
-    <p class="closing-body">What you will find is a framework rigorous enough to tell you what your city is actually doing — and honest enough to tell you what that requires of you.</p>
-    <a href="https://future-of-cities-academy.learnworlds.com/course/city-intelligence-policy-research" class="closing-cta" target="_blank">Begin the course</a>
-    <p class="closing-sub">12 sections · 4–5 hours · Certificate of completion</p>
-  </div>
-</section>
-
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<div class="close rv"><p>A framework rigorous enough to show what your city is doing and honest enough to show what that asks of you.</p><small>City Intelligence Mastercourse · Future of Cities Learning Hub</small></div>
+</div>
+<script type="application/json" id="secdata">[{"n": "1", "lab": "Section 1", "t": "Welcome and Course Orientation", "q": "Why are cities more measured and still struggling?", "d": "The course’s argument and how one framework serves both policymaking and research.", "a": "A clear view of the route through the twelve sections."}, {"n": "2", "lab": "Section 2", "t": "Why Cities Fail Despite Good Data", "q": "Where exactly does the chain break?", "d": "Five failure modes that sit between plentiful data and good decisions.", "a": "A way to name where the chain breaks in your city or study."}, {"n": "3", "lab": "Section 3", "t": "What City Intelligence Actually Is", "q": "What does it mean for a city to be intelligent?", "d": "Four conditions: circulation, feedback, alignment and time horizon. Intelligence as a property of the whole system.", "a": "Four tests for any claim that a city is smart."}, {"n": "4", "lab": "Section 4", "t": "Inside the City Intelligence Index", "q": "What sits underneath the number?", "d": "The index reads the capacities behind a city’s results, two years on one scale, against cities that share its conditions. You read it in layers: the shape, the signals inside a pillar and the question only people can answer.", "a": "A way to read any CII figure: direction, peers and who could tell you why."}, {"n": "5", "lab": "Section 5", "t": "Diagnosing Your City", "q": "Which decisions are producing the gap?", "d": "Healthy Society records the result of decisions taken everywhere else. You find the outlier, the two pillars that should move together and the question to take to people who know the city.", "a": "A three-step diagnosis of your city."}, {"n": "6", "lab": "Section 6", "t": "From Insight to Intervention", "q": "Does the design build the link?", "d": "Four tests for an intervention (gap, time, spillover and feedback) and five traps that undo good designs on the way to a result.", "a": "An intervention aimed at the broken connection and checked against the traps."}, {"n": "7", "lab": "Section 7", "t": "From One Intervention to a Strategy", "q": "Which step makes the next one possible?", "d": "Start where weakness caps the goal, carry what is already rising and make each step leave behind what the next one needs.", "a": "A sequence in which each step prepares the next."}, {"n": "8", "lab": "Section 8", "t": "Why Strategies Fail in Practice", "q": "What undoes a strategy after it is built?", "d": "Mandate fragmentation, metric substitution, political cycle truncation and institutional capture, with an early warning sign for each.", "a": "A watch list for your own strategy."}, {"n": "9", "lab": "Section 9", "t": "Building City Intelligence Systems", "q": "What keeps a strategy learning?", "d": "Four governance countermeasures and a city intelligence system with diagnostic, strategy, governance and learning functions.", "a": "The governance architecture for your strategy."}, {"n": "10", "lab": "Section 10", "t": "Ethics, Power and Data", "q": "Whose intelligence counts?", "d": "What the average conceals, three equity questions and what responsible use of the index asks of you.", "a": "An equity statement for your strategy."}, {"n": "11", "lab": "Section 11", "t": "The City Intelligence Mindset in Leadership", "q": "What makes a practitioner more accurate over time?", "d": "Three character demands and three deliberate practices that sharpen judgement with experience.", "a": "Practices to keep your judgement honest."}, {"n": "12", "lab": "Section 12", "t": "Application and Certification", "q": "How does it all fit together?", "d": "You assemble the City Intelligence Blueprint from the work of every section.", "a": "Your Blueprint and your certificate."}]</script>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+[].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
+ var to=+el.getAttribute('data-count');if(rm){el.textContent=to;return}
+ var t0=null;el.textContent='0';
+ function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+ setTimeout(function(){requestAnimationFrame(step)},250);setTimeout(function(){el.textContent=to},1700)});
+var S=JSON.parse(document.getElementById('secdata').textContent);
+var btns=[].slice.call(document.querySelectorAll('.sec')),panel=document.getElementById('panel');
+function show(i){var s=S[i];btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+ panel.innerHTML='<div class="fade"><div class="num">'+s.n+'</div><div class="k">'+s.lab+'</div><h3>'+s.t+'</h3><p class="pq">'+s.q+'</p><dl><div><dt>What happens</dt><dd>'+s.d+'</dd></div><div><dt>You take away</dt><dd>'+s.a+'</dd></div></dl></div>'}
+btns.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
+show(0);
+})();
+</script>
+<script>(function(){var P=[
+['Foundational',72,'+10','#185FA5','Foundational rose fastest. The course asks what that gain should have carried into and which pillar has not moved with it.'],
+['Innovator',51,'+1','#534AB7','Innovator barely moved while access and skills rose. A gap between two pillars that should move together is where a diagnosis looks.'],
+['Integrator',58,'−1','#3B6D11','Integrator held almost still. Coordination leaves few traces, so the course pairs this figure with what people inside the city know.'],
+['Regenerative',55,'+2','#D85A30','Regenerative sits close to the average. The course reads what a city faces apart from what it does.'],
+['Connected',60,'+3','#BA7517','Connected rose a little. The course checks whether every city moved the same way before calling it progress.'],
+['Healthy Society',44,'+1','#993556','Healthy Society keeps the score for decisions taken everywhere else. Here it stays low while Foundational rose: the broken link between them is where the diagnosis starts.']];
+var box=document.getElementById('bars'),s=document.getElementById('tsay');
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='pbar';b.setAttribute('aria-pressed','false');
+b.innerHTML='<span class="pn">'+p[0]+'</span><span class="pt"><i style="width:'+p[1]+'%;background:'+p[3]+'"></i><em></em></span><span class="pv">'+p[1]+' <small>'+p[2]+'</small></span>';
+b.addEventListener('click',function(){[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');s.textContent=p[4]});box.appendChild(b)});})();</script>
 </body>
 </html>
