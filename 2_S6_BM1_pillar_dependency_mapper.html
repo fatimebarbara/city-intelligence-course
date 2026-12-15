@@ -1,329 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 8 · Pillar Dependency Mapper</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 7 · Starting Point Finder · City Intelligence Mastercourse</title>
 <style>
- :root{
- --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
- --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
- --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
- --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
- --pink:#993556;--pink-pale:#FBEAF0;
- --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
- --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
- --radius:10px;--radius-sm:6px;
- }
- *{box-sizing:border-box;margin:0;padding:0}
- body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
- .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
- .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
- .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
- .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
- .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
- .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
- .sec-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
- .sec-head::after{content:'';flex:1;height:1px;background:var(--border-light)}
 
- /* Score sliders */
- .pillar-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
- .ps-row{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
- .ps-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
- .ps-name{font-size:12px;font-weight:700}
- .ps-val{font-size:14px;font-weight:700}
- .ps-name.p1{color:var(--blue)} .ps-name.p2{color:var(--purple)} .ps-name.p3{color:var(--green)}
- .ps-name.p4{color:var(--coral)} .ps-name.p5{color:var(--amber)} .ps-name.p6{color:var(--pink)}
- .ps-val.p1{color:var(--blue)} .ps-val.p2{color:var(--purple)} .ps-val.p3{color:var(--green)}
- .ps-val.p4{color:var(--coral)} .ps-val.p5{color:var(--amber)} .ps-val.p6{color:var(--pink)}
- input[type=range]{width:100%;height:4px;accent-color:var(--teal)}
-
- /* Dependency map */
- .dep-map{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
- .dep-map-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px}
- .dep-layers{display:flex;flex-direction:column;gap:10px}
- .dep-layer{display:flex;align-items:center;gap:10px}
- .dep-layer-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);min-width:72px;text-align:right}
- .dep-pillars{display:flex;gap:8px;flex-wrap:wrap}
- .dep-pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid;transition:all .3s;cursor:default;position:relative}
- .dep-pill.p1{background:var(--blue-pale);border-color:var(--blue);color:var(--blue)}
- .dep-pill.p2{background:var(--purple-pale);border-color:var(--purple);color:var(--purple)}
- .dep-pill.p3{background:var(--green-pale);border-color:var(--green);color:var(--green)}
- .dep-pill.p4{background:var(--coral-pale);border-color:var(--coral);color:var(--coral)}
- .dep-pill.p5{background:var(--amber-pale);border-color:var(--amber);color:var(--amber)}
- .dep-pill.p6{background:var(--pink-pale);border-color:var(--pink);color:var(--pink)}
- .dep-pill.blocking{box-shadow:0 0 0 3px rgba(186,117,23,.4);border-color:var(--amber)}
- .dep-pill.critical-weak{box-shadow:0 0 0 3px rgba(185,28,28,.3);opacity:.7}
- .dep-arrow{font-size:18px;color:var(--text-muted);text-align:center;margin:2px 0 2px 80px}
-
- /* Analysis cards */
- .analysis-grid{display:grid;gap:12px;margin-bottom:20px}
- .an-card{border-radius:var(--radius);padding:16px 18px;border:1px solid var(--border)}
- .an-card.blocker{background:#FFF8F0;border-color:#F5C84B}
- .an-card.unlock{background:var(--teal-faint);border-color:var(--teal-pale)}
- .an-card.strong{background:var(--green-pale);border-color:#97C459}
- .an-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
- .an-card.blocker .an-label{color:var(--amber)}
- .an-card.unlock .an-label{color:var(--teal-mid)}
- .an-card.strong .an-label{color:var(--green)}
- .an-text{font-size:13px;line-height:1.65;color:var(--text-mid)}
- .an-text strong{color:var(--text)}
-
- /* Sequence builder */
- .seq-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
- .seq-step{display:flex;align-items:flex-start;gap:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
- .seq-step-num{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
- .seq-step-body{flex:1}
- .seq-step-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:4px}
- textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;min-height:60px;outline:none;transition:border-color .15s}
- textarea:focus{border-color:var(--teal-light)}
- textarea::placeholder{color:#b0b0b0}
-
- /* Aud toggle */
- .aud-toggle{display:flex;gap:8px;margin-bottom:16px}
- .aud-btn{border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
- .aud-btn.pm-active{background:var(--teal-pale);color:var(--teal-dark);border-color:var(--teal-light);font-weight:600}
- .aud-btn.rs-active{background:var(--purple-pale);color:var(--purple-mid);border-color:#AFA9EC;font-weight:600}
- .aud-ctx{border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.6}
- .aud-ctx.pm{background:var(--teal-faint);border-left:3px solid var(--teal-light);color:var(--teal-dark)}
- .aud-ctx.rs{background:#F5F0FF;border-left:3px solid #AFA9EC;color:var(--purple-mid)}
- .aud-ctx-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;display:block}
-
- .legend-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
- .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
- .legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-
- @media(max-width:560px){.pillar-scores{grid-template-columns:1fr}}
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Starting point finder ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:8px 12px;cursor:pointer;color:var(--teal-dark)}
+.pick[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.pick:disabled{cursor:default}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+table.w{width:100%;border-collapse:collapse;font-size:14.5px}
+table.w th,table.w td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:middle}
+table.w th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.w td.p{font-weight:600;white-space:nowrap}
+table.w td.p small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.tri{display:flex;gap:3px}
+.tri button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 12px var(--sans);padding:5px 8px;cursor:pointer;color:var(--teal-dark)}
+.tri button[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.tri button:disabled{cursor:default}
+tr.start td{background:#fdf7f2}
+tr.carry td{background:#f1f5fb}
+.qs3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.qs3 div{background:var(--teal-faint);border-radius:4px;padding:10px 12px;font-size:14px}
+.qs3 b{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:2px}
+.auto{background:var(--teal-faint);border-radius:4px;padding:12px 14px;font-size:15px;margin:10px 0 0}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result>div{border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff}
+.result>div.s{border-color:var(--copper);box-shadow:0 3px 0 var(--copper)}
+.result small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.result b{display:block;font:500 22px/1.25 var(--serif);color:var(--teal-dark);margin:2px 0 4px}
+.result p{margin:0;font-size:14.5px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:78px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:860px){table.w thead{display:none}table.w,table.w tbody,table.w tr,table.w td{display:block;width:100%}table.w tr{border-bottom:1px solid var(--line);padding:8px 0}table.w td{border:0;padding:4px 6px}table.w td.p small{display:inline;margin-left:8px}table.w td[data-l]{display:flex;align-items:center;gap:10px}table.w td[data-l]::before{content:attr(data-l);flex:0 0 96px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}table.w td[colspan]{padding-top:2px}}
+@media (max-width:680px){.modes,.qs3,.result{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
- <div class="bm-label">From one intervention to a strategy · Pillar dependency mapper</div>
- <h1 class="bm-title">Which pillar do you start with?</h1>
- <p class="bm-sub">Enter your city's pillar profile and the mapper shows you the dependency structure — which pillars are blocking others, which are ready to unlock, and what your structural starting point for sequencing should be.</p>
- <div class="intro-note">Use real CII data if you have it, or your informed estimates. The mapper uses the dependency relationships between pillars — not just absolute scores — so relative performance matters as much as absolute levels.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 7 · Bonus Material 1</div>
+  <h1>Starting Point Finder<span class="pq">Which step makes the second one possible?</span></h1>
+  <p class="lede">Name the pillar you most want to change. Then weigh each of the other five on three questions: does it set the ceiling, is it moving already, can you move it? The finder shows where to start and which strength to carry into the second step. Walk through City A first, then your own city.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge">From video 6_1: a strategy starts where the first step makes the second one possible.</div>
 
- <p class="sec-head">Step 1 — Enter your city's pillar profile</p>
- <div class="pillar-scores">
- <div class="ps-row"><div class="ps-top"><span class="ps-name p1">Foundational</span><span class="ps-val p1" id="sv1">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl1" oninput="update()"></div>
- <div class="ps-row"><div class="ps-top"><span class="ps-name p2">Innovator</span><span class="ps-val p2" id="sv2">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl2" oninput="update()"></div>
- <div class="ps-row"><div class="ps-top"><span class="ps-name p3">Integrator</span><span class="ps-val p3" id="sv3">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl3" oninput="update()"></div>
- <div class="ps-row"><div class="ps-top"><span class="ps-name p4">Regenerative</span><span class="ps-val p4" id="sv4">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl4" oninput="update()"></div>
- <div class="ps-row"><div class="ps-top"><span class="ps-name p5">Connected</span><span class="ps-val p5" id="sv5">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl5" oninput="update()"></div>
- <div class="ps-row"><div class="ps-top"><span class="ps-name p6">Healthy Society</span><span class="ps-val p6" id="sv6">0.60</span></div><input type="range" min="10" max="95" value="60" id="sl6" oninput="update()"></div>
- </div>
+  <section class="card">
+    <h2>Whose strategy?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="ex"><b>City A, worked example</b><span>The capital whose digital strengths have yet to reach how people live. Ratings filled in and explained.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My city</b><span>Your own city or case. If you built a profile in the Diagnostic Template, its scores and directions are shown here.</span></button>
+    </div>
+  </section>
 
- <p class="sec-head">Step 2 — Dependency structure</p>
- <div class="legend-row">
- <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Blocking constraint — weak and limiting others</div>
- <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> Ready to unlock — strong enough to build on</div>
- <div class="legend-item"><div class="legend-dot" style="background:#aaa"></div> Constrained — limited by a pillar below it</div>
- </div>
- <div class="dep-map">
- <p class="dep-map-title">CII pillar hierarchy — dependencies flow upward</p>
- <div class="dep-layers">
- <div class="dep-layer"><span class="dep-layer-label">Accountability</span><div class="dep-pillars"><div class="dep-pill p6" id="dp6">Healthy Society</div></div></div>
- <div class="dep-arrow">↑ reflects all</div>
- <div class="dep-layer"><span class="dep-layer-label">Capacity</span><div class="dep-pillars"><div class="dep-pill p2" id="dp2">Innovator</div><div class="dep-pill p3" id="dp3">Integrator</div><div class="dep-pill p4" id="dp4">Regenerative</div><div class="dep-pill p5" id="dp5">Connected</div></div></div>
- <div class="dep-arrow">↑ enables</div>
- <div class="dep-layer"><span class="dep-layer-label">Floor</span><div class="dep-pillars"><div class="dep-pill p1" id="dp1">Foundational</div></div></div>
- </div>
- </div>
+  <section class="card">
+    <h2>1 · The pillar you most want to change</h2>
+    <p class="small muted" style="margin:0">Usually the outcome your diagnosis ended on. For many cities it is Healthy Society, the pillar that keeps the score.</p>
+    <div class="picks" id="goal"></div>
+    <div class="auto" id="evidence"></div>
+  </section>
 
- <p class="sec-head">Step 3 — Structural analysis</p>
- <div class="analysis-grid" id="analysis-grid">
- <div class="an-card blocker" id="an-blocker"><p class="an-label">Blocking constraint</p><p class="an-text" id="an-blocker-text">—</p></div>
- <div class="an-card unlock" id="an-unlock"><p class="an-label">Structural starting point</p><p class="an-text" id="an-unlock-text">—</p></div>
- <div class="an-card strong" id="an-strong"><p class="an-label">Strongest foundation to build from</p><p class="an-text" id="an-strong-text">—</p></div>
- </div>
+  <section class="card">
+    <h2>2 · Weigh the other five</h2>
+    <div class="qs3"><div><b>Constraint</b>Does weakness here cap what you can achieve on your goal?</div><div><b>Momentum</b>Is this pillar rising already?</div><div><b>Reach</b>Can you move it with your mandate within two years?</div></div>
+    <table class="w" style="margin-top:14px"><thead><tr><th>Pillar</th><th>Constraint</th><th>Momentum</th><th>Reach</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="rl" id="rownote"></div>
+  </section>
 
- <p class="sec-head">Step 4 — Your sequencing logic</p>
- <div class="aud-toggle">
- <button class="aud-btn pm-active" id="btn-pm" onclick="setAud('pm')">I am a policymaker</button>
- <button class="aud-btn" id="btn-rs" onclick="setAud('rs')">I am a researcher</button>
- </div>
- <div class="aud-ctx pm" id="ctx-pm"><span class="aud-ctx-label">Policymaker</span>Name the sequence of interventions you would propose — starting from the structural constraint identified above. For each step, name which pillar it addresses and what it unlocks.</div>
- <div class="aud-ctx rs" id="ctx-rs" style="display:none"><span class="aud-ctx-label">Researcher</span>Name the sequence as a comparative hypothesis — which pillar trajectory would you predict for your city, and what evidence would confirm or disconfirm the sequencing logic?</div>
+  <section class="card">
+    <h2>3 · Where to start</h2>
+    <div class="result" id="result"></div>
+    <label for="why" style="display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:16px 0 6px" id="whylab">Why this order, in your own words</label>
+    <textarea id="why" placeholder="The first step comes first because it creates… which the second step needs."></textarea>
+    <div class="rl" id="resnote"></div>
+  </section>
 
- <div class="seq-steps">
- <div class="seq-step"><div class="seq-step-num">1</div><div class="seq-step-body"><p class="seq-step-label">First intervention — addresses the blocking constraint</p><textarea placeholder="Pillar: [name] · Intervention: [structural change] · What it unlocks: [next pillar or condition]..." oninput="updateProgress()"></textarea></div></div>
- <div class="seq-step"><div class="seq-step-num">2</div><div class="seq-step-body"><p class="seq-step-label">Second intervention — builds on what the first unlocked</p><textarea placeholder="Pillar: [name] · Intervention: [structural change] · What it unlocks: [next pillar or condition]..." oninput="updateProgress()"></textarea></div></div>
- <div class="seq-step"><div class="seq-step-num">3</div><div class="seq-step-body"><p class="seq-step-label">Third intervention — the compounding effect</p><textarea placeholder="Pillar: [name] · Intervention: [structural change] · What the sequence produces that none of the three interventions would produce alone..." oninput="updateProgress()"></textarea></div></div>
- </div>
+  <section class="card">
+    <h2>Your starting point</h2>
+    <p class="small muted">Take it into the Sequence Builder, where it becomes three steps that hand over to each other.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my city</button></div>
+  </section>
 
- <div id="continuity-risk" style="display:none;background:#FFF8F0;border:1px solid #F5C84B;border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;font-size:13px;color:#7A4C00;line-height:1.6">
- <strong>Continuity risk to address:</strong> Your profile shows a significant gap between the floor and capacity pillars. A compounding sequence depends on continuity of investment and accountability across the chain. Name who is accountable for maintaining the thread between Step 1 and Step 2 in your context.
- </div>
-
- <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;color:var(--text-muted);line-height:1.6">
- <strong style="color:var(--text)">The compounding test:</strong> Read your three steps together. Does each one raise the probability of success of the next? If the steps are independent — if removing one doesn't affect the others — the sequence is parallel, not compounding. Redesign until the chain of dependency is visible.
- </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City A is a real city from the City Intelligence Index, version 1, shown without its name. The pattern between Healthy Society and Integrator is a correlation across Europe’s cities, a reason to test an order and no proof that it holds in any one city.</p>
 </div>
+
 <script>
-var aud='pm';
-var names=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
-var pClasses=['p1','p2','p3','p4','p5','p6'];
-
-function setAud(a){
- aud=a;
- document.getElementById('btn-pm').className='aud-btn'+(a==='pm'?' pm-active':'');
- document.getElementById('btn-rs').className='aud-btn'+(a==='rs'?' rs-active':'');
- document.getElementById('ctx-pm').style.display=a==='pm'?'block':'none';
- document.getElementById('ctx-rs').style.display=a==='rs'?'block':'none';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const COL=['#185FA5','#534AB7','#3B6D11','#D85A30','#BA7517','#993556'];
+const CA={s24:[74.5,46.4,62.8,58.4,50.9,42.0],s20:[63.1,49.7,58.8,52.2,48.1,37.7]};
+const EXR={0:[1,2,2],1:[0,0,0],2:[2,2,1],3:[1,2,1],4:[0,1,1]};
+const EXWHY={0:'Access and skills are strong and rising, yet they have yet to reach how people live. They carry the second step.',1:'Fell since 2020, with little bearing on health for now. Left for later.',2:'Rose by 4 points, and it is the pillar Healthy Society tends to follow across Europe. Services that work together come first.',3:'Rising, and housing and travel shape health. A candidate for a later step.',4:'Rising slowly, with little bearing on the goal for now.'};
+const EXWHYT='Services that work together around the residents who need them come first, because they give the city a team and a list of people to reach. The digital strength comes second, to carry those services to the people they miss.';
+const LBL=['Low','Some','High'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s6_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blankR=()=>Object.fromEntries(N.map((_,i)=>[i,[null,null,null]]));
+let S={m:'ex',goal:null,r:blankR(),why:''};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(!S.r)S.r=blankR()}catch(e){}
+let prof=null;try{const m=JSON.parse(localStorage.getItem('cim_s4_bm1')||'null');if(m&&m.own&&m.own.city)prof=m.own}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const goal=()=>ex()?5:S.goal;
+const R=i=>ex()?(EXR[i]||[null,null,null]):(S.r[i]||[null,null,null]);
+const sgn=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+function info(i){
+  if(ex())return `${CA.s24[i]} · ${sgn(CA.s24[i]-CA.s20[i])} since 2020`;
+  if(prof&&prof.sc)return `${prof.sc[i]} · ${(prof.dir&&prof.dir[i]||'not sure').toLowerCase()}`;
+  return '';
 }
-
-function getVals(){
- var v=[];
- for(var i=1;i<=6;i++) v.push(parseInt(document.getElementById('sl'+i).value));
- return v;
+function pick(){
+  const g=goal();if(g==null)return null;
+  const c=N.map((_,i)=>i).filter(i=>i!==g),full=i=>R(i).every(v=>v!=null);
+  const rated=c.filter(full);if(!rated.length)return null;
+  const st=rated.slice().sort((a,b)=>(R(b)[0]*2+R(b)[2])-(R(a)[0]*2+R(a)[2])||R(b)[1]-R(a)[1])[0];
+  const rest=rated.filter(i=>i!==st);
+  const ca=rest.length?rest.slice().sort((a,b)=>R(b)[1]-R(a)[1]||R(b)[2]-R(a)[2])[0]:null;
+  return {st,ca:ca!=null&&R(ca)[1]>0?ca:null,later:rated.filter(i=>i!==st&&i!==ca&&R(i).reduce((s,v)=>s+v,0)<=1)};
 }
-
-function update(){
- var v=getVals();
- for(var i=1;i<=6;i++){
- document.getElementById('sv'+i).textContent=(v[i-1]/100).toFixed(2);
- }
- updateDepsViz(v);
- updateAnalysis(v);
+function draw(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  const g=goal();
+  $('#goal').innerHTML=N.map((n,i)=>`<button type="button" class="pick" data-g="${i}" aria-pressed="${g===i}" ${ex()?'disabled':''}><span class="dot" style="background:${COL[i]}"></span>${n}</button>`).join('');
+  $$('[data-g]').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();draw()});
+  $('#evidence').innerHTML=g==null?'Choose a pillar to see what the index can tell you about it.':g===5?`<b>What the index shows:</b> across Europe’s cities, Healthy Society rises and falls with Integrator more closely than with any other pillar, and only loosely with Foundational. Weigh Integrator’s constraint with that in mind.${ex()?' City A’s goal: Healthy Society, 22 points below the European average.':''}`:`<b>What the index shows:</b> no Europe-wide pattern is strong enough to name one pillar that sets the ceiling for ${N[g]}. Rate the constraint from your own diagnosis and from people who know the city.`;
+  const p=pick();
+  $('#rows').innerHTML=N.map((n,i)=>i===g?'':`<tr class="${p&&p.st===i?'start':p&&p.ca===i?'carry':''}"><td class="p"><span class="dot" style="background:${COL[i]}"></span>${n}<small>${info(i)}</small></td>${[0,1,2].map(k=>`<td data-l="${['Constraint','Momentum','Reach'][k]}"><div class="tri" role="group" aria-label="${n} ${['constraint','momentum','reach'][k]}">${LBL.map((l,v)=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="${R(i)[k]===v}" ${ex()||g==null?'disabled':''}>${l}</button>`).join('')}</div></td>`).join('')}</tr>${ex()?`<tr><td colspan="4" class="small muted" style="padding-top:0">${EXWHY[i]}</td></tr>`:''}`).join('');
+  $$('[data-k]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.r[i]=S.r[i]||[null,null,null];S.r[i][+b.dataset.k]=+b.dataset.v;save();draw()});
+  $('#rownote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Rate reach honestly. A pillar outside your mandate can still be the right start, as long as you name who has the mandate and ask them before the plan is written.':'Momentum can be read from the two years of the index. Constraint is a hypothesis: say which mechanism you expect, and which data could show it is wrong.'}`;
+  $('#result').innerHTML=p?`<div class="s"><small>Start with</small><b>${N[p.st]}</b><p>Highest on constraint and reach. Weakness here most likely caps ${N[g]}, and you can move it.</p></div><div><small>Carry with</small><b>${p.ca!=null?N[p.ca]:'—'}</b><p>${p.ca!=null?'The strongest momentum among the rest. Use it in the second step, once the first has created something for it to carry.':'No other pillar is rising. The second step will have to build its own momentum.'}</p></div>`:`<div><small>Start with</small><b>—</b><p>Choose a goal and rate at least one pillar.</p></div><div><small>Carry with</small><b>—</b><p></p></div>`;
+  const w=$('#why');w.value=ex()?EXWHYT:S.why;w.disabled=ex();w.oninput=()=>{S.why=w.value;save();note()};
+  $('#resnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'If the start is a pillar no one in the room owns, that is your first meeting to arrange, before the strategy is drafted.':'Write the order as a hypothesis you could test: which pillar should move first, which should follow, and after how long.'}`;
+  note();
 }
-
-function updateDepsViz(v){
- // Foundational is floor (p1=v[0])
- // Capacity pillars p2-p5 (v[1]-v[4]) depend on Foundational
- // Healthy Society p6 (v[5]) reflects all
- var floorWeak=v[0]<45;
- var capAvg=(v[1]+v[2]+v[3]+v[4])/4;
-
- for(var i=1;i<=6;i++){
- var el=document.getElementById('dp'+i);
- el.className='dep-pill '+pClasses[i-1];
- var score=v[i-1];
- if(i===1){
- if(score<45) el.classList.add('blocking');
- } else if(i===6){
- // healthy society just shows
- } else {
- if(floorWeak && score<55) el.classList.add('critical-weak');
- else if(score>=65) el.classList.add('ready');
- }
- }
+function note(){
+  const p=pick(),g=goal(),v=t=>t&&t.trim()?t.trim():'…';
+  const head=ex()?'City A (capital metropolis, Central Europe). CII version 1, 2024.':(prof&&prof.city?prof.city+'. ':'')+'Starting point, '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';
+  $('#note').textContent=`${head}
+Goal: ${g!=null?N[g]:'…'}
+Start with: ${p?N[p.st]:'…'}
+Carry with: ${p&&p.ca!=null?N[p.ca]:'…'}
+Left for later: ${p&&p.later.length?p.later.map(i=>N[i]).join(', '):'…'}
+Why this order: ${ex()?EXWHYT:v(S.why)}`;
 }
-
-function updateAnalysis(v){
- var fnd=v[0], inn=v[1], intg=v[2], reg=v[3], con=v[4], hs=v[5];
- var capAvg=(inn+intg+reg+con)/4;
- var minI=0, minV=v[0];
- for(var i=1;i<6;i++){if(v[i]<minV){minV=v[i];minI=i;}}
- var maxI=0, maxV=v[0];
- for(var i=1;i<6;i++){if(v[i]>maxV){maxV=v[i];maxI=i;}}
-
- // Blocker analysis
- var blockerText='';
- if(fnd<45){
- blockerText='<strong>Foundational is your binding constraint</strong> at '+(fnd/100).toFixed(2)+'. This is the structural floor — every capacity pillar above it is limited by this gap. Starting anywhere else will reach a ceiling set by Foundational weakness. Your sequence must begin here.';
- } else if(minV<45){
- blockerText='<strong>'+names[minI]+'</strong> is your weakest pillar at '+(minV/100).toFixed(2)+'. Given that Foundational is adequate, this is your most significant structural gap. Capacity pillars that depend on this connection are likely underperforming relative to their potential.';
- } else {
- blockerText='No single pillar is critically weak in your profile. Your blocking constraint is likely relational — examine which two pillars show the largest unexpected divergence. That divergence is your structural starting point.';
- }
- document.getElementById('an-blocker-text').innerHTML=blockerText;
-
- // Unlock analysis
- var unlockText='';
- if(fnd>=65 && capAvg<55){
- unlockText='Your Foundational pillar is strong ('+(fnd/100).toFixed(2)+') but capacity pillars are underperforming relative to the floor that exists. <strong>This is an unlock opportunity</strong> — the conditions for capacity development are in place, but the translation infrastructure has not been built. Your first intervention should target the capacity pillar most directly constrained by the missing translation.';
- } else if(fnd<55){
- unlockText='<strong>Strengthening Foundational is your unlock</strong>. At '+(fnd/100).toFixed(2)+', it is limiting the development trajectory of all capacity pillars. An intervention that closes the Foundational gap unlocks the potential that already exists but cannot be fully expressed.';
- } else {
- unlockText='Your profile shows <strong>'+names[maxI]+'</strong> as your strongest pillar ('+(maxV/100).toFixed(2)+'). Your structural starting point is to use this strength as a bridgehead — identify which adjacent pillar it most directly enables and design the first sequence step to activate that connection.';
- }
- document.getElementById('an-unlock-text').innerHTML=unlockText;
-
- // Strong foundation
- var strongText='';
- var strong=[];
- for(var i=0;i<5;i++){if(v[i]>=65)strong.push(names[i]);}
- if(strong.length===0){
- strongText='No pillar currently exceeds 0.65 — your city is operating below the threshold needed for compounding effects. The priority is establishing at least one strong pillar that can serve as a structural anchor for the sequence.';
- } else {
- strongText='<strong>'+strong.join(', ')+'</strong> '+(strong.length===1?'is':'are')+' performing above 0.65. '+(strong.includes('Foundational')?'Foundational strength means the floor is solid — sequence can build upward with confidence.':'Build from these pillars — they are your strategic anchor for the compounding sequence.');
- }
- document.getElementById('an-strong-text').innerHTML=strongText;
-
- // Continuity risk
- var gap=Math.abs(fnd-capAvg);
- document.getElementById('continuity-risk').style.display=gap>25?'block':'none';
-}
-
-function updateProgress(){}
-
-update();
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();draw()});
+$('#reset').onclick=()=>{if(confirm('Clear your goal and ratings?')){S.goal=null;S.r=blankR();S.why='';save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

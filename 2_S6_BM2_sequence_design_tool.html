@@ -1,335 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 8 · Sequence Design Tool</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 7 · Sequence Builder · City Intelligence Mastercourse</title>
 <style>
- :root{
- --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
- --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
- --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
- --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
- --pink:#993556;--pink-pale:#FBEAF0;
- --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
- --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
- --radius:10px;--radius-sm:6px;
- }
- *{box-sizing:border-box;margin:0;padding:0}
- body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
- .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
- .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
- .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
- .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
- .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
- .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
- .sec-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
- .sec-head::after{content:'';flex:1;height:1px;background:var(--border-light)}
- textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;min-height:64px;outline:none;transition:border-color .15s}
- textarea:focus,input[type=text]:focus{border-color:var(--teal-light)}
- textarea::placeholder,input::placeholder{color:#b0b0b0}
- .field-group{margin-bottom:16px}
- .field-label{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px;display:block}
- .field-sub{font-size:12px;color:var(--text-muted);margin-bottom:6px;line-height:1.55}
 
- /* Aud toggle */
- .aud-toggle{display:flex;gap:8px;margin-bottom:20px}
- .aud-btn{border:1px solid var(--border);border-radius:20px;padding:7px 18px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
- .aud-btn.pm-active{background:var(--teal-pale);color:var(--teal-dark);border-color:var(--teal-light);font-weight:600}
- .aud-btn.rs-active{background:var(--purple-pale);color:var(--purple-mid);border-color:#AFA9EC;font-weight:600}
-
- /* Progress */
- .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
- .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
- .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
- .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
- .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
-
- /* Sequence steps */
- .seq-block{border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:14px;position:relative}
- .seq-block.s1{border-top:3px solid var(--teal)}
- .seq-block.s2{border-top:3px solid var(--purple)}
- .seq-block.s3{border-top:3px solid var(--amber)}
- .sb-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
- .sb-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:12px}
- .s1 .sb-badge{background:var(--teal-pale);color:var(--teal-dark)}
- .s2 .sb-badge{background:var(--purple-pale);color:var(--purple-mid)}
- .s3 .sb-badge{background:var(--amber-pale);color:var(--amber)}
- .sb-title{font-size:14px;font-weight:700;color:var(--text)}
-
- /* Pillar select */
- .pillar-select{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
- .psel-btn{border:1px solid var(--border);border-radius:16px;padding:5px 13px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
- .psel-btn:hover{background:var(--bg)}
- .psel-btn.sel-p1{background:var(--blue-pale);border-color:var(--blue);color:var(--blue)}
- .psel-btn.sel-p2{background:var(--purple-pale);border-color:var(--purple);color:var(--purple)}
- .psel-btn.sel-p3{background:var(--green-pale);border-color:var(--green);color:var(--green)}
- .psel-btn.sel-p4{background:var(--coral-pale);border-color:var(--coral);color:var(--coral)}
- .psel-btn.sel-p5{background:var(--amber-pale);border-color:var(--amber);color:var(--amber)}
- .psel-btn.sel-p6{background:var(--pink-pale);border-color:var(--pink);color:var(--pink)}
-
- /* Compound test */
- .compound-test{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:24px}
- .ct-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px}
- .ct-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light)}
- .ct-check:last-child{border-bottom:none}
- .ct-check input{width:16px;height:16px;cursor:pointer;flex-shrink:0;margin-top:2px;accent-color:var(--teal)}
- .ct-check label{font-size:13px;color:var(--text);line-height:1.55;cursor:pointer}
- .ct-result{margin-top:14px;padding:12px 14px;border-radius:var(--radius-sm);font-size:13px;line-height:1.65;display:none}
- .ct-result.pass{background:var(--teal-faint);border:1px solid var(--teal-pale);color:var(--teal-dark)}
- .ct-result.partial{background:var(--amber-pale);border:1px solid #E8C06A;color:#7A4C00}
-
- /* Brief */
- .brief-out{background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius);padding:22px;margin-top:20px}
- .brief-title{font-size:14px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--teal-dark);margin-bottom:14px}
- .brief-row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--teal-pale)}
- .brief-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
- .brief-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:3px}
- .brief-val{font-size:13px;color:var(--teal-dark);line-height:1.6;font-family:'Fraunces',Georgia,serif;font-style:italic;min-height:18px}
- .brief-empty{color:var(--text-muted);font-style:normal;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px}
-
- /* Audience-specific labels */
- .pm-lbl,.pm-sub{} 
- .rs-lbl,.rs-sub{display:none}
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Sequence builder ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.step{border:1px solid var(--line);border-left:4px solid var(--sc,#0e3b2c);border-radius:4px;padding:16px 18px;background:#fff;margin:0}
+.step h3{font:500 21px/1.3 var(--serif);margin:0 0 4px}
+.step .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+label.f{display:block;font:600 13.5px var(--sans);color:var(--teal-dark);margin:12px 0 5px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+select{max-width:300px}
+textarea{min-height:66px;resize:vertical;overflow:hidden}textarea.sm{min-height:44px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--p5);border-color:transparent}
+input:disabled,textarea:disabled,select:disabled{background:#fbf9f4;color:var(--ink);opacity:1}
+.hand{display:flex;align-items:center;gap:12px;margin:0;padding:12px 6px 12px 22px;font-size:14px;color:var(--copper)}
+.hand i{font-style:normal;font-size:22px;line-height:1}
+.swap{background:var(--teal-faint);border-radius:4px;padding:12px 14px;margin:10px 0 0;font-size:14.5px}
+.swap .yn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.swap button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 13px var(--sans);padding:6px 11px;cursor:pointer;color:var(--teal-dark)}
+.swap button[aria-pressed="true"][data-v="No"]{background:#3B6D11;border-color:#3B6D11;color:#fff}
+.swap button[aria-pressed="true"][data-v="Partly"]{background:#BA7517;border-color:#BA7517;color:#fff}
+.swap button[aria-pressed="true"][data-v="Yes"]{background:#9a3a1a;border-color:#9a3a1a;color:#fff}
+.swap button:disabled{cursor:default}
+.checks{display:grid;gap:6px}
+.checks div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checks b{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--sans);color:#fff;background:#c9c2b2}
+.checks b.ok{background:#3B6D11}
+.verdict{font:500 20px/1.35 var(--serif);color:var(--teal-dark);margin:12px 0 0}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:680px){.modes{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
- <div class="bm-label">From one intervention to a strategy · Sequence design tool</div>
- <h1 class="bm-title">Designing a strategy that compounds</h1>
- <p class="bm-sub">Build your three-step compounding intervention sequence — the sequence where each step raises the probability of success for the next. Output: a one-page strategy brief you can use immediately.</p>
- <div class="intro-note">This tool works best when used directly after the pillar dependency mapper. Bring your structural starting point and your three-step sequence here to test whether it genuinely compounds — or whether it is parallel interventions in disguise.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 7 · Bonus Material 2</div>
+  <h1>Sequence Builder<span class="pq">Three steps, two hand-overs, one swap test</span></h1>
+  <p class="lede">Build three steps where each leaves behind something the next one needs. Name the hand-over, give each step a fast signal, then run the swap test: if two steps could change places with nothing lost, they are a list. The fields change with your role. You leave with a one-page strategy brief.</p>
+  <div class="rolebar no-print">
+    <span>Show me the fields for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge">From video 6_2: a list adds up. A sequence compounds.</div>
 
- <div class="aud-toggle">
- <button class="aud-btn pm-active" id="btn-pm" onclick="setAud('pm')">I am a policymaker</button>
- <button class="aud-btn" id="btn-rs" onclick="setAud('rs')">I am a researcher</button>
- </div>
+  <section class="card">
+    <h2>Whose sequence?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="ex"><b>City A, worked example</b><span>The three steps from video 6_2, filled in.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My sequence</b><span>Starts from your Starting Point Finder, if you used it: step 1 and step 2 pillars are brought in.</span></button>
+    </div>
+  </section>
 
- <div class="progress-row">
- <span class="progress-label">Sequence completion</span>
- <div class="progress-outer"><div class="progress-inner" id="pbar" style="width:0%"></div></div>
- <span class="progress-pct" id="pct">0%</span>
- </div>
+  <section class="card"><h2>The three steps</h2><div id="steps"></div></section>
 
- <!-- Context -->
- <p class="sec-head">Your city and structural starting point</p>
- <div class="field-group">
- <label class="field-label">City or system</label>
- <input type="text" id="f-city" placeholder="Name of city or policy area..." oninput="updateBrief()">
- </div>
- <div class="field-group">
- <label class="field-label pm-lbl">The structural constraint your sequence addresses</label>
- <label class="field-label rs-lbl">The structural hypothesis your sequence tests</label>
- <p class="field-sub pm-sub">From your dependency mapper: the pillar gap that is most limiting the others.</p>
- <p class="field-sub rs-sub">The pillar relationship you are hypothesising as the key dependency in this city.</p>
- <textarea id="f-constraint" placeholder="The binding constraint in [city] is [pillar gap], because [structural reason]. This limits [which other pillars] from developing..." oninput="updateBrief()" style="min-height:56px"></textarea>
- </div>
+  <section class="card">
+    <h2>Does it compound?</h2>
+    <div class="checks" id="checks"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="rl" id="vnote"></div>
+  </section>
 
- <!-- Step 1 -->
- <p class="sec-head">Intervention sequence</p>
- <div class="seq-block s1">
- <div class="sb-header"><span class="sb-badge">Step 1 · First move</span><span class="sb-title">The blocking constraint</span></div>
- <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.55">Select the target pillar, then describe the structural intervention — not the symptom response.</p>
- <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:7px">Target pillar</p>
- <div class="pillar-select" id="ps1">
- <button class="psel-btn" onclick="selPillar(1,'Foundational','p1',this)">Foundational</button>
- <button class="psel-btn" onclick="selPillar(1,'Innovator','p2',this)">Innovator</button>
- <button class="psel-btn" onclick="selPillar(1,'Integrator','p3',this)">Integrator</button>
- <button class="psel-btn" onclick="selPillar(1,'Regenerative','p4',this)">Regenerative</button>
- <button class="psel-btn" onclick="selPillar(1,'Connected','p5',this)">Connected</button>
- <button class="psel-btn" onclick="selPillar(1,'Healthy Society','p6',this)">Healthy Society</button>
- </div>
- <div class="field-group">
- <label class="field-label">The structural intervention</label>
- <textarea id="f-s1-int" placeholder="Not a programme or campaign — a structural change. What connection are you building, what pathway are you redesigning, what accountability are you creating?" oninput="updateBrief()"></textarea>
- </div>
- <div class="field-group">
- <label class="field-label">What this unlocks for Step 2</label>
- <p class="field-sub">The specific condition or capacity that Step 1 creates — that Step 2 depends on existing before it can work.</p>
- <textarea id="f-s1-unlock" placeholder="Step 1 unlocks [condition] — which means [pillar or domain] can now [what becomes possible that wasn't before]..." oninput="updateBrief()" style="min-height:52px"></textarea>
- </div>
- </div>
+  <section class="card">
+    <h2>Your strategy brief</h2>
+    <p class="small muted">Copy it into a strategy paper, a funding bid or a research design.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the brief</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my sequence</button></div>
+  </section>
 
- <!-- Step 2 -->
- <div class="seq-block s2">
- <div class="sb-header"><span class="sb-badge">Step 2 · Second move</span><span class="sb-title">Building on what Step 1 created</span></div>
- <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.55">This step should only be possible — or meaningfully more likely to succeed — because Step 1 happened first.</p>
- <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:7px">Target pillar</p>
- <div class="pillar-select" id="ps2">
- <button class="psel-btn" onclick="selPillar(2,'Foundational','p1',this)">Foundational</button>
- <button class="psel-btn" onclick="selPillar(2,'Innovator','p2',this)">Innovator</button>
- <button class="psel-btn" onclick="selPillar(2,'Integrator','p3',this)">Integrator</button>
- <button class="psel-btn" onclick="selPillar(2,'Regenerative','p4',this)">Regenerative</button>
- <button class="psel-btn" onclick="selPillar(2,'Connected','p5',this)">Connected</button>
- <button class="psel-btn" onclick="selPillar(2,'Healthy Society','p6',this)">Healthy Society</button>
- </div>
- <div class="field-group">
- <label class="field-label">The structural intervention</label>
- <textarea id="f-s2-int" placeholder="What structural change does Step 2 make — and why is it only possible now that Step 1 has happened?" oninput="updateBrief()"></textarea>
- </div>
- <div class="field-group">
- <label class="field-label">What this unlocks for Step 3</label>
- <textarea id="f-s2-unlock" placeholder="Step 2 unlocks [condition] — which means [pillar or domain] can now [what becomes possible]..." oninput="updateBrief()" style="min-height:52px"></textarea>
- </div>
- </div>
-
- <!-- Step 3 -->
- <div class="seq-block s3">
- <div class="sb-header"><span class="sb-badge">Step 3 · Third move</span><span class="sb-title">The compounding effect</span></div>
- <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.55">Step 3 produces something that none of the three steps would have produced if done in isolation or in a different order.</p>
- <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:7px">Target pillar</p>
- <div class="pillar-select" id="ps3">
- <button class="psel-btn" onclick="selPillar(3,'Foundational','p1',this)">Foundational</button>
- <button class="psel-btn" onclick="selPillar(3,'Innovator','p2',this)">Innovator</button>
- <button class="psel-btn" onclick="selPillar(3,'Integrator','p3',this)">Integrator</button>
- <button class="psel-btn" onclick="selPillar(3,'Regenerative','p4',this)">Regenerative</button>
- <button class="psel-btn" onclick="selPillar(3,'Connected','p5',this)">Connected</button>
- <button class="psel-btn" onclick="selPillar(3,'Healthy Society','p6',this)">Healthy Society</button>
- </div>
- <div class="field-group">
- <label class="field-label">The structural intervention</label>
- <textarea id="f-s3-int" placeholder="The third structural change — and why this sequence produces it when parallel interventions would not..." oninput="updateBrief()"></textarea>
- </div>
- <div class="field-group">
- <label class="field-label">The compounding outcome — what the sequence produces that no single intervention could</label>
- <textarea id="f-s3-compound" placeholder="The compounding outcome of this sequence is [specific change in the city or system] — which would not have been achievable if Steps 1, 2, and 3 had been pursued independently or in a different order, because [reasoning]..." oninput="updateBrief()" style="min-height:80px"></textarea>
- </div>
- </div>
-
- <!-- Compound test -->
- <div class="compound-test">
- <p class="ct-title">The compounding test — does your sequence genuinely build on itself?</p>
- <div class="ct-check"><input type="checkbox" id="ct1" onchange="checkCompound()"><label for="ct1">Step 2 depends on a condition that Step 1 creates — it would not work, or would be significantly less effective, without Step 1 having happened first</label></div>
- <div class="ct-check"><input type="checkbox" id="ct2" onchange="checkCompound()"><label for="ct2">Step 3 depends on a condition that Step 2 creates — the same dependency applies</label></div>
- <div class="ct-check"><input type="checkbox" id="ct3" onchange="checkCompound()"><label for="ct3">Each step targets a different pillar — the sequence moves across the dependency hierarchy rather than staying within a single domain</label></div>
- <div class="ct-check"><input type="checkbox" id="ct4" onchange="checkCompound()"><label for="ct4">There is a named accountable owner for maintaining the thread between steps — someone who is responsible for the sequence as a whole, not just for one step</label></div>
- <div class="ct-result pass" id="ct-pass">Your sequence passes the compounding test. Each step creates the conditions for the next, and accountability for the chain is in place. Bring this sequence into your strategy brief.</div>
- <div class="ct-result partial" id="ct-partial">Your sequence is not yet fully compounding. The unchecked criteria reveal where the chain is breaking. Revisit the steps and redesign until the dependency is visible in each transition.</div>
- </div>
-
- <!-- Brief -->
- <div class="brief-out">
- <p class="brief-title">Your strategy brief</p>
- <div class="brief-row"><p class="brief-label">City / system</p><p class="brief-val" id="br-city"><span class="brief-empty">—</span></p></div>
- <div class="brief-row"><p class="brief-label">Structural constraint addressed</p><p class="brief-val" id="br-constraint"><span class="brief-empty">—</span></p></div>
- <div class="brief-row"><p class="brief-label">Step 1 — First move</p><p class="brief-val" id="br-s1"><span class="brief-empty">—</span></p></div>
- <div class="brief-row"><p class="brief-label">Step 2 — Building on Step 1</p><p class="brief-val" id="br-s2"><span class="brief-empty">—</span></p></div>
- <div class="brief-row"><p class="brief-label">Step 3 — The compounding effect</p><p class="brief-val" id="br-s3"><span class="brief-empty">—</span></p></div>
- <div class="brief-row" style="border-bottom:none;padding-bottom:0;margin-bottom:0"><p class="brief-label" style="color:var(--teal-mid)">Compounding outcome</p><p class="brief-val" id="br-compound"><span class="brief-empty">—</span></p></div>
- </div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City A is a real city from the City Intelligence Index, version 1, shown without its name. Its sequence is an illustration and claims no result.</p>
 </div>
+
 <script>
-var aud='pm';
-var stepPillars={1:null,2:null,3:null};
-
-function setAud(a){
- aud=a;
- document.getElementById('btn-pm').className='aud-btn'+(a==='pm'?' pm-active':'');
- document.getElementById('btn-rs').className='aud-btn'+(a==='rs'?' rs-active':'');
- document.querySelectorAll('.pm-lbl,.pm-sub').forEach(function(e){e.style.display=a==='pm'?'block':'none'});
- document.querySelectorAll('.rs-lbl,.rs-sub').forEach(function(e){e.style.display=a==='rs'?'block':'none'});
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const COL=['#185FA5','#534AB7','#3B6D11','#D85A30','#BA7517','#993556'];
+const F4={policy:'Who leads this step',research:'How you would confirm the hand-over'};
+const EX=[
+ {p:2,a:'Bring social, health and housing services together in two districts, around one shared list of the residents who need them most.',h:'A working team across three services, and a list of people the city can now reach.',s:'Residents on the shared list seen by more than one service in the same month.',o:{policy:'Deputy mayor for social affairs, with the health and housing directors.',research:'Check that the team meets every week and that all three services use the list before step 2 starts.'}},
+ {p:0,a:'One contact point, online and in person, for all three services, built on the city’s digital strength.',h:'Residents who know where to turn, and a record of what they ask for.',s:'Share of contacts that come from residents on the shared list; requests solved in one contact.',o:{policy:'Digital services director, working with the team from step 1.',research:'Compare contact rates in the two districts with similar districts that have no contact point.'}},
+ {p:5,a:'Take the model to every district and ask residents, in a short survey, whether they have someone to turn to and how satisfied they are with their lives.',h:'Evidence for the next budget, district by district.',s:'Share of residents who say they could get help from people they know, by district.',o:{policy:'Mayor’s office, reporting to the council every year.',research:'Survey items as leading indicators; Healthy Society in the next edition of the index as the slow outcome.'}}
+];
+const EXSW=['No','Partly'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s6_bm2',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>[0,1,2].map(()=>({p:'',a:'',h:'',s:'',o:''}));
+let S={m:'ex',st:blank(),sw:['','']};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{const f=JSON.parse(localStorage.getItem('cim_s6_bm1')||'null');if(f&&f.m!==undefined&&S.st[0].p===''&&S.st[1].p===''){/* derive from ratings */const g=f.goal,r=f.r||{};const c=N.map((_,i)=>i).filter(i=>i!==g&&r[i]&&r[i].every(v=>v!=null));if(c.length){const st=c.slice().sort((a,b)=>(r[b][0]*2+r[b][2])-(r[a][0]*2+r[a][2])||r[b][1]-r[a][1])[0];const rest=c.filter(i=>i!==st).sort((a,b)=>r[b][1]-r[a][1]||r[b][2]-r[a][2]);S.st[0].p=st;if(rest.length&&r[rest[0]][1]>0)S.st[1].p=rest[0];if(g!=null)S.st[2].p=g}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const st=i=>ex()?{p:EX[i].p,a:EX[i].a,h:EX[i].h,s:EX[i].s,o:EX[i].o[role]}:S.st[i];
+const sw=i=>ex()?EXSW[i]:S.sw[i];
+const filled=t=>t!==''&&t!=null&&String(t).trim().length>12;
+function draw(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  const d=ex()?'disabled':'';
+  $('#steps').innerHTML=[0,1,2].map(i=>{const s=st(i),c=s.p!==''&&s.p!=null?COL[s.p]:'#0e3b2c';return `<div class="step" style="--sc:${c}"><div class="k">Step ${i+1}${i===0?' · the starting point':i===1?' · builds on step 1':' · the compounding step'}</div>
+   <label class="f" for="p${i}">Pillar this step works on</label><select id="p${i}" data-x="p" data-i="${i}" ${d}><option value="">Choose…</option>${N.map((n,j)=>`<option value="${j}" ${String(s.p)===String(j)?'selected':''}>${n}</option>`).join('')}</select>
+   <label class="f" for="a${i}">What the step does</label><textarea id="a${i}" data-x="a" data-i="${i}" ${d} placeholder="The action, where and with whom…">${esc(s.a)}</textarea>
+   ${i<2?`<label class="f" for="h${i}">What it hands over to step ${i+2}</label><textarea id="h${i}" data-x="h" data-i="${i}" ${d} placeholder="The team, list, trust or capacity the next step needs…">${esc(s.h)}</textarea>`:`<label class="f" for="h${i}">What it hands back</label><textarea id="h${i}" data-x="h" data-i="${i}" ${d} placeholder="Evidence, capacity or trust for the next round…">${esc(s.h)}</textarea>`}
+   <label class="f" for="s${i}">Fast signal for this step</label><textarea class="sm" id="s${i}" data-x="s" data-i="${i}" ${d} placeholder="Something that moves within a year…">${esc(s.s)}</textarea>
+   <label class="f" for="o${i}">${F4[role]}</label><textarea class="sm" id="o${i}" data-x="o" data-i="${i}" ${d} placeholder="${role==='policy'?'A named role, with the partners it needs…':'The data or observation, and when…'}">${esc(s.o)}</textarea>
+   </div>${i<2?`<div class="hand"><i>↓</i><div><div class="swap"><b>Swap test.</b> Would step ${i+2} work just as well if step ${i+1} had never happened?<div class="yn">${['Yes','Partly','No'].map(v=>`<button type="button" data-sw="${i}" data-v="${v}" aria-pressed="${sw(i)===v}" ${d}>${v}</button>`).join('')}</div></div></div></div>`:''}`}).join('');
+  $$('[data-x]').forEach(e=>{const ev=e.tagName==='SELECT'?'change':'input';e.addEventListener(ev,()=>{const i=+e.dataset.i,k=e.dataset.x;S.st[i][k]=k==='p'?(e.value===''?'':+e.value):e.value;save();if(k==='p')draw();else checks()})});
+  const fit=e=>{e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'};$$('#steps textarea').forEach(e=>{fit(e);e.addEventListener('input',()=>fit(e))});
+  $$('[data-sw]').forEach(b=>b.onclick=()=>{S.sw[+b.dataset.sw]=b.dataset.v;save();draw()});
+  checks();
 }
-
-function selPillar(step,name,cls,btn){
- document.getElementById('ps'+step).querySelectorAll('.psel-btn').forEach(function(b){b.className='psel-btn'});
- btn.className='psel-btn sel-'+cls;
- stepPillars[step]=name;
- updateBrief();
+function checks(){
+  const s=[0,1,2].map(st),ps=s.map(x=>x.p).filter(p=>p!==''&&p!=null);
+  const C=[
+   ['Step 1 and step 2 each name what they hand over.',filled(s[0].h)&&filled(s[1].h)],
+   ['Step 2 would not work as well without step 1.',sw(0)==='No'||sw(0)==='Partly'],
+   ['Step 3 would not work as well without step 2.',sw(1)==='No'||sw(1)==='Partly'],
+   ['Every step has its own fast signal.',s.every(x=>filled(x.s))],
+   ['The steps work on at least two different pillars.',new Set(ps).size>=2]
+  ];
+  $('#checks').innerHTML=C.map(([t,ok])=>`<div><b class="${ok?'ok':''}">${ok?'✓':''}</b><span>${t}</span></div>`).join('');
+  const n=C.filter(c=>c[1]).length,list=sw(0)==='Yes'||sw(1)==='Yes';
+  $('#verdict').textContent=list?'At least one pair of steps could swap places with nothing lost. That part is still a list.':n===5?'This sequence compounds: each step leaves something the next one needs.':n>=3?'Close. Fill the open checks and the sequence will hold together.':'Still taking shape. Start with the hand-over from step 1.';
+  $('#vnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Write the hand-overs into the strategy itself, one line per step, so the team that takes the next step knows what it inherits.':'Model the steps as dependent, and check that each hand-over was in place before you judge the step that relied on it.'}`;
+  note();
 }
-
-function updateBrief(){
- function val(id){return document.getElementById(id)?document.getElementById(id).value.trim():'';}
- function set(id,v){var el=document.getElementById(id);if(el)el.innerHTML=v?v:'<span class="brief-empty">—</span>';}
-
- set('br-city',val('f-city'));
- set('br-constraint',val('f-constraint'));
-
- var s1=stepPillars[1]?(stepPillars[1]+': '):'';
- var s2=stepPillars[2]?(stepPillars[2]+': '):'';
- var s3=stepPillars[3]?(stepPillars[3]+': '):'';
- set('br-s1',s1+val('f-s1-int')+(val('f-s1-unlock')?' → Unlocks: '+val('f-s1-unlock'):''));
- set('br-s2',s2+val('f-s2-int')+(val('f-s2-unlock')?' → Unlocks: '+val('f-s2-unlock'):''));
- set('br-s3',s3+val('f-s3-int'));
- set('br-compound',val('f-s3-compound'));
-
- var filled=0,total=8;
- ['f-city','f-constraint','f-s1-int','f-s1-unlock','f-s2-int','f-s2-unlock','f-s3-int','f-s3-compound'].forEach(function(id){if(val(id).length>15)filled++;});
- var pct=Math.round((filled/total)*100);
- document.getElementById('pbar').style.width=pct+'%';
- document.getElementById('pct').textContent=pct+'%';
+function note(){
+  const s=[0,1,2].map(st),v=t=>t!==''&&t!=null&&String(t).trim()?String(t).trim():'…',pn=p=>p!==''&&p!=null?N[p]:'…';
+  $('#note').textContent=`Strategy brief${ex()?' · City A (worked example). CII version 1, 2024.':' · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+${s.map((x,i)=>`Step ${i+1} · ${pn(x.p)}: ${v(x.a)}
+  ${i<2?'Hands over':'Hands back'}: ${v(x.h)}
+  Fast signal: ${v(x.s)}
+  ${F4[role]}: ${v(x.o)}`).join('\n')}
+Swap test: step 2 without step 1, ${v(sw(0)).toLowerCase()}; step 3 without step 2, ${v(sw(1)).toLowerCase()}.
+${$('#verdict').textContent}`;
 }
-
-function checkCompound(){
- var checks=['ct1','ct2','ct3','ct4'];
- var score=checks.filter(function(id){return document.getElementById(id).checked}).length;
- document.getElementById('ct-pass').style.display=score===4?'block':'none';
- document.getElementById('ct-partial').style.display=(score>0&&score<4)?'block':'none';
-}
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();draw()});
+$('#reset').onclick=()=>{if(confirm('Clear your three steps?')){S.st=blank();S.sw=['',''];save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the brief',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+const refit=()=>$$('#steps textarea').forEach(e=>{e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'});if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);addEventListener('resize',refit);
 </script>
-
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
