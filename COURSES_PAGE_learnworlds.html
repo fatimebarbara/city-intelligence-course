@@ -1,846 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Future of Cities Academy — Courses</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future of Cities Academy · Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --ink:#0D0D0A;
-  --ink-mid:#2E2E28;
-  --ink-light:#5C5C54;
-  --ink-faint:#A0A094;
-  --green:#15503c;
-  --green-mid:#b04522;
-  --green-deep:#061e16;
-  --green-pale:#efe8da;
-  --purple:#534AB7;
-  --purple-dark:#3C3489;
-  --purple-deep:#1A1630;
-  --purple-pale:#EEEDFE;
-  --amber:#BA7517;
-  --paper:#F8F6F0;
-  --paper-warm:#F0EBE0;
-  --paper-mid:#E2DAC8;
-  --white:#FDFCF9;
-  --border:rgba(5,30,22,0.07);
-}
-
-html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;overflow-x:hidden}
-
-/* ── PAGE HEADER ── */
-.page-header{
-  background:var(--ink);
-  padding:3rem 2rem 2.5rem;
-  position:relative;
-  overflow:hidden;
-}
-
-.page-header::before{
-  content:'';position:absolute;inset:0;
-  background:
-    repeating-linear-gradient(0deg,transparent,transparent 48px,rgba(255,255,255,.014) 48px,rgba(255,255,255,.014) 49px),
-    repeating-linear-gradient(90deg,transparent,transparent 48px,rgba(255,255,255,.009) 48px,rgba(255,255,255,.009) 49px);
-}
-
-.ph-inner{
-  max-width:1160px;margin:0 auto;
-  position:relative;z-index:1;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;
-}
-
-.ph-left{}
-
-.ph-eyebrow{
-  display:flex;align-items:center;gap:9px;margin-bottom:1.1rem;
-}
-
-.ph-dot{
-  width:7px;height:7px;border-radius:50%;background:var(--green-mid);
-  animation:blink 2.5s ease-in-out infinite;
-}
-
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-
-.ph-academy{
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(255,255,255,.4);font-weight:400;
-}
-
-.ph-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(2.4rem,5.5vw,5rem);
-  font-weight:300;color:#fff;
-  line-height:.92;letter-spacing:-.02em;
-}
-
-.ph-title .acc{color:#de8a68}
-.ph-title em{font-style:italic;color:rgba(255,255,255,.28);display:block}
-
-.ph-right{
-  text-align:right;padding-bottom:.2rem;
-}
-
-.ph-tagline{
-  font-size:.95rem;color:rgba(255,255,255,.48);
-  font-weight:300;max-width:300px;line-height:1.75;
-  margin-left:auto;
-}
-
-/* ── MAIN ── */
-main{max-width:1160px;margin:0 auto;padding:0 2rem 0}
-
-/* ── SECTION LABEL ── */
-.sec-label{
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--green);font-weight:500;
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:.75rem;
-}
-
-.sec-label::after{content:'';flex:0 0 28px;height:1px;background:var(--green);opacity:.4}
-
-.sec-heading{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.7rem,3.5vw,2.6rem);
-  font-weight:300;color:var(--ink);
-  line-height:1.1;letter-spacing:-.01em;
-}
-
-.sec-heading em{font-style:italic;color:var(--ink-light)}
-
-/* ── COURSES SPLIT — side by side ── */
-.courses-split{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-  margin-top:2.5rem;
-  border-radius:6px;
-  overflow:hidden;
-  box-shadow:0 2px 32px rgba(5,30,22,.1);
-}
-
-@media(max-width:780px){.courses-split{grid-template-columns:1fr}}
-
-/* ── COURSE A — Cities Are Alive ── */
-.course-a{
-  background:var(--ink);
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-}
-
-.course-a::before{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse at 15% 85%,rgba(176,69,34,.22) 0%,transparent 55%),
-    radial-gradient(ellipse at 85% 10%,rgba(21,80,60,.14) 0%,transparent 50%),
-    repeating-linear-gradient(45deg,transparent,transparent 32px,rgba(255,255,255,.008) 32px,rgba(255,255,255,.008) 64px);
-}
-
-/* ── COURSE B — Mastercourse ── */
-.course-b{
-  background:var(--purple-deep);
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-}
-
-.course-b::before{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse at 85% 85%,rgba(83,74,183,.3) 0%,transparent 55%),
-    radial-gradient(ellipse at 20% 15%,rgba(176,69,34,.08) 0%,transparent 50%),
-    repeating-linear-gradient(-45deg,transparent,transparent 32px,rgba(255,255,255,.006) 32px,rgba(255,255,255,.006) 64px);
-}
-
-/* ── COURSE TOP BAND ── */
-.course-band{
-  padding:2.5rem 2.5rem 0;
-  position:relative;z-index:1;
-}
-
-.course-num{
-  font-family:'Cormorant Garamond',serif;
-  font-size:6rem;font-weight:300;
-  color:rgba(255,255,255,.06);
-  line-height:1;
-  position:absolute;
-  top:1.5rem;right:2rem;
-  letter-spacing:-.04em;
-  pointer-events:none;
-}
-
-.course-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 14px;border-radius:20px;
-  font-size:11px;font-weight:500;
-  letter-spacing:.06em;margin-bottom:1.5rem;
-}
-
-.tag-a-free{background:rgba(176,69,34,.2);color:#de8a68;border:1px solid rgba(176,69,34,.3)}
-.tag-b-paid{background:rgba(83,74,183,.25);color:#CECBF6;border:1px solid rgba(83,74,183,.35)}
-
-.course-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.8rem,3vw,2.8rem);
-  font-weight:300;color:#fff;
-  line-height:1.1;letter-spacing:-.01em;
-  margin-bottom:.5rem;
-}
-
-.course-title em{font-style:italic;color:rgba(255,255,255,.38)}
-
-.course-subtitle{
-  font-size:.88rem;font-weight:300;
-  line-height:1.7;margin-bottom:2rem;
-}
-
-.course-a .course-subtitle{color:rgba(255,255,255,.5)}
-.course-b .course-subtitle{color:rgba(255,255,255,.45)}
-
-/* ── DIVIDER LINE ── */
-.course-divider{
-  height:1px;
-  margin:0 2.5rem;
-  position:relative;z-index:1;
-}
-
-.course-a .course-divider{background:rgba(255,255,255,.07)}
-.course-b .course-divider{background:rgba(255,255,255,.06)}
-
-/* ── COURSE BODY ── */
-.course-body{
-  padding:2rem 2.5rem;
-  flex:1;display:flex;flex-direction:column;gap:1.5rem;
-  position:relative;z-index:1;
-}
-
-.course-desc{
-  font-size:.92rem;line-height:1.82;font-weight:300;
-}
-
-.course-a .course-desc{color:rgba(255,255,255,.65)}
-.course-b .course-desc{color:rgba(255,255,255,.6)}
-
-/* Meta pills */
-.course-meta{
-  display:flex;flex-wrap:wrap;gap:8px;
-}
-
-.meta-pill{
-  padding:4px 12px;
-  border-radius:20px;
-  font-size:11px;font-weight:400;
-  letter-spacing:.03em;
-}
-
-.course-a .meta-pill{background:rgba(255,255,255,.07);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.1)}
-.course-b .meta-pill{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.09)}
-
-/* Modules preview */
-.modules-section{}
-
-.modules-label{
-  font-size:10px;text-transform:uppercase;letter-spacing:.14em;
-  font-weight:500;margin-bottom:.65rem;
-}
-
-.course-a .modules-label{color:rgba(255,255,255,.3)}
-.course-b .modules-label{color:rgba(255,255,255,.28)}
-
-.modules-list{
-  display:flex;flex-direction:column;gap:5px;
-}
-
-.module-row{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.82rem;line-height:1.4;
-}
-
-.module-dot{
-  width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px;
-}
-
-.course-a .module-dot{background:rgba(176,69,34,.6)}
-.course-b .module-dot{background:rgba(83,74,183,.7)}
-
-.module-name{}
-.course-a .module-name{color:rgba(255,255,255,.55)}
-.course-b .module-name{color:rgba(255,255,255,.5)}
-
-.modules-more{
-  font-size:.8rem;margin-top:4px;
-  font-style:italic;
-}
-
-.course-a .modules-more{color:rgba(255,255,255,.3)}
-.course-b .modules-more{color:rgba(255,255,255,.28)}
-
-/* CTA FOOTER */
-.course-footer{
-  padding:1.75rem 2.5rem 2.25rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  flex-wrap:wrap;
-  position:relative;z-index:1;
-  border-top:1px solid rgba(255,255,255,.06);
-}
-
-.cta-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 24px;
-  border-radius:3px;
-  font-family:'Outfit',sans-serif;
-  font-size:13px;font-weight:500;
-  cursor:pointer;transition:all .2s;
-  text-decoration:none;border:none;
-  letter-spacing:.02em;
-}
-
-.cta-a{background:var(--green);color:#fff}
-.cta-a:hover{background:var(--green-mid)}
-
-.cta-b{background:var(--purple);color:#fff}
-.cta-b:hover{background:#635BC7}
-
-.price-tag{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.2rem;font-weight:400;
-  display:flex;align-items:center;gap:8px;
-}
-
-.price-was{font-size:.85rem;text-decoration:line-through;color:rgba(255,255,255,.3)}
-.price-now-free{color:#de8a68;font-weight:600}
-.price-now-paid{color:#CECBF6;font-weight:600}
-
-/* ── DISTINCTION BADGES ── */
-.distinction-strip{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:16px;
-  margin-top:0;
-}
-
-@media(max-width:780px){.distinction-strip{grid-template-columns:1fr}}
-
-.dist-item{
-  padding:1.25rem 2.5rem;
-  display:flex;align-items:center;gap:14px;
-}
-
-.dist-a{background:rgba(21,80,60,.08);border:1px solid rgba(21,80,60,.12);border-radius:4px;}
-.dist-b{background:rgba(83,74,183,.06);border:1px solid rgba(83,74,183,.1);border-radius:4px;}
-
-.dist-icon{font-size:22px;flex-shrink:0}
-.dist-text{}
-.dist-title{font-size:.85rem;font-weight:500;color:var(--ink);margin-bottom:2px}
-.dist-sub{font-size:.78rem;color:var(--ink-faint);font-weight:300}
-
-/* ── SECTION DIVIDER ── */
-.section-gap{
-  height:1px;
-  background:var(--border);
-  margin:3rem 0 2.75rem;
-}
-
-/* ── UPCOMING ── */
-.upcoming-header{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem;
-}
-
-.upcoming-note{
-  font-size:.88rem;color:var(--ink-faint);
-  font-weight:300;max-width:300px;text-align:right;
-  line-height:1.65;
-}
-
-.upcoming-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-}
-
-@media(max-width:1000px){.upcoming-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.upcoming-grid{grid-template-columns:1fr}}
-
-.up-card{
-  display:flex;flex-direction:column;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:4px;overflow:hidden;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.up-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(5,30,22,.06)}
-
-.up-accent{height:3px}
-.acc-blue{background:linear-gradient(90deg,#185FA5,#85B7EB)}
-.acc-purple{background:linear-gradient(90deg,#534AB7,#CECBF6)}
-.acc-amber{background:linear-gradient(90deg,#BA7517,#EF9F27)}
-.acc-coral{background:linear-gradient(90deg,#D85A30,#F5B8A0)}
-.acc-pink{background:linear-gradient(90deg,#993556,#ED93B1)}
-
-.up-body{padding:1.4rem 1.4rem 1.1rem;flex:1}
-
-.up-status{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  padding:3px 10px;border-radius:20px;margin-bottom:.9rem;
-}
-
-.s-dev{background:#FFF4E0;color:#7A4A00;border:1px solid rgba(186,117,23,.2)}
-.s-plan{background:var(--paper);color:var(--ink-faint);border:1px solid var(--border)}
-.s-res{background:#EEF2FF;color:#3C3489;border:1px solid rgba(83,74,183,.2)}
-
-.up-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.2rem;font-weight:400;
-  color:var(--ink);line-height:1.25;margin-bottom:.55rem;
-}
-
-.up-title em{font-style:italic;color:var(--ink-light)}
-
-.up-desc{
-  font-size:.82rem;color:var(--ink-light);
-  line-height:1.7;font-weight:300;margin-bottom:1rem;
-}
-
-.up-chips{display:flex;gap:5px;flex-wrap:wrap}
-
-.up-chip{
-  font-size:11px;padding:2px 9px;
-  border-radius:20px;
-  background:var(--paper-warm);color:var(--ink-light);
-  border:1px solid var(--paper-mid);
-}
-
-.up-footer{
-  padding:.7rem 1.4rem .85rem;
-  border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-}
-
-.notify-btn{
-  font-size:12px;color:var(--green);font-weight:500;
-  text-decoration:none;
-  font-family:'Outfit',sans-serif;padding:0;
-  display:flex;align-items:center;gap:4px;
-  transition:color .2s;
-}
-
-.notify-btn:hover{color:var(--green-mid)}
-
-/* ── FREE TOOL BAND ── */
-.tool-band{
-  margin-top:16px;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-left:3px solid var(--amber);
-  border-radius:4px;
-  padding:1.5rem 2.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:1.5rem;flex-wrap:wrap;
-}
-
-.tool-text{max-width:720px}
-.tool-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:4px}
-.tool-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:4px}
-.tool-sub{font-size:.86rem;color:var(--ink-light);font-weight:300;line-height:1.65}
-
-.cta-ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
-.cta-ghost:hover{background:var(--green);color:#fff}
-
-/* ── FOR INSTITUTIONS ── */
-.inst-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-  margin-top:2rem;
-}
-
-@media(max-width:880px){.inst-grid{grid-template-columns:1fr}}
-
-.inst-card{
-  background:var(--paper-warm);
-  border:1px solid var(--paper-mid);
-  border-radius:4px;
-  padding:1.4rem 1.4rem 1.2rem;
-  display:flex;flex-direction:column;gap:.5rem;
-}
-
-.inst-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
-.inst-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--ink);line-height:1.25}
-.inst-desc{font-size:.84rem;color:var(--ink-light);font-weight:300;line-height:1.7;flex:1}
-.inst-link{font-size:12px;color:var(--green);font-weight:500;text-decoration:none;margin-top:.3rem}
-.inst-link:hover{color:var(--green-mid)}
-
-.up-timeline{font-size:11px;color:var(--ink-faint);font-weight:300}
-
-/* ── CLOSING ── */
-.closing{
-  background:var(--green-deep);
-  margin:4rem -2rem 0;
-  padding:3.5rem 2rem 4.5rem;
-  text-align:center;position:relative;overflow:hidden;
-}
-
-.closing::before{
-  content:'';position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:500px;height:300px;
-  background:radial-gradient(ellipse,rgba(176,69,34,.1) 0%,transparent 65%);
-}
-
-.closing-inner{max-width:640px;margin:0 auto;position:relative;z-index:1}
-
-.closing-q{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.3rem,2.8vw,2rem);
-  font-weight:300;font-style:italic;
-  color:rgba(255,255,255,.82);line-height:1.55;
-  margin-bottom:1.1rem;
-}
-
-.closing-attr{font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase}
-
-/* ANIMATIONS */
-.fi{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.fi.v{opacity:1;transform:translateY(0)}
-
-/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
- box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
-::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
-/* ==== end site design ==== */
+:root{--bottle:#0e3b2c;--deep:#082a1f;--b2:#15503c;--night:#061e16;--bone:#ede5d3;--ivory:#f8f5ee;--paper:#fdfbf7;--copper:#b04522;--cdeep:#9a3a1a;--clight:#de8a68;--ink2:#2e4a3f;--muted:#5a6860;--rule:#e6e0d3;
+--metal:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+--edge:0 1px 0 #c99a78,0 2px 0 #c99a78,0 3px 0 #d7b394;--lift:0 12px 18px rgba(5,30,22,.09),0 30px 54px rgba(5,30,22,.12)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ivory);color:var(--bottle);font:15.5px/1.6 var(--sans);overflow-x:hidden}
+::selection{background:var(--copper);color:var(--bone)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.lab{font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cdeep);margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.lab:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+h2{font:500 clamp(25px,3.2vw,34px)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--cdeep)}
+.lede{color:var(--ink2);max-width:700px;margin:0 0 22px}
+section.blk{margin-top:64px}
+/* opening band */
+.band{position:relative;overflow:hidden;border-radius:22px;padding:clamp(34px,6vw,64px) clamp(24px,5vw,60px) 34px;color:var(--bone);
+background:radial-gradient(110% 130% at 15% 20%,#1a5b45 0%,#0e3b2c 38%,#061e16 78%);box-shadow:0 14px 22px rgba(5,30,22,.2),0 40px 70px rgba(5,30,22,.24),inset 0 1px 0 rgba(255,255,255,.07)}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--metal)}
+.band .orb{position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(222,138,104,.55),rgba(176,69,34,.15) 55%,transparent 70%);pointer-events:none}
+.band .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(237,229,211,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,229,211,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.eyebrow{position:relative;font:600 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clight)}
+.bigq{position:relative;font:500 clamp(36px,6.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:14px 0 20px;max-width:900px;
+background:linear-gradient(180deg,#f6e9d8 0%,#f3c7ae 45%,#e39373 75%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(222,138,104,.12)}
+.why{position:relative;max-width:690px;font:400 17px/1.6 var(--sans);color:rgba(237,229,211,.88);margin:0}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{border:1px solid rgba(237,229,211,.16);background:rgba(6,30,22,.35);border-radius:14px;padding:16px 16px 14px;backdrop-filter:blur(2px);transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(222,138,104,.5)}
+.stat b{display:block;font:500 clamp(30px,3.6vw,40px)/1 var(--serif);color:#f3c7ae}
+.stat span{display:block;margin-top:8px;font:600 10.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(237,229,211,.72)}
+/* cards */
+.card{background:#fff;border:1px solid #e2d9c5;border-radius:18px;padding:24px 26px;box-shadow:var(--edge),var(--lift)}
+.try{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center;background:linear-gradient(135deg,#fff 0%,var(--paper) 100%)}
+.try h3{font:500 23px/1.25 var(--serif);margin:0 0 10px}
+.try p{margin:0 0 12px;color:var(--ink2)}
+.inv{display:inline-block;font:600 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed #cdbfa5;border-radius:20px;padding:4px 10px;margin-top:4px}
+.btn{font:600 13px var(--sans);letter-spacing:.04em;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;color:var(--clight);background:var(--bottle);box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.25);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{background:var(--metal);color:#fbf4e8}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #04150f,0 6px 14px rgba(5,30,22,.25)}
+.btn[aria-pressed=true]{background:var(--metal);color:#fbf4e8;box-shadow:0 4px 0 #561c0a,0 10px 22px rgba(176,69,34,.35)}
+.seg{display:inline-flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.stage{background:var(--night);color:var(--bone);border-radius:16px;padding:22px;min-height:250px;box-shadow:inset 0 2px 16px rgba(0,0,0,.35),0 16px 30px rgba(5,30,22,.18);position:relative;overflow:hidden}
+.stage .say{font:500 18px/1.4 var(--serif);color:#f3c7ae;margin:12px 0 0;min-height:52px}
+.stage small{display:block;color:rgba(237,229,211,.7);font-size:13px;line-height:1.5}
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.caps .cap{grid-column:span 2}.caps.five .cap:nth-child(n+4){grid-column:span 3}
+.cap{position:relative;padding:22px 22px 20px;transition:transform .25s,box-shadow .25s}
+.cap:hover{transform:translateY(-4px);box-shadow:var(--edge),0 18px 26px rgba(5,30,22,.12),0 40px 64px rgba(5,30,22,.14)}
+.cap .n{font:500 34px/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--acc);margin-bottom:12px}
+.cap h3{font:500 18px/1.3 var(--serif);margin:0 0 8px}
+.cap p{margin:0;font-size:14.5px;color:var(--ink2)}
+/* journey */
+.jr{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.part{margin:0 0 14px}
+.part .pt{font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.part .pt b{color:var(--cdeep)}
+.secs{display:flex;flex-direction:column;gap:6px;position:relative}
+.sec{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;cursor:pointer;padding:10px 14px 10px 10px;border-radius:12px;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.sec:hover{background:#fff;border-color:#e2d9c5;transform:translateX(3px)}
+.sec:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.sec .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);color:var(--bottle);background:#fff;border:1px solid #d9ccb2;box-shadow:0 2px 0 #d7b394}
+.sec .t{font:500 15.5px/1.3 var(--serif)}
+.sec[aria-selected=true]{background:#fff;border-color:#e2d9c5;box-shadow:var(--edge),0 10px 18px rgba(5,30,22,.08)}
+.sec[aria-selected=true] .dot{background:var(--metal);color:#fbf4e8;border-color:#8a3316;box-shadow:0 2px 0 #561c0a}
+.panel{position:sticky;top:16px;background:radial-gradient(120% 120% at 20% 10%,#15503c 0%,#061e16 75%);color:var(--bone);border-radius:18px;padding:28px 28px 24px;box-shadow:0 14px 22px rgba(5,30,22,.18),0 34px 60px rgba(5,30,22,.22);min-height:390px;overflow:hidden}
+.panel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--metal)}
+.panel .num{position:absolute;right:18px;top:-6px;font:500 120px/1 var(--serif);color:rgba(237,229,211,.06)}
+.panel .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clight);position:relative}
+.panel h3{position:relative;font:500 22px/1.25 var(--serif);margin:8px 0 6px;color:var(--bone)}
+.panel .pq{position:relative;font:italic 400 21px/1.35 var(--serif);color:#f3c7ae;margin:0 0 18px}
+.panel dl{position:relative;margin:0;display:grid;gap:14px}
+.panel dt{font:600 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(237,229,211,.62)}
+.panel dd{margin:4px 0 0;color:rgba(237,229,211,.92);font-size:15px}
+.panel .fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* build */
+.build{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.hero-b{background:radial-gradient(120% 120% at 80% 0%,#fff7ef 0%,#fff 60%);border-color:#e7cbb4;position:relative;overflow:hidden}
+.hero-b .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cdeep)}
+.hero-b h3{font:500 26px/1.2 var(--serif);margin:8px 0 10px}
+.hero-b p{color:var(--ink2);margin:0}
+.pages{display:flex;gap:10px;margin-top:18px}
+.pages i{flex:1;height:90px;border-radius:6px;background:repeating-linear-gradient(180deg,#fff 0 14px,#f1e9da 14px 16px);border:1px solid #e2d9c5;box-shadow:0 8px 16px rgba(5,30,22,.1);transform:rotate(-2deg)}
+.pages i:nth-child(2){transform:rotate(1.5deg) translateY(4px)}
+.pages i:nth-child(3){transform:rotate(-.5deg)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fff;border:1px solid #e2d9c5;border-radius:12px;padding:12px 14px;box-shadow:0 2px 0 #e9dcc5;transition:transform .2s}
+.parts li:hover{transform:translateX(3px)}
+.parts .w{font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--cdeep);white-space:nowrap;padding-top:3px;min-width:86px}
+.parts b{display:block;font:500 15.5px/1.3 var(--serif)}
+.parts span{font-size:14px;color:var(--ink2)}
+/* who */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.role{padding:22px 24px;border-top:4px solid var(--acc2,var(--copper))}
+.role h3{font:500 20px/1.25 var(--serif);margin:0 0 6px}
+.role p{margin:0 0 12px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 12.5px/1 var(--sans);padding:7px 11px;border-radius:20px;background:var(--ivory);border:1px solid #e2d9c5}
+/* path */
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.arr{align-self:center;font:400 26px var(--serif);color:var(--clight)}
+.crs{position:relative;border-radius:16px;padding:20px 20px 18px;background:#fff;border:1px solid #e2d9c5;box-shadow:0 3px 0 #e9dcc5;text-decoration:none;color:inherit;display:block;transition:transform .2s}
+a.crs:hover{transform:translateY(-3px)}
+.crs .k{font:600 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.crs h3{font:500 18px/1.25 var(--serif);margin:6px 0 6px}
+.crs p{margin:0;font-size:14px;color:var(--ink2)}
+.crs.here{background:radial-gradient(120% 140% at 20% 10%,#15503c 0%,#061e16 78%);color:var(--bone);border-color:#0e3b2c;box-shadow:0 12px 22px rgba(5,30,22,.22)}
+.crs.here .k{color:var(--clight)}.crs.here p{color:rgba(237,229,211,.85)}
+.crs.here:before{content:"You are here";position:absolute;top:-11px;right:16px;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--metal);color:#fbf4e8;padding:6px 10px;border-radius:20px;box-shadow:0 3px 0 #561c0a}
+.close{margin:70px auto 10px;text-align:center;max-width:760px}
+.close p{font:italic 400 clamp(22px,2.8vw,30px)/1.35 var(--serif);margin:0;color:var(--bottle)}
+.close small{display:block;margin-top:14px;font:600 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.close:before{content:"";display:block;width:60px;height:3px;margin:0 auto 26px;background:var(--metal);border-radius:2px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.panel .fade{animation:none}*{scroll-behavior:auto}}
+@media (max-width:860px){.caps{grid-template-columns:1fr 1fr}.caps .cap,.caps.five .cap:nth-child(n+4){grid-column:auto}.try,.jr,.build{grid-template-columns:1fr}.panel{position:relative;top:0;min-height:0}.stats{grid-template-columns:repeat(2,1fr)}.path{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center;line-height:1}}
+@media (max-width:560px){.caps{grid-template-columns:1fr}}
+@media (max-width:420px){.wrap{padding:16px 12px 30px}.card{padding:20px 18px}.band{border-radius:16px}.why{font-size:16px}}
+
+
+.crsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;position:relative}
+.co{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
+.co:hover{transform:translateY(-4px)}
+.co .top{position:relative;padding:22px 22px 18px;color:var(--bone);background:radial-gradient(120% 140% at 15% 0%,#1a5b45 0%,#0e3b2c 45%,#061e16 100%)}
+.co .top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c)}
+.co .stp{position:absolute;right:16px;top:6px;font:500 64px/1 var(--serif);color:rgba(237,229,211,.08)}
+.co .st{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fbf4e8;background:rgba(237,229,211,.12);border:1px solid rgba(237,229,211,.2);border-radius:20px;padding:6px 10px}
+.co h3{font:500 22px/1.2 var(--serif);margin:12px 0 2px;color:var(--bone)}
+.co .sub{font-size:13px;color:rgba(237,229,211,.72);margin:0}
+.co .body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.co .cq{font:italic 400 18px/1.35 var(--serif);color:var(--cdeep);margin:0 0 10px}
+.co .cd{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.meta span{font:500 12px/1 var(--sans);padding:6px 10px;border-radius:20px;background:var(--ivory);border:1px solid #e2d9c5}
+details.sl{border-top:1px solid var(--rule);padding-top:10px;margin-bottom:16px}
+details.sl summary{cursor:pointer;list-style:none;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cdeep);display:flex;align-items:center;gap:8px}
+details.sl summary::-webkit-details-marker{display:none}
+details.sl summary:before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #d9ccb2;font:500 14px/1 var(--sans);color:var(--bottle);transition:transform .25s}
+details.sl[open] summary:before{content:"–"}
+details.sl ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;counter-reset:none}
+details.sl li{display:grid;grid-template-columns:28px 1fr;gap:8px;font:400 14px/1.35 var(--serif);color:var(--bottle)}
+details.sl li b{font:600 11px/1.9 var(--sans);color:var(--muted)}
+.co .go{margin-top:auto;display:block;text-align:center;text-decoration:none}
+.co.dim{opacity:.45;transform:scale(.98)}
+.co.lit{box-shadow:0 0 0 3px var(--c),var(--edge),0 18px 30px rgba(5,30,22,.16)}
+.flow{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.flow i{flex:1;height:2px;background:linear-gradient(90deg,#3B6D11,#b04522,#185FA5);border-radius:2px;opacity:.6}
+.chooser{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #e2d9c5;border-radius:14px;padding:16px 16px 14px;box-shadow:0 3px 0 #e9dcc5;font:500 16px/1.3 var(--serif);color:var(--bottle);transition:transform .2s,background .2s,box-shadow .2s}
+.opt:hover{transform:translateY(-3px)}
+.opt:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.opt small{display:block;margin-top:8px;font:600 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.opt[aria-pressed=true]{background:radial-gradient(120% 140% at 20% 10%,#15503c 0%,#061e16 78%);color:var(--bone);border-color:#0e3b2c;box-shadow:0 4px 0 #04150f,0 12px 22px rgba(5,30,22,.22)}
+.opt[aria-pressed=true] small{color:var(--clight)}
+.answer{margin-top:14px;min-height:28px;font:italic 400 18px/1.4 var(--serif);color:var(--cdeep)}
+.tool{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center;color:var(--bone);background:radial-gradient(110% 130% at 85% 10%,#1a5b45 0%,#0e3b2c 40%,#061e16 85%);border-color:#0e3b2c;position:relative;overflow:hidden}
+.tool:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--metal)}
+.stay{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;background:#fff;border:1px solid #e2d9c5;box-shadow:0 1px 0 #c99a78,0 2px 0 #c99a78,0 3px 0 #c99a78,0 12px 18px rgba(5,30,22,.10),0 30px 54px rgba(5,30,22,.14)}
+.stay .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9a3a1a}
+.stay h3{font:500 clamp(22px,2.6vw,28px)/1.2 var(--serif);margin:8px 0 10px;color:var(--bottle)}
+.stay p{margin:0;color:#2e4a3f}
+.stay-act{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.stay-act a{text-align:center}
+.btn2{display:inline-block;text-decoration:none;font:600 13px var(--sans);letter-spacing:.04em;border-radius:10px;padding:10px 18px;color:var(--bottle);border:1.5px solid var(--bottle);background:transparent;transition:background .2s,color .2s}
+.btn2:hover{background:var(--bottle);color:#de8a68}
+@media(max-width:760px){.stay{grid-template-columns:1fr}}
+.tool .k{font:600 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clight)}
+.tool h3{font:500 clamp(22px,2.6vw,28px)/1.2 var(--serif);margin:8px 0 10px;color:var(--bone)}
+.tool p{margin:0 0 16px;color:rgba(237,229,211,.88)}
+.tool .btn{display:inline-block;text-decoration:none;background:var(--metal);color:#fbf4e8;box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38)}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.dots span{aspect-ratio:1;border-radius:50%;background:var(--pc);box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.25);opacity:.9}
+.dots em{grid-column:1/-1;font:600 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(237,229,211,.6);font-style:normal;text-align:center}
+.ups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.up{padding:20px 22px;border-left:4px solid #d7b394}
+.up .k{font:600 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.up h3{font:500 19px/1.25 var(--serif);margin:6px 0 6px}
+.up p{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.up a{font:600 12.5px var(--sans);color:var(--cdeep);text-decoration:none;border-bottom:1px solid rgba(154,58,26,.35)}
+.up a:hover{color:#7f2e14}
+.up .chips{margin-bottom:12px}
+@media (max-width:960px){.crsgrid{grid-template-columns:1fr}.chooser{grid-template-columns:1fr 1fr}.tool{grid-template-columns:1fr}.dots{max-width:280px}}
+@media (max-width:620px){.chooser,.ups{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="wrap">
 
-<!-- PAGE HEADER -->
-<header class="page-header">
-  <div class="ph-inner">
-    <div class="ph-left">
-      <div class="ph-eyebrow">
-        <span class="ph-dot"></span>
-        <span class="ph-academy">Future of Cities Academy</span>
-      </div>
-      <h1 class="ph-title">
-        <span class="acc">Courses</span><br>
-        <em>&amp; programmes</em>
-      </h1>
-    </div>
-    <div class="ph-right">
-      <p class="ph-tagline">Research-grounded learning for those who shape cities — and those who study them.</p>
-    </div>
-  </div>
+<header class="band">
+ <div class="grid"></div><div class="orb"></div>
+ <div class="eyebrow">Courses and programmes</div>
+ <p class="bigq">How do we read cities well enough to shape them?</p>
+ <p class="why">Cities have never had more data. These courses build the judgement to use it: seeing the city as a living system, reading its evidence fairly and turning a diagnosis into a strategy that holds.</p>
+ <div class="stats"><div class="stat"><b data-count="3">3</b><span>Courses, one path</span></div><div class="stat"><b data-count="1">1</b><span>Free self-check</span></div><div class="stat"><b data-count="6">6</b><span>CII pillars</span></div><div class="stat"><b data-count="4">4</b><span>Programmes in development</span></div></div>
 </header>
 
-<main>
+<section class="blk">
+ <p class="lab">Three courses, one path</p>
+ <h2 class="rv">From a new lens <em>to a working strategy</em></h2>
+ <p class="lede rv">Each course stands on its own. Taken in order, each one builds on the last.</p>
+ <div class="flow rv"><span>Start here</span><i></i><span>The step between</span><i></i><span>Go deeper</span></div>
+ <div class="crsgrid"><article class="card co rv" data-k="caa" style="--c:#3B6D11">
+ <div class="top"><div class="stp">01</div><span class="st">Free · Available now</span><h3>Cities Are Alive</h3><p class="sub">A new lens for the future of cities</p></div>
+ <div class="body"><p class="cq">What if the city you lead is a living system?</p><p class="cd">The starting point. In about an hour you learn to read a city as a living system: its flows, feedback loops and weak signals. You leave with a first intelligent intervention for your own city.</p><div class="meta"><span>~1 hour</span><span>5 sections</span><span>Self-paced</span><span>Certificate</span></div>
+ <details class="sl"><summary>See the 5 sections</summary><ol><li><b>1</b><span>Rethinking Cities: A New Lens</span></li><li><b>2</b><span>Cities as Living Systems</span></li><li><b>3</b><span>The Three Shifts</span></li><li><b>4</b><span>The Future of Cities Mindset</span></li><li><b>5</b><span>From Insight to Action</span></li></ol></details>
+ <a class="btn go" href="https://future-of-cities-academy.learnworlds.com/course/cities-are-alive" target="_top">Start free →</a></div>
+</article><article class="card co rv" data-k="rcf" style="--c:#b04522">
+ <div class="top"><div class="stp">02</div><span class="st">Early edition · June 2027 · €290</span><h3>Reading Cities Fairly</h3><p class="sub">The City Intelligence Index in practice</p></div>
+ <div class="body"><p class="cq">How do you judge a city fairly?</p><p class="cd">The step between. You work on one city you know and learn which city a number describes, how sure it is and who the city is fairly compared with. You leave with a two-page City Evidence Brief.</p><div class="meta"><span>~4.5 hours</span><span>12 sections</span><span>Self-paced</span><span>Certificate</span></div>
+ <details class="sl"><summary>See the 12 sections</summary><ol><li><b>0</b><span>Welcome: The Wrong First Question</span></li><li><b>1</b><span>From Challenges to Capabilities</span></li><li><b>2</b><span>What Counts as a City?</span></li><li><b>3</b><span>Foundational: Reading the Evidence</span></li><li><b>4</b><span>Innovator: Reading the Evidence</span></li><li><b>5</b><span>Integrator: Reading the Evidence</span></li><li><b>6</b><span>Regenerative: Reading the Evidence</span></li><li><b>7</b><span>Connected: Reading the Evidence</span></li><li><b>8</b><span>Healthy Society: Reading the Evidence</span></li><li><b>9</b><span>Like with Like</span></li><li><b>10</b><span>Honest Numbers</span></li><li><b>11</b><span>Your City Evidence Brief</span></li></ol></details>
+ <a class="btn go" href="https://fatimebarbara.vision/en/learning-hub/interest/?want=course" target="_top">Join the early list →</a></div>
+</article><article class="card co rv" data-k="mc" style="--c:#185FA5">
+ <div class="top"><div class="stp">03</div><span class="st">Available now · €460</span><h3>City Intelligence Mastercourse</h3><p class="sub">Urban intelligence for policy and research</p></div>
+ <div class="body"><p class="cq">How do we move from measuring cities to understanding them?</p><p class="cd">The deep companion. Built on the six pillars of the City Intelligence Index, it moves from diagnosis to intervention design, strategy and ethics. You leave with a City Intelligence Blueprint.</p><div class="meta"><span>4–5 hours</span><span>12 sections</span><span>Self-paced</span><span>Certificate</span></div>
+ <details class="sl"><summary>See the 12 sections</summary><ol><li><b>1</b><span>Welcome and Course Orientation</span></li><li><b>2</b><span>Why Cities Fail Despite Good Data</span></li><li><b>3</b><span>What City Intelligence Actually Is</span></li><li><b>4</b><span>Inside the City Intelligence Index</span></li><li><b>5</b><span>Diagnosing Your City</span></li><li><b>6</b><span>From Insight to Intervention</span></li><li><b>7</b><span>From One Intervention to a Strategy</span></li><li><b>8</b><span>Why Strategies Fail in Practice</span></li><li><b>9</b><span>Building City Intelligence Systems</span></li><li><b>10</b><span>Ethics, Power and Data</span></li><li><b>11</b><span>The City Intelligence Mindset in Leadership</span></li><li><b>12</b><span>Application and Certification</span></li></ol></details>
+ <a class="btn go" href="https://future-of-cities-academy.learnworlds.com/course/city-intelligence-policy-research" target="_top">Enrol →</a></div>
+</article></div>
+</section>
 
-  <!-- SECTION LABEL -->
-  <div style="padding-top:3.5rem;margin-bottom:0" class="fi">
-    <p class="sec-label">Available now</p>
-    <h2 class="sec-heading">Two courses.<br><em>One coherent journey.</em></h2>
-  </div>
+<section class="blk rv">
+ <p class="lab">Which one is for you?</p>
+ <h2>Choose what sounds <em>most like you</em></h2>
+ <div class="chooser"><button type="button" class="opt" data-k="caa" data-a="Start with Cities Are Alive. It is free, takes about an hour and needs no background." aria-pressed="false">You are new to thinking about cities as systems<small>Cities Are Alive</small></button><button type="button" class="opt" data-k="rcf" data-a="Reading Cities Fairly shows you how to read a city’s evidence against the right peers and with honest uncertainty." aria-pressed="false">You work with city data and need fair comparisons<small>Reading Cities Fairly</small></button><button type="button" class="opt" data-k="mc" data-a="The Mastercourse takes you from a diagnosis to a sequenced strategy and a City Intelligence Blueprint." aria-pressed="false">You design, govern or study city strategy<small>City Intelligence Mastercourse</small></button><button type="button" class="opt" data-k="caa" data-a="Begin together with Cities Are Alive. A common lens makes every later conversation easier." aria-pressed="false">You want a shared starting point for your team<small>Cities Are Alive</small></button></div>
+ <p class="answer" id="answer" aria-live="polite"></p>
+</section>
 
-  <!-- COURSES SPLIT — THE MAIN EVENT -->
-  <div class="courses-split fi" style="margin-top:2rem">
+<section class="blk rv">
+ <p class="lab">Free tool</p>
+ <div class="card tool">
+  <div><div class="k">Not sure where to start?</div><h3>Check your city first</h3><p>The City Intelligence Self-Check takes about 12 minutes. Eighteen questions give you a first structured reading of your city, matched to a real city example.</p><a class="btn" href="https://fatimebarbara.vision/en/learning-hub/self-check/" target="_top">Start the self-check →</a></div>
+  <div class="dots"><span style="--pc:#185FA5" title="Foundational"></span><span style="--pc:#534AB7" title="Innovator"></span><span style="--pc:#3B6D11" title="Integrator"></span><span style="--pc:#D85A30" title="Regenerative"></span><span style="--pc:#BA7517" title="Connected"></span><span style="--pc:#993556" title="Healthy Society"></span><em>Six pillars · eighteen questions</em></div>
+ </div>
+</section>
 
-    <!-- COURSE A: CITIES ARE ALIVE -->
-    <div class="course-a">
-      <div class="course-band">
-        <div class="course-num">01</div>
-        <div class="course-tag tag-a-free">🆓 Free forever</div>
-        <h2 class="course-title">Cities Are Alive<br><em>A New Lens for the Future of Cities</em></h2>
-        <p class="course-subtitle">The beginning. A perceptual shift in how you see cities — from machine logic to living systems intelligence.</p>
-      </div>
+<section class="blk">
+ <p class="lab">In development</p>
+ <h2 class="rv">More programmes <em>on the horizon</em></h2>
+ <p class="lede rv">Each one is grounded in the same research base and the City Intelligence Index.</p>
+ <div class="ups"><div class="card up rv"><div class="k">In development</div><h3>City Intelligence for Corporate Leaders</h3><p>How organisations can read cities structurally and take part in urban development as partners in the city’s future.</p><div class="chips"><span>Corporate strategy</span><span>ESG teams</span><span>Real estate</span></div><a href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a></div><div class="card up rv"><div class="k">In development</div><h3>City Intelligence for University Leadership</h3><p>Universities are permanent anchors in their cities. This programme helps university leaders match their institution’s capacity to their city’s structural gaps.</p><div class="chips"><span>Rectors</span><span>Strategy teams</span><span>Knowledge transfer</span></div><a href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a></div><div class="card up rv"><div class="k">Planned</div><h3>City Intelligence for Citizens</h3><p>The same framework in an accessible form, for community groups and engaged residents who want to understand what shapes the outcomes they live with.</p><div class="chips"><span>Community groups</span><span>Citizen advocates</span><span>Residents</span></div><a href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a></div><div class="card up rv"><div class="k">Planned</div><h3>University Module: Urban Intelligence and Governance</h3><p>A self-contained module for postgraduate programmes in urban policy, public administration and urban planning.</p><div class="chips"><span>Urban policy</span><span>Public administration</span><span>Urban planning</span></div><a href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a></div></div>
+</section>
 
-      <div class="course-divider"></div>
+<section class="blk rv">
+ <p class="lab">Stay in touch</p>
+ <div class="card stay">
+  <div class="stay-txt"><div class="k">Join the Future of Cities community</div><h3>New ideas, tools and course news</h3><p>Read the newsletter on Substack for new thinking on cities and the City Intelligence Index. Leave your email on the early list to hear first when Reading Cities Fairly opens.</p></div>
+  <div class="stay-act"><a class="btn" href="https://fatimebarbara.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack →</a><a class="btn2" href="https://fatimebarbara.vision/en/learning-hub/interest/?want=course" target="_top">Join the course early list →</a></div>
+ </div>
+</section>
 
-      <div class="course-body">
-        <p class="course-desc">Cities have never had more data. And yet decisions keep producing the same blind spots. In under an hour, this free course shifts the lens — giving you the frameworks to read flows, feedback loops and weak signals that dashboards don't show.</p>
-
-        <div class="course-meta">
-          <span class="meta-pill">⏱ ~1 hour</span>
-          <span class="meta-pill">5 sections</span>
-          <span class="meta-pill">Self-paced</span>
-          <span class="meta-pill">No prerequisites</span>
-          <span class="meta-pill">Certificate included</span>
-        </div>
-
-        <div class="modules-section">
-          <div class="modules-label">Five sections</div>
-          <div class="modules-list">
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">01 · Rethinking Cities: A New Lens</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">02 · Cities as Living Systems</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">03 · The Three Shifts</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">04 · The Future of Cities Mindset</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">05 · From Insight to Action</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="course-footer">
-        <a href="https://future-of-cities-academy.learnworlds.com/course/cities-are-alive" target="_top" class="cta-btn cta-a">Start the course — it's free →</a>
-        <div class="price-tag">
-          <span class="price-was">€99</span>
-          <span class="price-now-free">€0</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- COURSE B: MASTERCOURSE -->
-    <div class="course-b">
-      <div class="course-band">
-        <div class="course-num">02</div>
-        <div class="course-tag tag-b-paid">⭐ Mastercourse</div>
-        <h2 class="course-title">City Intelligence Mastercourse<br><em>Urban Intelligence for Policy &amp; Research</em></h2>
-        <p class="course-subtitle">The deep companion. From diagnosis to strategy, built on the six pillars of the City Intelligence Index.</p>
-      </div>
-
-      <div class="course-divider"></div>
-
-      <div class="course-body">
-        <p class="course-desc">Twelve sections built on the City Intelligence Index. The course moves from why cities fail despite good data, through diagnosis, intervention design, strategy and ethics, to a full City Intelligence Blueprint. Built for policymakers and researchers alike.</p>
-
-        <div class="course-meta">
-          <span class="meta-pill">⏱ 4–5 hours</span>
-          <span class="meta-pill">12 sections</span>
-          <span class="meta-pill">Self-paced</span>
-          <span class="meta-pill">Six CII pillars</span>
-          <span class="meta-pill">Certificate included</span>
-        </div>
-
-        <div class="modules-section">
-          <div class="modules-label">Twelve sections</div>
-          <div class="modules-list">
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">01 · Welcome</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">02 · Why Cities Fail Despite Good Data</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">03 · What City Intelligence Actually Is</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">04 · Inside the City Intelligence Index</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">05 · Diagnosing Your City</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">06 · From Insight to Intervention</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">07 · From One Intervention to a Strategy</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">08 · Why Strategies Fail in Practice</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">09 · Building City Intelligence Systems</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">10 · Ethics, Power and Data</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">11 · The City Intelligence Mindset in Leadership</span></div>
-            <div class="module-row"><span class="module-dot"></span><span class="module-name">12 · Application and Certification</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="course-footer">
-        <a href="https://future-of-cities-academy.learnworlds.com/course/city-intelligence-policy-research" target="_top" class="cta-btn cta-b">Enrol in the Mastercourse →</a>
-        <div class="price-tag">
-          <span class="price-now-paid">€460</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- DISTINCTION STRIP — what makes each different -->
-  <div class="distinction-strip fi">
-    <div class="dist-item dist-a">
-      <span class="dist-icon">🌱</span>
-      <div class="dist-text">
-        <div class="dist-title">Cities Are Alive is the entry point</div>
-        <div class="dist-sub">Free, under one hour, no background needed. The lens shift that makes everything else possible.</div>
-      </div>
-    </div>
-    <div class="dist-item dist-b">
-      <span class="dist-icon">🔬</span>
-      <div class="dist-text">
-        <div class="dist-title">The Mastercourse is where the work begins</div>
-        <div class="dist-sub">12 sections. Real data. A City Intelligence Blueprint you can use on Monday morning.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FREE TOOL — SELF-CHECK -->
-  <div class="tool-band fi">
-    <div class="tool-text">
-      <p class="tool-label">Free tool · Beta</p>
-      <p class="tool-title">Not sure where to start? <em>Check your city first.</em></p>
-      <p class="tool-sub">The City Intelligence Self-Check takes about 12 minutes. Eighteen questions give you a first structured reading of your city, matched to a real city example.</p>
-    </div>
-    <a href="https://fatimebarbara.vision/en/learning-hub/self-check/" target="_top" class="cta-btn cta-ghost">Start the self-check →</a>
-  </div>
-
-  <!-- DIVIDER -->
-  <div class="section-gap"></div>
-
-  <!-- FOR TEAMS & INSTITUTIONS -->
-  <div class="fi">
-    <p class="sec-label">For teams &amp; institutions</p>
-    <h2 class="sec-heading">Learning together. <em>Built into your institution.</em></h2>
-  </div>
-
-  <div class="inst-grid">
-    <div class="inst-card fi">
-      <div class="inst-kicker">Team licence</div>
-      <div class="inst-title">The Mastercourse for your whole team</div>
-      <div class="inst-desc">For city administrations, agencies and research groups who want a shared way of reading their city. One licence for the team, invoiced to your institution.</div>
-      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Ask about a team licence →</a>
-    </div>
-    <div class="inst-card fi">
-      <div class="inst-kicker">Available for licensing</div>
-      <div class="inst-title">University Module: Urban Intelligence and Governance</div>
-      <div class="inst-desc">A self-contained module for postgraduate programmes in urban policy, public administration and urban planning, with support to adapt it to your learning outcomes.</div>
-      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Discuss licensing →</a>
-    </div>
-    <div class="inst-card fi">
-      <div class="inst-kicker">Live</div>
-      <div class="inst-title">Keynotes &amp; executive workshops</div>
-      <div class="inst-desc">City intelligence for leadership teams, conferences and public institutions, shaped around the questions your organisation is facing.</div>
-      <a href="https://fatimebarbara.vision/en/contact/" target="_top" class="inst-link">Book a session →</a>
-    </div>
-  </div>
-
-  <!-- DIVIDER -->
-  <div class="section-gap"></div>
-
-  <!-- UPCOMING -->
-  <div class="upcoming-header fi">
-    <div>
-      <p class="sec-label">On the horizon</p>
-      <h2 class="sec-heading">Upcoming <em>programmes</em></h2>
-    </div>
-    <p class="upcoming-note">Each one grounded in the same research base and the City Intelligence Index.</p>
-  </div>
-
-  <div class="upcoming-grid">
-
-    <div class="up-card fi">
-      <div class="up-accent acc-blue"></div>
-      <div class="up-body">
-        <div class="up-status s-plan">📋 Early edition · June 2027</div>
-        <div class="up-title">Reading Cities Fairly<br><em>The City Intelligence Index in practice</em></div>
-        <div class="up-desc">How do you judge a city fairly? Read your city's evidence against the right peers and with honest uncertainty. Then turn it into a two-page City Evidence Brief your leaders can act on.</div>
-        <div class="up-chips">
-          <span class="up-chip">Policy officers</span>
-          <span class="up-chip">Analysts</span>
-          <span class="up-chip">Urban researchers</span>
-        </div>
-      </div>
-      <div class="up-footer">
-        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
-        
-      </div>
-    </div>
-
-    <div class="up-card fi">
-      <div class="up-accent acc-amber"></div>
-      <div class="up-body">
-        <div class="up-status s-dev">🔧 In development</div>
-        <div class="up-title">City Intelligence<br><em>for Corporate Leaders</em></div>
-        <div class="up-desc">How organisations can read cities structurally and take part in urban development as genuine partners, not only as stakeholders.</div>
-        <div class="up-chips">
-          <span class="up-chip">Corporate strategy</span>
-          <span class="up-chip">ESG teams</span>
-          <span class="up-chip">Real estate</span>
-        </div>
-      </div>
-      <div class="up-footer">
-        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
-        
-      </div>
-    </div>
-
-    <div class="up-card fi">
-      <div class="up-accent acc-coral"></div>
-      <div class="up-body">
-        <div class="up-status s-dev">🔧 In development</div>
-        <div class="up-title">City Intelligence<br><em>for University Leadership</em></div>
-        <div class="up-desc">Universities are permanent anchors in their cities. This programme helps university leaders match their institution's capacity to their city's structural gaps.</div>
-        <div class="up-chips">
-          <span class="up-chip">Rectors</span>
-          <span class="up-chip">Strategy teams</span>
-          <span class="up-chip">Knowledge transfer</span>
-        </div>
-      </div>
-      <div class="up-footer">
-        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
-        
-      </div>
-    </div>
-
-    <div class="up-card fi">
-      <div class="up-accent acc-pink"></div>
-      <div class="up-body">
-        <div class="up-status s-plan">📋 Planned</div>
-        <div class="up-title">City Intelligence<br><em>for Citizens</em></div>
-        <div class="up-desc">The same diagnostic framework in an accessible form, for community groups and engaged residents who want to understand what shapes the outcomes they live with.</div>
-        <div class="up-chips">
-          <span class="up-chip">Community groups</span>
-          <span class="up-chip">Citizen advocates</span>
-          <span class="up-chip">Residents</span>
-        </div>
-      </div>
-      <div class="up-footer">
-        <a class="notify-btn" href="https://fatimebarbara.vision/en/contact/" target="_top">Register interest →</a>
-        
-      </div>
-    </div>
-
-  </div>
-
-  <!-- CLOSING -->
-  <div class="closing fi">
-    <div class="closing-inner">
-      <p class="closing-q">"The future of cities will be shaped by those willing to hold complexity with care and curiosity."</p>
-      <p class="closing-attr">Dr. Fatime Barbara Hegyi · Future of Cities Academy</p>
-    </div>
-  </div>
-
-</main>
-
+<div class="close rv"><p>“The future of cities will be shaped by those willing to hold complexity with care and curiosity.”</p><small>Dr. Fatime Barbara Hegyi · Future of Cities Academy</small></div>
+</div>
 <script>
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('v'), 0);
-    }
-  });
-}, { threshold: 0.05 });
-
-document.querySelectorAll('.fi').forEach((el, i) => {
-  el.style.transitionDelay = (i * 0.05) + 's';
-  obs.observe(el);
-});
-
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);
+[].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
+ var to=+el.getAttribute('data-count');if(rm){el.textContent=to;return}
+ var t0=null;el.textContent='0';
+ function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+ setTimeout(function(){requestAnimationFrame(step)},250);setTimeout(function(){el.textContent=to},1700)});
+var opts=[].slice.call(document.querySelectorAll('.opt')),cards=[].slice.call(document.querySelectorAll('.co')),ans=document.getElementById('answer'),cur=null;
+opts.forEach(function(o){o.addEventListener('click',function(){
+ var same=cur===o;cur=same?null:o;
+ opts.forEach(function(x){x.setAttribute('aria-pressed',x===cur?'true':'false')});
+ cards.forEach(function(c){c.classList.remove('lit','dim');if(cur){c.classList.add(c.getAttribute('data-k')===o.getAttribute('data-k')?'lit':'dim')}});
+ ans.textContent=cur?o.getAttribute('data-a'):'';
+ if(cur){var t=document.querySelector('.co[data-k="'+o.getAttribute('data-k')+'"]');if(t&&t.scrollIntoView&&window.innerWidth<960)t.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
+ reportHeight();
+})});
+[].slice.call(document.querySelectorAll('details')).forEach(function(d){d.addEventListener('toggle',reportHeight)});
+})();
 // Auto-report height to parent so iframe can resize
 function reportHeight() {
-  const h = document.documentElement.scrollHeight;
+  var h = document.documentElement.scrollHeight;
   window.parent.postMessage({ iframeHeight: h }, '*');
 }
 window.addEventListener('load', reportHeight);
 window.addEventListener('resize', reportHeight);
 setTimeout(reportHeight, 500);
-if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
+setTimeout(reportHeight, 2000);
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
 </body>
 </html>
