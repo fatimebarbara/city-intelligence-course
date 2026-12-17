@@ -1,317 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 9 · Building city intelligence systems — Governance countermeasure designer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9 · Countermeasure Designer · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
-    --warn:#9a3a1a;--warn-pale:#fbefe9;--warn-border:#efc9b8;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
-  .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
-  .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
-  .sec-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
-  .sec-head::after{content:'';flex:1;height:1px;background:var(--border-light)}
-  textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;min-height:64px;outline:none;transition:border-color .15s}
-  textarea:focus,input[type=text]:focus{border-color:var(--teal-light)}
-  textarea::placeholder,input::placeholder{color:#b0b0b0}
-  .field-label{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px;display:block}
-  .field-sub{font-size:12px;color:var(--text-muted);margin-bottom:6px;line-height:1.55}
-  .field-group{margin-bottom:16px}
 
-  /* Progress */
-  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-  .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
-  .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
-  .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
-  .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
-
-  /* Countermeasure cards */
-  .cm-card{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
-  .cm-header{padding:18px 20px;display:flex;align-items:flex-start;gap:14px;background:var(--bg-soft);border-bottom:1px solid var(--border-light)}
-  .cm-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:12px;flex-shrink:0;margin-top:2px}
-  .cm1 .cm-badge{background:var(--blue-pale);color:var(--blue)}
-  .cm2 .cm-badge{background:var(--purple-pale);color:var(--purple-mid)}
-  .cm3 .cm-badge{background:var(--amber-pale);color:var(--amber)}
-  .cm4 .cm-badge{background:var(--coral-pale);color:var(--coral)}
-  .cm-head-text{flex:1}
-  .cm-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
-  .cm-fm{font-size:12px;color:var(--text-muted);margin-bottom:4px}
-  .cm-def{font-size:13px;color:var(--text-mid);line-height:1.55}
-  .cm-body{padding:20px}
-
-  /* Design questions */
-  .dq-box{background:var(--teal-faint);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:14px}
-  .dq-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:8px}
-  .dq-q{font-size:13px;color:var(--teal-dark);line-height:1.6;margin-bottom:6px;padding-left:12px;border-left:2px solid var(--teal-pale)}
-
-  /* Status indicator */
-  .cm-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:10px;margin-top:8px}
-  .cm-status.not-started{background:var(--bg-soft);color:var(--text-muted);border:1px solid var(--border)}
-  .cm-status.in-progress{background:var(--amber-pale);color:var(--amber)}
-  .cm-status.complete{background:var(--green-pale);color:var(--green)}
-
-  /* Aud toggle */
-  .aud-toggle{display:flex;gap:8px;margin-bottom:20px}
-  .aud-btn{border:1px solid var(--border);border-radius:20px;padding:7px 18px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
-  .aud-btn.pm-active{background:var(--teal-pale);color:var(--teal-dark);border-color:var(--teal-light);font-weight:600}
-  .aud-btn.rs-active{background:var(--purple-pale);color:var(--purple-mid);border-color:#AFA9EC;font-weight:600}
-  .aud-ctx{border-radius:var(--radius-sm);padding:10px 13px;margin-bottom:14px;font-size:13px;line-height:1.6}
-  .aud-ctx.pm{background:var(--teal-faint);border-left:3px solid var(--teal-light);color:var(--teal-dark)}
-  .aud-ctx.rs{background:#F5F0FF;border-left:3px solid #AFA9EC;color:var(--purple-mid)}
-  .aud-ctx-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;display:block}
-
-  /* Output summary */
-  .output-panel{background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius);padding:22px;margin-top:24px}
-  .op-title{font-size:15px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--teal-dark);margin-bottom:14px}
-  .op-row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--teal-pale)}
-  .op-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .op-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:3px}
-  .op-val{font-size:13px;color:var(--teal-dark);line-height:1.6;font-family:'Fraunces',Georgia,serif;font-style:italic;min-height:18px}
-  .op-empty{color:var(--text-muted);font-style:normal;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px}
-
-  /* PDF */
-  .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
-  .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s}
-  .pdf-btn:hover{background:var(--teal-mid)}
-  .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
-  @media print{
-    .pdf-btn-wrap,.progress-row,.aud-toggle,.cm-header button,button{display:none!important}
-    body{background:#fff!important;font-size:13px}
-    .page{max-width:100%!important;padding:20px!important}
-    textarea{border:none!important;background:transparent!important;resize:none!important;min-height:0!important;font-size:13px!important}
-    .cm-card{break-inside:avoid}
-    a[href]:after{content:''}
-  }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Countermeasure designer ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.step{border:1px solid var(--line);border-left:4px solid var(--sc,#0e3b2c);border-radius:4px;padding:16px 18px;background:#fff;margin:0}
+.step h3{font:500 21px/1.3 var(--serif);margin:0 0 4px}
+.step .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+label.f{display:block;font:600 13.5px var(--sans);color:var(--teal-dark);margin:12px 0 5px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+select{max-width:300px}
+textarea{min-height:66px;resize:vertical;overflow:hidden}textarea.sm{min-height:44px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--p5);border-color:transparent}
+input:disabled,textarea:disabled,select:disabled{background:#fbf9f4;color:var(--ink);opacity:1}
+.nl{display:flex;gap:6px;margin-top:10px}.nl button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 13px var(--sans);padding:6px 11px;cursor:pointer;color:var(--teal-dark)}.nl button[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}.nl button:disabled{cursor:default}
+.step.top{box-shadow:0 3px 0 var(--copper)}.tag{display:inline-block;background:var(--copper);color:#fff;font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:3px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.cards{display:grid;gap:14px}
+.hand{display:flex;align-items:center;gap:12px;margin:0;padding:12px 6px 12px 22px;font-size:14px;color:var(--copper)}
+.hand i{font-style:normal;font-size:22px;line-height:1}
+.swap{background:var(--teal-faint);border-radius:4px;padding:12px 14px;margin:10px 0 0;font-size:14.5px}
+.swap .yn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.swap button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 13px var(--sans);padding:6px 11px;cursor:pointer;color:var(--teal-dark)}
+.swap button[aria-pressed="true"][data-v="No"]{background:#3B6D11;border-color:#3B6D11;color:#fff}
+.swap button[aria-pressed="true"][data-v="Partly"]{background:#BA7517;border-color:#BA7517;color:#fff}
+.swap button[aria-pressed="true"][data-v="Yes"]{background:#9a3a1a;border-color:#9a3a1a;color:#fff}
+.swap button:disabled{cursor:default}
+.checks{display:grid;gap:6px}
+.checks div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checks b{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--sans);color:#fff;background:#c9c2b2}
+.checks b.ok{background:#3B6D11}
+.verdict{font:500 20px/1.35 var(--serif);color:var(--teal-dark);margin:12px 0 0}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:680px){.modes{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Building city intelligence systems · Governance countermeasure designer</div>
-  <h1 class="bm-title">Designing your four countermeasures</h1>
-  <p class="bm-sub">One governance design object for each of the four implementation failure modes from Section 8. These are not templates — they are design frameworks that require your city's specific institutional architecture as their input.</p>
-  <div class="intro-note">Start from your Section 8 threat profile. For each failure mode you rated as medium or high severity, design the countermeasure here before your strategy launches. A countermeasure designed before the threat materialises is worth ten designed after.</div>
-
-  <div class="aud-toggle">
-    <button class="aud-btn pm-active" id="btn-pm" onclick="setAud('pm')">I am a policymaker</button>
-    <button class="aud-btn" id="btn-rs" onclick="setAud('rs')">I am a researcher</button>
-  </div>
-
-  <div class="progress-row">
-    <span class="progress-label">Design completion</span>
-    <div class="progress-outer"><div class="progress-inner" id="pbar" style="width:0%"></div></div>
-    <span class="progress-pct" id="pct">0%</span>
-  </div>
-
-  <!-- CM1: Shared Accountability Framework -->
-  <div class="cm-card cm1">
-    <div class="cm-header">
-      <span class="cm-badge">CM 01</span>
-      <div class="cm-head-text">
-        <p class="cm-name">Shared accountability framework</p>
-        <p class="cm-fm">Countermeasure against: Mandate fragmentation</p>
-        <p class="cm-def">A formal structure in which two or more departments are jointly accountable for a shared outcome — with budget authority, reporting lines, and performance metrics that cross their individual mandates.</p>
-      </div>
-    </div>
-    <div class="cm-body">
-      <div class="aud-ctx pm" id="a1-pm"><span class="aud-ctx-label">Policymaker</span>The political challenge here is that shared accountability requires each department to accept partial credit for outcomes they cannot control alone. Name the departments and design the authority structure before the political resistance crystallises.</div>
-      <div class="aud-ctx rs" id="a1-rs" style="display:none"><span class="aud-ctx-label">Researcher</span>For research contexts: a shared accountability framework between research institutions and implementing bodies. Who holds the causal claim for the shared outcome — and who is accountable when the evidence doesn't translate?</div>
-      <div class="dq-box">
-        <p class="dq-title">Three design questions this countermeasure must answer</p>
-        <p class="dq-q">1. Who holds accountability for the sequence as a whole — and what budget authority do they have over the departments that own each step?</p>
-        <p class="dq-q">2. What happens structurally when a department's individual mandate conflicts with the shared outcome?</p>
-        <p class="dq-q">3. How is the shared outcome defined precisely enough that all departments know when they have collectively succeeded?</p>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Your shared accountability framework design</label>
-        <p class="field-sub">Name the departments, the accountability structure, the authority level, and the conflict resolution mechanism.</p>
-        <textarea id="f-cm1" placeholder="The departments jointly accountable are [names]. The accountable owner of the sequence is [role/position], who has [specific authority] over [specific decisions]. When a departmental mandate conflicts with the shared outcome, [resolution mechanism]. The shared outcome is defined as [precise outcome statement]..." oninput="u()"></textarea>
-      </div>
-      <div class="field-group">
-        <label class="field-label">The first structural move to establish this framework</label>
-        <textarea id="f-cm1-move" placeholder="The first structural move is [specific action — formal mandate change / budget line creation / authority delegation / governance document]..." oninput="u()" style="min-height:48px"></textarea>
-      </div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 9 · Bonus Material 1</div>
+  <h1>Countermeasure Designer<span class="pq">One answer for each failure, written in before approval</span></h1>
+  <p class="lede">Match each failure mode to its countermeasure: shared ownership, a pair of measures, transition-proofing and structural protection. Start with the failure most likely where you work, decide which countermeasures go in now and which wait, and give each one a public signal. You leave with a governance note to attach to the decision that approves the strategy.</p>
+  <div class="rolebar no-print">
+    <span>Show me the fields for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge">From video 8_1: a strategy protected in advance costs less than one rescued later.</div>
 
-  <!-- CM2: Shared Outcome Metric System -->
-  <div class="cm-card cm2">
-    <div class="cm-header">
-      <span class="cm-badge">CM 02</span>
-      <div class="cm-head-text">
-        <p class="cm-name">Shared outcome metric system</p>
-        <p class="cm-fm">Countermeasure against: Metric substitution</p>
-        <p class="cm-def">One metric — jointly produced, structurally visible, designed before the strategy launches — that no single department can satisfy independently and that all departments report against.</p>
-      </div>
+  <section class="card">
+    <h2>Whose strategy?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="ex"><b>City A, worked example</b><span>The sequence and the failures from the previous section, with four countermeasures filled in.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My strategy</b><span>Starts from your Failure Mode Mapper and Early Warning Audit, if you used them.</span></button>
     </div>
-    <div class="cm-body">
-      <div class="aud-ctx pm" id="a2-pm"><span class="aud-ctx-label">Policymaker</span>The hardest design question is the metric itself. It must be jointly produced (no department can move it alone), structurally visible (in all departmental reporting), and designed before launch. A metric added after two years as an evaluation exercise does not count.</div>
-      <div class="aud-ctx rs" id="a2-rs" style="display:none"><span class="aud-ctx-label">Researcher</span>The research equivalent is the primary outcome in a multi-site trial: one agreed measure, tracked by all sites, that the intervention is designed to move. Designing it before data collection — not after — is the methodological non-negotiable.</div>
-      <div class="dq-box">
-        <p class="dq-title">Three properties the shared metric must have</p>
-        <p class="dq-q">1. Jointly produced: no single department can move it alone — it requires the combined effect of multiple steps.</p>
-        <p class="dq-q">2. Structurally visible: it appears in every department's reporting framework, not just the strategy owner's dashboard.</p>
-        <p class="dq-q">3. Designed at launch: agreed before the strategy begins, not commissioned as an evaluation after results are needed.</p>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Your shared outcome metric</label>
-        <p class="field-sub">Name the metric precisely — not a category, not an indicator family. One measurable outcome that requires all departments in the sequence to contribute.</p>
-        <textarea id="f-cm2" placeholder="The shared outcome metric is [precise metric definition]. It is jointly produced because [which departments must each contribute what]. It is currently tracked in [which reporting systems] and needs to be added to [which systems]. It will be designed into the strategy launch document by [date/process]..." oninput="u()"></textarea>
-      </div>
-      <div class="field-group">
-        <label class="field-label">What metric substitution would look like if it occurred</label>
-        <p class="field-sub">Name the individual departmental metrics most likely to substitute — the ones that would look like success while the shared outcome goes unmeasured.</p>
-        <textarea id="f-cm2-risk" placeholder="Metric substitution would look like [which departmental metric] being reported as evidence of success while [the shared outcome] goes unmeasured..." oninput="u()" style="min-height:48px"></textarea>
-      </div>
-    </div>
-  </div>
+    <label class="f" for="inst">The strategy and the institution that delivers it</label>
+    <textarea class="sm" id="inst" placeholder="The sequence in one line, and who delivers it…"></textarea>
+    <label class="f" for="top">The failure most likely where you work</label>
+    <select id="top"><option value="">Choose…</option></select>
+  </section>
 
-  <!-- CM3: Transition-Proofing Protocol -->
-  <div class="cm-card cm3">
-    <div class="cm-header">
-      <span class="cm-badge">CM 03</span>
-      <div class="cm-head-text">
-        <p class="cm-name">Transition-proofing protocol</p>
-        <p class="cm-fm">Countermeasure against: Political cycle truncation</p>
-        <p class="cm-def">Three elements that embed the strategy logic in institutional architecture rather than individual memory: a strategy logic document, an embedded metric, and a cross-administration anchor.</p>
-      </div>
-    </div>
-    <div class="cm-body">
-      <div class="aud-ctx pm" id="a3-pm"><span class="aud-ctx-label">Policymaker</span>The transition-proofing protocol must be built into the strategy design before it launches — not added as a legacy document when you sense the political winds are changing. Its purpose is to make the compounding logic legible to an incoming administration that had no part in creating it.</div>
-      <div class="aud-ctx rs" id="a3-rs" style="display:none"><span class="aud-ctx-label">Researcher</span>For research contexts: the protocol is a pre-registration and data management plan that ensures the study can be completed and the data analysed even if the original research team changes. The causal chain must live in the protocol, not in the lead researcher's head.</div>
-      <div class="dq-box">
-        <p class="dq-title">Three elements of a transition-proofing protocol</p>
-        <p class="dq-q">1. Strategy logic document: a formal record of the causal chain — written so that an incoming leader with no prior knowledge can understand why interrupting the sequence would be costly.</p>
-        <p class="dq-q">2. Embedded metric: the shared outcome metric anchored in baseline institutional reporting, so it continues being tracked regardless of who is in office.</p>
-        <p class="dq-q">3. Cross-administration anchor: a formal commitment at the institutional level above the current administration that the sequence logic will be honoured through the transition.</p>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Your transition-proofing protocol</label>
-        <p class="field-sub">Design all three elements specifically for your context. Name who holds what, where it lives institutionally, and what the anchor commitment looks like.</p>
-        <textarea id="f-cm3" placeholder="Strategy logic document: will be [format], owned by [role], held at [institutional level]. Embedded metric: will be anchored in [specific reporting system] from [date]. Cross-administration anchor: the commitment will be [formal mechanism — legislation / multi-party agreement / institutional mandate] at [level above current administration]..." oninput="u()"></textarea>
-      </div>
-      <div class="field-group">
-        <label class="field-label">The time horizon before the first political or institutional transition</label>
-        <textarea id="f-cm3-horizon" placeholder="The next transition is expected [timeframe]. The most vulnerable step in the sequence at that transition is [step]. The protocol must be in place by [date] to protect it..." oninput="u()" style="min-height:48px"></textarea>
-      </div>
-    </div>
-  </div>
+  <section class="card"><h2>Four countermeasures</h2><p class="small muted">Mark no more than two as “Now”. Four at once can turn into a list of their own.</p><div class="cards" id="cards"></div></section>
 
-  <!-- CM4: Structural Protection Mechanism -->
-  <div class="cm-card cm4">
-    <div class="cm-header">
-      <span class="cm-badge">CM 04</span>
-      <div class="cm-head-text">
-        <p class="cm-name">Structural protection mechanism</p>
-        <p class="cm-fm">Countermeasure against: Institutional capture</p>
-        <p class="cm-def">A formal separation between the authority to design the structural element and the authority to manage the programmatic element — so that the most powerful actor cannot redefine the structural mechanism without triggering an explicit governance review.</p>
-      </div>
-    </div>
-    <div class="cm-body">
-      <div class="aud-ctx pm" id="a4-pm"><span class="aud-ctx-label">Policymaker</span>The design principle is politically difficult: the department that implements the programme should not be the same entity that defines whether its structural mechanism remains intact. That definition authority needs an independent home — or it will migrate to whoever controls the budget.</div>
-      <div class="aud-ctx rs" id="a4-rs" style="display:none"><span class="aud-ctx-label">Researcher</span>For research contexts: the structural protection mechanism is a separation between the funding body's programme objectives and the research team's methodological integrity. The research design — particularly the primary outcome and causal mechanism — must be protected from funder-driven revision after the study has begun.</div>
-      <div class="dq-box">
-        <p class="dq-title">Two design questions this countermeasure must answer</p>
-        <p class="dq-q">1. Who defines whether the structural element of the intervention remains intact — and is that person or body independent from the implementing department?</p>
-        <p class="dq-q">2. What triggers a governance review if the structural mechanism is modified — and who has authority to restore it?</p>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Your structural protection mechanism</label>
-        <p class="field-sub">Name the structural element to be protected, who holds definition authority, and what the review trigger looks like.</p>
-        <textarea id="f-cm4" placeholder="The structural element to be protected is [specific mechanism — pathway redesign / accountability architecture / feedback loop design]. Definition authority is held by [role/body independent of implementing department]. A governance review is triggered when [specific condition — budget reallocation above X% / programme theory modification / staffing change at director level]. The review authority is [body/role] who can [restore/reject the modification]..." oninput="u()"></textarea>
-      </div>
-      <div class="field-group">
-        <label class="field-label">The actor most likely to capture this intervention — and why they are not malicious</label>
-        <p class="field-sub">Naming the most likely capture actor honestly — and acknowledging their legitimate interest — is the precondition for designing a mechanism they can accept.</p>
-        <textarea id="f-cm4-actor" placeholder="The most likely capture actor is [department/role], because [legitimate interest they have in this domain]. They are not acting in bad faith — they are optimising for [their mandate]. The structural protection mechanism must acknowledge their interest by [design element] while protecting the structural logic by [design element]..." oninput="u()" style="min-height:56px"></textarea>
-      </div>
-    </div>
-  </div>
+  <section class="card">
+    <h2>Is the strategy protected?</h2>
+    <div class="checks" id="checks"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="rl" id="vnote"></div>
+  </section>
 
-  <!-- Output -->
-  <div class="output-panel">
-    <p class="op-title">Your governance architecture — four-countermeasure summary</p>
-    <div class="op-row"><p class="op-label">Shared accountability framework — first move</p><p class="op-val" id="out-cm1"><span class="op-empty">Complete CM 01 above</span></p></div>
-    <div class="op-row"><p class="op-label">Shared outcome metric</p><p class="op-val" id="out-cm2"><span class="op-empty">—</span></p></div>
-    <div class="op-row"><p class="op-label">Transition-proofing protocol — time horizon</p><p class="op-val" id="out-cm3"><span class="op-empty">—</span></p></div>
-    <div class="op-row" style="border-bottom:none;padding-bottom:0;margin-bottom:0"><p class="op-label">Structural protection — actor and mechanism</p><p class="op-val" id="out-cm4"><span class="op-empty">—</span></p></div>
-  </div>
+  <section class="card">
+    <h2>Your governance note</h2>
+    <p class="small muted">Attach it to the decision that approves the strategy, or to your research design.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy the note</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my countermeasures</button></div>
+  </section>
 
-  <div class="pdf-btn-wrap">
-    <button class="pdf-btn" onclick="window.print()">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
-      Save my countermeasure designs as PDF
-    </button>
-    <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
-  </div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City A is a real city from the City Intelligence Index, version 1, shown without its name. Its countermeasures are an illustration and claim no result.</p>
 </div>
+
 <script>
-var aud='pm';
-function setAud(a){
-  aud=a;
-  document.getElementById('btn-pm').className='aud-btn'+(a==='pm'?' pm-active':'');
-  document.getElementById('btn-rs').className='aud-btn'+(a==='rs'?' rs-active':'');
-  ['1','2','3','4'].forEach(function(n){
-    document.getElementById('a'+n+'-pm').style.display=a==='pm'?'block':'none';
-    document.getElementById('a'+n+'-rs').style.display=a==='rs'?'block':'none';
-  });
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const FM=['A split mandate','A swapped measure','A cut-short cycle','Capture'];
+const CM=[{n:'Shared ownership',c:'#185FA5',d:'One budget line two departments sign, one person named for each hand-over.'},
+ {n:'A pair of measures',c:'#BA7517',d:'Next to every counted figure, one that residents feel.'},
+ {n:'Transition-proofing',c:'#534AB7',d:'Budget lines that run for years, agreement across parties, a fast signal public within the mandate.'},
+ {n:'Structural protection',c:'#9a3a1a',d:'Open calls, the single-bid share published, an independent review at each hand-over.'}];
+const F2={policy:'Who leads it',research:'How you will observe that it is in place'};
+const EXI='City A’s three-step sequence for Healthy Society: services together in two districts, one contact point, then every district. Delivered by social affairs, health, housing and digital services.';
+const EXTOP=1;
+const EX=[
+ {now:'Now',w:'One budget line for steps 1 and 2, signed by social affairs, health and housing, and one named coordinator for the hand-over of the shared list.',o:{policy:'Deputy mayor for social affairs, with the health and housing directors.',research:'Check that the shared line is in the approved budget and the coordinator is named before step 2 starts.'},t:'In the decision that approves the strategy.',s:'The hand-over of the shared list, signed by all three directors and published with the steering minutes.'},
+ {now:'Now',w:'Every quarter, report residents on the shared list seen by more than one service, next to the share who say they have someone to turn to.',o:{policy:'The steering group, with the statistics office.',research:'Field the survey item every quarter in the two districts and in two similar districts without the programme.'},t:'From the first quarter.',s:'Both figures, side by side, in every progress report.'},
+ {now:'Later',w:'Write all three steps into a budget line that runs for three years, and agree the sequence with the main opposition party.',o:{policy:'The mayor’s office.',research:'Record whether the sequence survives the election, and which step was in progress when it came.'},t:'Before the election in the second year.',s:'Step 1’s paired signals published six months before the election.'},
+ {now:'Later',w:'An open call for the contact point, split into two lots, with the number of bids published and an independent review before step 2 begins.',o:{policy:'Head of procurement, with the city’s audit office.',research:'Track the number of bids and the concentration of suppliers for every contract in the sequence.'},t:'Before the contact point is tendered.',s:'Number of bids per contract, published every year.'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s8_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>CM.map(()=>({now:'',w:'',o:'',t:'',s:''}));
+let S={m:'ex',inst:'',top:'',c:blank()};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(!Array.isArray(S.c)||S.c.length!==4)S.c=blank()}catch(e){}
+try{if(S.top===''){const a=JSON.parse(localStorage.getItem('cim_s7_bm2')||'null');if(a&&a.a){let b=-1,bi='';a.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const m=v.reduce((s,x)=>s+x,0)/(v.length*2);if(m>b){b=m;bi=i}}});if(b>0)S.top=bi}}
+ if(S.top===''){const f=JSON.parse(localStorage.getItem('cim_s7_bm1')||'null');if(f&&f.r){const t=f.r.map(r=>r.reduce((s,x)=>s+(x||0),0));const mx=Math.max(...t);if(mx>0)S.top=t.indexOf(mx)}}
+ if(!S.inst){const f=JSON.parse(localStorage.getItem('cim_s7_bm1')||'null');if(f&&f.steps&&f.steps.some(x=>x&&x.trim()))S.inst=f.steps.filter(x=>x&&x.trim()).join(' → ')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const C=i=>ex()?{now:EX[i].now,w:EX[i].w,o:EX[i].o[role],t:EX[i].t,s:EX[i].s}:S.c[i];
+const topF=()=>ex()?EXTOP:(S.top===''?null:+S.top);
+const filled=t=>t!=null&&String(t).trim().length>12;
+const fit=e=>{e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'};
+function draw(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  const d=ex()?'disabled':'';
+  const ii=$('#inst');ii.value=ex()?EXI:S.inst;ii.disabled=ex();ii.oninput=()=>{S.inst=ii.value;save();checks()};
+  const tp=$('#top');tp.innerHTML='<option value="">Choose…</option>'+FM.map((f,i)=>`<option value="${i}" ${topF()===i?'selected':''}>${f}</option>`).join('');tp.disabled=ex();tp.onchange=()=>{S.top=tp.value===''?'':+tp.value;save();draw()};
+  $('#cards').innerHTML=CM.map((m,i)=>{const c=C(i);return `<div class="step ${topF()===i?'top':''}" style="--sc:${m.c}"><div class="k">Against ${FM[i].toLowerCase()}${topF()===i?'<span class="tag">Most likely here</span>':''}</div><h3>${m.n}</h3><p class="small muted" style="margin:0">${m.d}</p>
+   <div class="nl" role="group" aria-label="${m.n}: now or later">${['Now','Later'].map(v=>`<button type="button" data-nl="${i}" data-v="${v}" aria-pressed="${c.now===v}" ${d}>${v}</button>`).join('')}</div>
+   <label class="f" for="w${i}">What exactly you will put in place</label><textarea id="w${i}" data-x="w" data-i="${i}" ${d} placeholder="The budget line, the measure, the agreement or the rule…">${esc(c.w)}</textarea>
+   <label class="f" for="o${i}">${F2[role]}</label><textarea class="sm" id="o${i}" data-x="o" data-i="${i}" ${d} placeholder="${role==='policy'?'A named role…':'The record, data or observation…'}">${esc(c.o)}</textarea>
+   <label class="f" for="t${i}">When</label><textarea class="sm" id="t${i}" data-x="t" data-i="${i}" ${d} placeholder="In the approving decision, before the election, before the tender…">${esc(c.t)}</textarea>
+   <label class="f" for="s${i}">The public signal that shows it works</label><textarea class="sm" id="s${i}" data-x="s" data-i="${i}" ${d} placeholder="Something anyone could check…">${esc(c.s)}</textarea></div>`}).join('');
+  $$('[data-x]').forEach(e=>{fit(e);e.addEventListener('input',()=>{fit(e);S.c[+e.dataset.i][e.dataset.x]=e.value;save();checks()})});
+  fit(ii);
+  $$('[data-nl]').forEach(b=>b.onclick=()=>{S.c[+b.dataset.nl].now=b.dataset.v;save();draw()});
+  checks();
 }
-function u(){
-  var ids=['f-cm1','f-cm1-move','f-cm2','f-cm2-risk','f-cm3','f-cm3-horizon','f-cm4','f-cm4-actor'];
-  var filled=ids.filter(function(id){var el=document.getElementById(id);return el&&el.value.trim().length>15;}).length;
-  var pct=Math.round((filled/ids.length)*100);
-  document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('pct').textContent=pct+'%';
-  function setOut(outId,srcId){
-    var val=document.getElementById(srcId).value.trim();
-    document.getElementById(outId).innerHTML=val?val:'<span class="op-empty">—</span>';
-  }
-  setOut('out-cm1','f-cm1-move');
-  setOut('out-cm2','f-cm2');
-  setOut('out-cm3','f-cm3-horizon');
-  setOut('out-cm4','f-cm4-actor');
+function checks(){
+  const t=topF(),cs=[0,1,2,3].map(C),nowN=cs.filter(c=>c.now==='Now').length;
+  const K=[
+   ['The failure most likely where you work is named.',t!=null],
+   ['Its countermeasure says what will be put in place, and when.',t!=null&&filled(cs[t].w)&&filled(cs[t].t)],
+   ['That countermeasure is marked “Now”.',t!=null&&cs[t].now==='Now'],
+   ['No more than two countermeasures are marked “Now”.',nowN>0&&nowN<=2],
+   ['Every countermeasure marked “Now” has a public signal.',nowN>0&&cs.every(c=>c.now!=='Now'||filled(c.s))]];
+  $('#checks').innerHTML=K.map(([x,ok])=>`<div><b class="${ok?'ok':''}">${ok?'✓':''}</b><span>${x}</span></div>`).join('');
+  const n=K.filter(k=>k[1]).length;
+  $('#verdict').textContent=nowN>2?'More than two countermeasures marked “Now”. Keep the one for your most likely failure, and let the rest wait.':n===5?'Protected where it matters most: the countermeasure for your most likely failure goes in with the strategy.':n>=3?'Close. Fill the open checks before the strategy goes for approval.':'Still taking shape. Start with the failure most likely where you work.';
+  $('#vnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Ask for the countermeasure marked “Now” to be written into the approving decision. A countermeasure added later is easier to drop.':'Each countermeasure is a condition you can observe. Record which were in place at the start, so you can test whether they made a difference.'}`;
+  note();
 }
+function note(){
+  const t=topF(),v=x=>x!=null&&String(x).trim()?String(x).trim():'…';
+  $('#note').textContent=`Governance note${ex()?' · City A (worked example)':' · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+Strategy: ${v(ex()?EXI:S.inst)}
+Most likely failure: ${t!=null?FM[t]:'…'}
+${CM.map((m,i)=>{const c=C(i);return `${m.n} (against ${FM[i].toLowerCase()}) · ${c.now||'…'}
+  What: ${v(c.w)}
+  ${F2[role]}: ${v(c.o)}
+  When: ${v(c.t)}
+  Public signal: ${v(c.s)}`}).join('\n')}
+${$('#verdict').textContent}`;
+}
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();draw()});
+$('#reset').onclick=()=>{if(confirm('Clear your countermeasures?')){S.c=blank();S.inst='';S.top='';save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy the note',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+const refit=()=>$$('textarea').forEach(fit);if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);addEventListener('resize',refit);
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

@@ -1,409 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 9 Quiz — Building City Intelligence Systems</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9 · Quiz · City Intelligence Mastercourse</title>
 <style>
-
-:root{--teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;--correct:#15503c;--correct-pale:#efe8da;--correct-border:#d27a55;--wrong:#9a3a1a;--wrong-pale:#fbefe9;--wrong-border:#efc9b8;--text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;--border:#e6e0d3;--bg:#f8f5ee;--card:#FFFFFF;--radius:12px;--radius-sm:8px;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
-.quiz-wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-.quiz-header{text-align:center;margin-bottom:40px}
-.q-section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:12px}
-.q-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px}
-.q-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto}
-.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
-.progress-outer{flex:1;height:6px;background:#e6e0d3;border-radius:3px;overflow:hidden}
-.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;transition:width .4s ease;width:0%}
-.progress-text{font-size:12px;font-weight:600;color:var(--teal-mid);white-space:nowrap}
-.score-display{font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap}
-.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;display:none;animation:slideIn .3s ease}
-.q-card.active{display:block}
-@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.q-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:3px 10px;border-radius:20px}
-.q-type{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
-.q-text{font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.55;color:var(--text);margin-bottom:20px}
-.multi-note{font-size:12px;color:var(--text-muted);margin-bottom:10px;font-style:italic}
-.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--card)}
-.opt:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint)}
-.opt.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.opt.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.opt.disabled{cursor:default;opacity:.75}
-.opt-marker{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:700;color:var(--text-muted)}
-.opt.correct .opt-marker{border-color:var(--correct);background:var(--correct);color:#fff}
-.opt.wrong .opt-marker{border-color:var(--wrong);background:var(--wrong);color:#fff}
-.opt-text{font-size:14px;color:var(--text-mid);line-height:1.55;padding-top:1px}
-.tf-row{display:flex;gap:10px;margin-bottom:20px}
-.tf-btn{flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:all .15s;background:var(--card);color:var(--text-muted)}
-.tf-btn:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint);color:var(--teal-dark)}
-.tf-btn.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.tf-btn.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.tf-btn.disabled{cursor:default}
-.match-grid{display:grid;gap:8px;margin-bottom:16px}
-.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.match-left{padding:10px 12px;background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--teal-dark);text-align:right}
-.match-arrow{color:var(--text-muted);font-size:14px;text-align:center}
-.match-select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:'Work Sans',sans-serif;background:var(--card);color:var(--text);outline:none;cursor:pointer;width:100%}
-.match-select.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.match-select.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.check-match-btn{padding:9px 20px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;margin-bottom:16px}
-.check-match-btn:hover{background:var(--teal-mid)}
-.check-match-btn:disabled{background:#ccc;cursor:default}
-.feedback-box{display:none;padding:16px 18px;border-radius:var(--radius-sm);margin-bottom:20px;font-size:13px;line-height:1.7}
-.feedback-box.correct{background:var(--correct-pale);border:1px solid var(--correct-border);color:var(--teal-dark)}
-.feedback-box.wrong{background:var(--wrong-pale);border:1px solid var(--wrong-border);color:#7f2e14}
-.feedback-box .fb-verdict{font-weight:700;display:block;margin-bottom:4px}
-.q-nav{display:flex;justify-content:flex-end}
-.next-btn{padding:10px 24px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;display:none}
-.next-btn:hover{background:var(--teal-mid)}
-.results-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;text-align:center;display:none}
-.results-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 24px rgba(176,69,34,.25)}
-.results-pct{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:#fff}
-.results-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
-.results-sub{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px}
-.results-detail{display:flex;gap:16px;justify-content:center;margin-bottom:24px}
-.rd-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center}
-.rd-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--teal)}
-.rd-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.retry-btn{padding:11px 28px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif}
-.pass-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
-.pass-badge.pass{background:var(--correct-pale);color:var(--correct);border:1px solid var(--correct-border)}
-.pass-badge.fail{background:var(--wrong-pale);color:var(--wrong);border:1px solid var(--wrong-border)}
-.pdf-btn{display:inline-flex;align-items:center;gap:7px;background:#0e3b2c;color:#fff;border:none;border-radius:24px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;margin-top:12px}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="quiz-wrap">
-  <div class="quiz-header">
-    <p class="q-section-label">Building city intelligence systems · City Intelligence Mastercourse</p>
-    <h1 class="q-title">Building city intelligence systems</h1>
-    <p class="q-desc">Section 8 named the threats. Section 9 built the defences. This quiz tests whether you can apply the countermeasures to real scenarios — and recognise the difference between a governance architecture and four parallel governance measures. 10 questions.</p>
-  </div>
-  <div class="progress-wrap">
-    <div class="progress-outer"><div class="progress-inner" id="progress-bar"></div></div>
-    <span class="progress-text" id="progress-text">0 / 10</span>
-    <span class="score-display" id="score-display">Score: 0</span>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">City Intelligence Mastercourse · Section 9 · Quiz</div>
+    <h1>Building City Intelligence Systems</h1>
+    <p class="lede">This quiz asks whether you can protect a strategy in advance and keep it learning: the four countermeasures, the four functions of a city intelligence system and the calendar that holds them together. 10 questions, the last one about your own system. Every answer opens an explanation, so a miss teaches as much as a hit.</p>
+    <div class="rolebar">
+      <span>Explain it to me as a…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+        <button type="button" data-role="research" aria-pressed="false">researcher</button>
+      </div>
+    </div>
   </div>
 
-  <div class="q-card active" id="q1">
-    <div class="q-meta"><span class="q-num">Question 1</span><span class="q-type">True / False</span></div>
-    <p class="q-text">"A city intelligence system is a data platform or dashboard that gives decision-makers access to real-time information about their city's performance."</p>
-    <div class="tf-row">
-      <button class="tf-btn" onclick="checkTF('q1',this,'True','False')">True</button>
-      <button class="tf-btn" onclick="checkTF('q1',this,'False','False')">False</button>
-    </div>
-    <div class="feedback-box" id="fb-q1"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q1" onclick="nextQ(1,2)">Next question →</button></div>
-  </div>
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
 
-  <div class="q-card" id="q2">
-    <div class="q-meta"><span class="q-num">Question 2</span><span class="q-type">Match and sort</span></div>
-    <p class="q-text">Match each governance countermeasure to the implementation failure mode it is designed against.</p>
-    <div class="match-grid" id="match-q2">
-      <div class="match-row"><div class="match-left">Shared accountability framework</div><div class="match-arrow">→</div><select class="match-select" id="m2-1"><option value="">— select —</option><option>Mandate fragmentation</option><option>Metric substitution</option><option>Political cycle truncation</option><option>Institutional capture</option></select></div>
-      <div class="match-row"><div class="match-left">Shared outcome metric system</div><div class="match-arrow">→</div><select class="match-select" id="m2-2"><option value="">— select —</option><option>Mandate fragmentation</option><option>Metric substitution</option><option>Political cycle truncation</option><option>Institutional capture</option></select></div>
-      <div class="match-row"><div class="match-left">Transition-proofing protocol</div><div class="match-arrow">→</div><select class="match-select" id="m2-3"><option value="">— select —</option><option>Mandate fragmentation</option><option>Metric substitution</option><option>Political cycle truncation</option><option>Institutional capture</option></select></div>
-      <div class="match-row"><div class="match-left">Structural protection mechanism</div><div class="match-arrow">→</div><select class="match-select" id="m2-4"><option value="">— select —</option><option>Mandate fragmentation</option><option>Metric substitution</option><option>Political cycle truncation</option><option>Institutional capture</option></select></div>
-    </div>
-    <button class="check-match-btn" id="check-q2" onclick="checkMatch4('q2',['Mandate fragmentation','Metric substitution','Political cycle truncation','Institutional capture'])">Check answers</button>
-    <div class="feedback-box" id="fb-q2"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q2" onclick="nextQ(2,3)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q3">
-    <div class="q-meta"><span class="q-num">Question 3</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A shared outcome metric must have three properties to function as a governance countermeasure. Which answer correctly names all three?</p>
-    <div class="options" id="opts-q3">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Quantitative, published, and independently verified</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Jointly produced (no single department can move it alone), structurally visible (in all departmental reporting), and designed at launch (before the strategy begins)</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Agreed by senior leadership, tracked quarterly, and reported to the public</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">CII-aligned, pillar-specific, and independently evaluated</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q3"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q3" onclick="nextQ(3,4)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q4">
-    <div class="q-meta"><span class="q-num">Question 4</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A city has a strong diagnostic function — regular CII-based reports that accurately identify structural gaps. But three years of reports have not produced any strategic change. Which system component is most likely absent?</p>
-    <div class="options" id="opts-q4">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The diagnostic function — the reports are not reaching the right people</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The strategy function — there is no standing capacity to design compounding interventions and hold the thread across departmental boundaries</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The governance function — the countermeasures are not in place</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The learning function — the reports are not feeding back into the next diagnostic cycle</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q4"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q4" onclick="nextQ(4,5)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q5">
-    <div class="q-meta"><span class="q-num">Question 5</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A transition-proofing protocol has three elements. A city has two: a strategy logic document and a cross-administration anchor. The embedded metric is missing. What is the specific risk this creates?</p>
-    <div class="options" id="opts-q5">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The strategy logic document becomes irrelevant without a metric to illustrate progress</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The cross-administration anchor cannot be enforced without a metric to define what is being protected</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The incoming administration will have no way to assess whether the strategy is working — the outcome tracking disappears at the transition because it was never embedded in baseline institutional reporting</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The metric needs to be designed from scratch by the new administration, which introduces a redesign risk</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q5"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q5" onclick="nextQ(5,6)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q6">
-    <div class="q-meta"><span class="q-num">Question 6</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A city has all four governance countermeasures in place. But the learning function is absent — evaluations are produced but never integrated into the next diagnostic cycle. What is the practical consequence for the city intelligence system?</p>
-    <div class="options" id="opts-q6">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The system will fail immediately — the learning function is essential for the other three components to operate</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The system will function but not improve — each cycle starts from the same knowledge base rather than from a richer, more accurate one</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The governance function will break down without the feedback loops the learning function provides</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The diagnostic function will become redundant — without learning, diagnostics produce no new insights over time</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q6"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q6" onclick="nextQ(6,7)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q7">
-    <div class="q-meta"><span class="q-num">Question 7</span><span class="q-type">Multiple response</span></div>
-    <p class="q-text">Which of the following are characteristics of a governance architecture — as distinct from four parallel governance measures?</p>
-    <p class="multi-note">Select all that apply, then click Check.</p>
-    <div class="options" id="opts-q7">
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Each countermeasure strengthens the effectiveness of at least one other countermeasure</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">All four countermeasures were commissioned by the same person</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Removing one countermeasure would weaken the others — the system is structurally interdependent</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">The countermeasures together produce information that improves each of them over time</span></div>
-      <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">All four countermeasures were designed at the same time</span></div>
-    </div>
-    <button class="check-match-btn" id="check-q7" onclick="checkMulti('q7',['Each countermeasure strengthens the effectiveness of at least one other countermeasure','Removing one countermeasure would weaken the others — the system is structurally interdependent','The countermeasures together produce information that improves each of them over time'])">Check answers</button>
-    <div class="feedback-box" id="fb-q7"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q7" onclick="nextQ(7,8)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q8">
-    <div class="q-meta"><span class="q-num">Question 8</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">The structural protection mechanism requires separating the authority to design the structural element from the authority to manage the programmatic element. Why is this the design principle — and not simply requiring the implementing department to protect the structural element themselves?</p>
-    <div class="options" id="opts-q8">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Because implementing departments lack the analytical capability to protect structural elements</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Because the implementing department will, over time, redefine what "structural" means in ways that serve their mandate — and they will not be acting in bad faith when they do</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Because government departments cannot be trusted to self-regulate</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Because the structural element and the programmatic element require different budgets</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q8"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q8" onclick="nextQ(8,9)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q9">
-    <div class="q-meta"><span class="q-num">Question 9</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A city has a strong governance function (all four countermeasures in place) but a weak strategy function — there is no standing capacity to design compounding sequences across departmental boundaries. What is the most accurate description of this system's likely performance?</p>
-    <div class="options" id="opts-q9">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The system will perform well — strong governance is the most important component</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The governance function will protect whatever strategies exist, but those strategies will be parallel interventions rather than compounding sequences — the architecture will be well-governed but not intelligent</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The governance function cannot operate without a strategy function providing it with something to protect</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The system will fail — a missing strategy function makes the governance function redundant</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q9"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q9" onclick="nextQ(9,10)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q10">
-    <div class="q-meta"><span class="q-num">Question 10</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Section 9 ends with the question: "Which component is weakest in your city — and what is the first structural move that would begin to build it?" Why is this question the bridge between the course and Monday morning?</p>
-    <div class="options" id="opts-q10">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Because it gives the learner a specific task to complete before returning to work</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Because it summarises all nine sections into a single diagnostic question</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Because it converts the course's full analytical arc — from diagnosing failure to building governance architecture — into a specific, structural, actionable first move in the learner's actual city or organisation</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Because it tests whether the learner has retained the four system components</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q10"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q10" onclick="showResults()">See my results →</button></div>
-  </div>
-
-  <div class="results-card" id="results">
-    <div class="results-circle"><span class="results-pct" id="res-pct">—</span></div>
-    <span class="pass-badge" id="pass-badge">—</span>
-    <h2 class="results-title" id="res-title">—</h2>
-    <p class="results-sub" id="res-sub">—</p>
-    <div class="results-detail">
-      <div class="rd-box"><div class="rd-num" id="res-correct">—</div><div class="rd-label">Correct</div></div>
-      <div class="rd-box"><div class="rd-num">10</div><div class="rd-label">Questions</div></div>
-      <div class="rd-box"><div class="rd-num" id="res-score">—</div><div class="rd-label">Points</div></div>
-    </div>
-    <button class="retry-btn" onclick="retryQuiz()">Retake quiz</button>
-    <div style="margin-top:12px">
-      <button class="pdf-btn" onclick="window.print()">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
-        Save results as PDF
-      </button>
-    </div>
-  </div>
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. City A is a real profile from the City Intelligence Index, version 1, shown without its name as on fatimebarbara.vision. Type averages come from the same source. Procurement figures are signals worth watching, never proof of wrongdoing.</p>
 </div>
 
 <script>
-var TOTAL=10;
-var state={answered:0,correct:0,points:0};
-var mcCorrect={'q3':'B','q4':'B','q5':'C','q6':'B','q8':'B','q9':'B','q10':'C'};
-var feedbacks={
-  'q1':'The correct answer is False. A city intelligence system is an institutional architecture — the connected set of capacities through which a city consistently converts what it knows into what it does, and learns from what it does. It has four components: a diagnostic function, a strategy function, a governance function, and a learning function. A data platform or dashboard is at most a tool that might support the diagnostic function — it is not the system itself.',
-  'q2':'The correct matching is: Shared accountability framework → Mandate fragmentation; Shared outcome metric system → Metric substitution; Transition-proofing protocol → Political cycle truncation; Structural protection mechanism → Institutional capture. Each countermeasure is specifically designed as a structural response to one failure mode — addressing the institutional mechanism that produces it rather than the symptom it creates.',
-  'q3':'The correct answer names all three properties: jointly produced, structurally visible, and designed at launch. A metric that any single department can move alone is a departmental output metric in disguise. A metric that only appears in the strategy owner\'s dashboard is invisible to the departments it needs to change. A metric designed after two years as an evaluation exercise does not shape the behaviour it was meant to measure — it only records the failure that has already occurred.',
-  'q4':'The correct answer is the strategy function. The diagnostic function is clearly working — the reports are accurate and regular. The problem is not communication: reports are reaching senior officials. The problem is structural: there is no standing capacity to convert diagnostic insight into compounding strategy design and hold that strategy across departmental boundaries. A city with an excellent diagnostic function and no strategy function produces excellent reports that don\'t change anything — which is precisely what this scenario describes.',
-  'q5':'The correct answer is that the incoming administration will have no way to assess whether the strategy is working because outcome tracking disappears at the transition. The embedded metric is what anchors the shared outcome to baseline institutional reporting. Without it, tracking of the compounding outcome depends on the continuing attention of the people who designed the strategy. When they leave, the metric tracking stops — and the incoming administration has no data on which to base a continuation decision.',
-  'q6':'The correct answer is that the system will function but not improve. The governance function protects what exists. The strategy function designs new sequences. The diagnostic function identifies new gaps. But without the learning function, each cycle begins from the same knowledge base — the same structural assumptions, the same diagnostic blind spots, the same strategic starting points. The system is stable but not self-improving. Over time, this means the system becomes increasingly misaligned with the city\'s evolving structural reality.',
-  'q7':'The three correct answers describe structural interdependence and systemic feedback — the defining properties of an architecture as distinct from a set of parallel measures. Shared commissioning and simultaneous design are operational features that may or may not be present in a genuine architecture. An architecture\'s defining property is not how it was created but how it functions: each element strengthening the others, the whole being structurally dependent on each part.',
-  'q8':'The correct answer is that the implementing department will redefine what "structural" means in ways that serve their mandate — and will not be acting in bad faith when they do. This is the central argument about institutional capture: it is a structural, not a motivational, problem. A department with genuine commitment to the strategy will still gradually optimise for its own mandate, deprioritise what is hard to measure, and amplify what is visible. The structural protection mechanism responds to this structural inevitability by separating the definition authority from the management authority.',
-  'q9':'The correct answer is that the governance function will protect whatever strategies exist, but those strategies will be parallel interventions rather than compounding sequences — the architecture will be well-governed but not intelligent. This is a precise description of a real pattern. Many well-governed cities have excellent accountability frameworks and rigorous reporting systems that protect parallel programmes very effectively. But without the strategy function, those programmes never compound. Good governance of the wrong thing produces institutional competence without systemic intelligence.',
-  'q10':'The correct answer is that the question converts the course\'s full analytical arc into a specific, structural, actionable first move in the learner\'s actual city or organisation. It is not a summary question. It is not a retention test. It is the moment the course crosses from analytical framework to applied practice. The entire sequence — from failure modes to governance architecture — has been building toward a learner who can now look at their own institutional context and name, precisely, the structural move that would begin to change it.'
-};
+const KEY='cim_s8_quiz',ROLEKEY='cim_role';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function showFeedback(qId,isCorrect,p){
-  var el=document.getElementById('fb-'+qId);
-  el.style.display='block';
-  el.className='feedback-box '+(isCorrect?'correct':'wrong');
-  el.innerHTML='<span class="fb-verdict">'+(isCorrect?'✓ Correct':'✗ Not quite')+'</span>'+feedbacks[qId];
-  document.getElementById('next-'+qId).style.display='block';
-  state.answered++;
-  if(isCorrect){state.correct++;state.points+=(p||1);}
-  var pct=Math.round((state.answered/TOTAL)*100);
-  document.getElementById('progress-bar').style.width=pct+'%';
-  document.getElementById('progress-text').textContent=state.answered+' / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: '+state.correct;
+const PARTS={A:'Part A · Read the instrument',B:'Part B · Apply it',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={A3:()=>`<figure class="vis"><svg viewBox="0 0 560 120" role="img" aria-label="Four functions in a cycle: Diagnose, Decide, Govern, Learn; Learn is greyed out"><text x="20" y="18" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#0e3b2c">A CITY INTELLIGENCE SYSTEM · FOUR FUNCTIONS</text><rect x="20" y="36" width="115" height="46" rx="8" fill="#185FA5" /><text x="77" y="64" text-anchor="middle" font-family="Work Sans,Arial" font-size="13" font-weight="600" fill="#fff">Diagnose</text><text x="138" y="64" text-anchor="middle" font-size="16" fill="#9a3a1a">→</text><rect x="155" y="36" width="115" height="46" rx="8" fill="#3B6D11" /><text x="212" y="64" text-anchor="middle" font-family="Work Sans,Arial" font-size="13" font-weight="600" fill="#fff">Decide</text><text x="273" y="64" text-anchor="middle" font-size="16" fill="#9a3a1a">→</text><rect x="290" y="36" width="115" height="46" rx="8" fill="#534AB7" /><text x="347" y="64" text-anchor="middle" font-family="Work Sans,Arial" font-size="13" font-weight="600" fill="#fff">Govern</text><text x="408" y="64" text-anchor="middle" font-size="16" fill="#9a3a1a">→</text><rect x="425" y="36" width="115" height="46" rx="8" fill="#BA7517" opacity=".25" stroke="#9a3a1a" stroke-dasharray="4 3"/><text x="482" y="64" text-anchor="middle" font-family="Work Sans,Arial" font-size="13" font-weight="600" fill="#9a3a1a">Learn</text><text x="20" y="108" font-family="Work Sans,Arial" font-size="11.5" fill="#5a6860">The cycle closes only when what is learned reaches the next diagnosis and the next budget.</text></svg></figure>`};
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',
+ stem:'A city has found four ways its strategy could fail.',
+ q:'True or false: the safest course is to put all four countermeasures in place at once.',answer:false,
+ fb:'<p><b>False.</b> A countermeasure works when it matches the failure most likely in your institution. Four at once can become a list of their own, each with a weak owner and no budget.</p><p>Write the one for the most likely failure into the decision that approves the strategy, and let the others wait their turn.</p>',
+ keep:'Match the countermeasure to the failure most likely where you work.',
+ roles:{policy:'Ask which failure is most likely here, then protect against that one first.',research:'Record which countermeasure was chosen and why, so its effect can be tested.'}},
+
+{id:'A2',part:'A',type:'match',kind:'Match and sort',
+ stem:'Each failure mode from the previous section has an answer.',
+ q:'Match each failure to its countermeasure.',
+ rows:[{t:'A split mandate',a:[0]},{t:'A swapped measure',a:[1]},{t:'A cut-short cycle',a:[2]},{t:'Capture',a:[3]}],
+ choices:['Shared ownership: one budget line two departments sign, one person named for each hand-over.','A pair of measures: next to every counted figure, one that residents feel.','Transition-proofing: budget lines that run for years, agreement across parties, a fast signal public within the mandate.','Structural protection: open calls, the single-bid share published, an independent review at each hand-over.'],
+ fb:'<p><b>Shared ownership answers a split mandate. A pair of measures answers a swapped measure. Transition-proofing answers a cut-short cycle. Structural protection answers capture.</b></p><p>None of them needs a new department. Each changes a decision, a report, a budget line or a rule.</p>',
+ keep:'Every failure mode has an answer, and none of them needs a new department.',
+ roles:{policy:'Write the countermeasure in the wording you would want in the approving decision.',research:'Treat each countermeasure as a condition you can observe at the start.'}},
+
+{id:'A3',part:'A',type:'mc',kind:'Multiple choice',vis:'A3',
+ stem:'A city publishes a careful diagnostic report every year and approves a new strategy every four. Programmes are judged on their own targets. Nobody writes down what did not work, and the budget is set before anyone reads the signals.',
+ q:'Which function of a city intelligence system is missing?',
+ opts:['Diagnose','Decide','Govern','Learn'],answer:3,
+ fb:'<p><b>Learn.</b> Signals are not read on a date, what did not work is never written down, and nothing reaches the budget. It is the function most often missing, because no one is paid to say what failed.</p><p>The city does diagnose and decide. Governance is weak too, and the clearest gap is the loop back into the next budget.</p>',
+ keep:'Learning is the function most often missing.',
+ roles:{policy:'Name one person to write a short learning report before every budget.',research:'Check for a learning function before you evaluate any one strategy.'}},
+
+{id:'B1',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'City A’s first step brings social, health and housing services together around one shared list.',
+ q:'Which pair of measures protects it best against a swapped measure?',
+ opts:['Residents contacted, and leaflets distributed.','Residents on the list seen by more than one service, and the share who say they have someone to turn to.','The Healthy Society score, and the overall index score.','Budget spent, and staff hired.'],answer:1,
+ fb:'<p><b>Residents seen by more than one service, and the share who say they have someone to turn to.</b> One is easy to count and moves fast. The other is what residents feel. If the first rises and the second stays flat, the step is unfinished.</p><p>Contacts and leaflets are two counts. The index scores are slow and arrive years later. Budget and staff measure effort.</p>',
+ keep:'One figure that is easy to count, one that residents feel.',
+ roles:{policy:'Ask for both figures, side by side, in every progress report.',research:'Check that the felt measure can move within a year, or it cannot act as a fast signal.'}},
+
+{id:'B2',part:'B',type:'multi',kind:'Multiple response',
+ stem:'A city wants its sequence to survive the election in year two.',
+ q:'Which of these are part of transition-proofing? Choose every one that applies.',
+ opts:['A budget line that runs for several years.','Agreement on the sequence with the main opposition party before the election.','A fast signal reported in public within the mandate.','A launch event a month before the election.'],answer:[0,1,2],
+ fb:'<p><b>A budget line that runs for years, agreement across parties and a fast signal reported within the mandate.</b> Together they mean a new council inherits a result along with a plan.</p><p>A launch event is visible. It leaves the next council with nothing to continue.</p>',
+ keep:'A new council should inherit a result, along with a plan.',
+ roles:{policy:'Agree the sequence across parties before the campaign starts.',research:'Record whether sequences survive elections, and what was in place when they did.'}},
+
+{id:'B3',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'The City Intelligence Index includes some measures of how public money is spent by local and regional authorities.',
+ q:'Which one could a city watch to spot capture early?',
+ opts:['The share of public contracts that received a single bid.','The share of residents who use the internet every day.','Life expectancy.','Average broadband download speed.'],answer:0,
+ fb:'<p><b>The share of public contracts that received a single bid.</b> It rose in several types of city between 2020 and 2024, alongside contracts awarded with no call for competition. A city can track the same figure for the contracts in its own strategy.</p><p>The other three are useful measures of access and health. They say nothing about who wins the contracts.</p>',
+ keep:'Publish the number of bids every year. It is the cheapest protection a strategy has.',
+ roles:{policy:'Ask for the single-bid share of your strategy’s contracts to be published every year.',research:'Use the single-bid share as a signal, never as proof of wrongdoing.'}},
+
+{id:'B4',part:'B',type:'slider',kind:'Estimate',min:0,max:6,start:3,unit:'',tol:0,
+ stem:'The index groups Europe’s cities into six types. Between 2020 and 2024, Integrator barely moved in any of them.',
+ q:'Go with your instinct: in how many of the six types did it fall?',answer:2,
+ fb:'<p><b>Two: lower-income regional centres (−1.1) and dense, prosperous metro regions (−0.7).</b> In the other four it rose by less than one point.</p><p>A system that only diagnoses would report this every year. A system that learns would ask why, and change how the next strategy is governed.</p>',
+ keep:'Institutions stood still everywhere. A system has to make them move.',
+ roles:{policy:'Read your own city’s Integrator indicators every year, with the procurement figures first.',research:'Study what the cities that did move on Integrator did differently.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'The council approves your strategy next week. You may add one line to the decision.',
+ q:'Which line protects the strategy most?',
+ opts:['A promise to review governance next year.','The countermeasure for the most likely failure, with its owner, its date and its public signal.','All four countermeasures, in general terms.','A list of the departments involved.'],answer:1,
+ fb:'<p><b>The countermeasure for the most likely failure, with its owner, its date and its public signal.</b> A line that can be quoted and checked is hard to drop.</p><p>A promise to review comes too late. Four general countermeasures have no owner. A list of departments describes the split mandate without answering it.</p>',
+ keep:'A countermeasure added later is easier to drop.',
+ roles:{policy:'Draft that line now, in the wording the decision will use.',research:'Record the approved wording as the baseline for your evaluation.'}},
+
+{id:'C2',part:'C',type:'mc',kind:'Judgement',
+ stem:'In October, the learning report says step 1 reached more residents and did not change whether they have someone to turn to. The budget is set in November.',
+ q:'What is the most useful response?',
+ opts:['Keep the budget as planned: one year is too early to judge.','Bring the finding to the budget, with what changes in step 2, and keep the slow outcome on the calendar.','Stop the whole sequence.','Hold the report back until the results improve.'],answer:1,
+ fb:'<p><b>Bring the finding to the budget, with what changes in step 2, and keep the slow outcome on the calendar.</b> That is the learning function at work: a signal read on time, a change decided, the long test still ahead.</p><p>Ignoring it wastes the signal. Stopping everything over-reacts to one year. Holding the report back is how learning functions die.</p>',
+ keep:'A learning report is only useful if it reaches the budget.',
+ roles:{policy:'Set the learning report’s date by working back from the budget.',research:'Time your findings to arrive before the decision they could inform.'}},
+
+{id:'C3',part:'C',type:'open',kind:'Your system',
+ stem:'Now your own system.',
+ q:'Write three sentences: the countermeasure you will write in first, the function your institution is missing and who will own it, and the four dates in your calendar.',
+ keep:'A city intelligence system is a cycle with an owner and a calendar.'}
+];
+
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
 }
 
-function checkTF(qId,btn,chosen,c){
-  document.getElementById(qId).querySelectorAll('.tf-btn').forEach(function(b){b.classList.add('disabled')});
-  btn.classList.add(chosen===c?'correct':'wrong');
-  showFeedback(qId,chosen===c,1);
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
 }
-
-function checkMC(qId,opt,chosen){
-  var c=mcCorrect[qId];
-  document.getElementById('opts-'+qId).querySelectorAll('.opt').forEach(function(o,i){
-    o.classList.add('disabled');o.onclick=null;
-    if(String.fromCharCode(65+i)===c) o.classList.add('correct');
-  });
-  if(chosen!==c) opt.classList.add('wrong');
-  var p=(qId==='q4'||qId==='q8'||qId==='q9'||qId==='q10')?2:1;
-  showFeedback(qId,chosen===c,p);
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all ten lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
 }
-
-function toggleMulti(opt){
-  if(opt.classList.contains('disabled')) return;
-  opt.classList.toggle('selected');
-  opt.querySelector('.opt-marker').textContent=opt.classList.contains('selected')?'✓':'□';
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(q.roles[role])}</div></div>`;
 }
-
-function checkMulti(qId,correctList){
-  var opts=document.getElementById('opts-'+qId).querySelectorAll('.multi-opt');
-  var selected=[];
-  opts.forEach(function(o){if(o.classList.contains('selected'))selected.push(o.querySelector('.opt-text').textContent.trim())});
-  opts.forEach(function(o){
-    o.classList.add('disabled');o.onclick=null;
-    var txt=o.querySelector('.opt-text').textContent.trim();
-    if(correctList.includes(txt)) o.classList.add('correct');
-    else if(o.classList.contains('selected')) o.classList.add('wrong');
-  });
-  document.getElementById('check-'+qId).disabled=true;
-  var ok=correctList.every(function(c){return selected.includes(c)})&&selected.length===correctList.length;
-  showFeedback(qId,ok,2);
-}
-
-function checkMatch4(qId,correctAnswers){
-  var allCorrect=true;
-  for(var i=1;i<=4;i++){
-    var s=document.getElementById('m'+qId.slice(-1)+'-'+i);
-    s.disabled=true;
-    if(s.value===correctAnswers[i-1]) s.classList.add('correct');
-    else{s.classList.add('wrong');allCorrect=false;}
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
   }
-  document.getElementById('check-'+qId).disabled=true;
-  showFeedback(qId,allCorrect,2);
-}
-
-function nextQ(c,n){
-  document.getElementById('q'+c).classList.remove('active');
-  document.getElementById('q'+n).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showResults(){
-  document.getElementById('q10').classList.remove('active');
-  document.getElementById('results').style.display='block';
-  var pct=Math.round((state.correct/TOTAL)*100);
-  var pass=pct>=70;
-  document.getElementById('res-pct').textContent=pct+'%';
-  document.getElementById('pass-badge').textContent=pass?'PASSED':'KEEP GOING';
-  document.getElementById('pass-badge').className='pass-badge '+(pass?'pass':'fail');
-  document.getElementById('res-title').textContent=pass?'Well done.':'Keep working at it.';
-  document.getElementById('res-sub').textContent=pass?'You can apply the four countermeasures to real scenarios and you understand what makes them a governance architecture rather than four parallel measures. Sections 10 and 11 ask a different kind of question — about ethics, power, and what this work requires of the person doing it.':'Review the countermeasure designer and the system audit. The four countermeasures and the four system components are the core frameworks. Focus on the questions where you hesitated — they are the ones that point to the distinction between parallel measures and a genuine architecture.';
-  document.getElementById('res-correct').textContent=state.correct;
-  document.getElementById('res-score').textContent=state.points;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function retryQuiz(){
-  state={answered:0,correct:0,points:0};
-  document.getElementById('progress-bar').style.width='0%';
-  document.getElementById('progress-text').textContent='0 / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: 0';
-  document.getElementById('results').style.display='none';
-  document.querySelectorAll('.q-card').forEach(function(c){c.classList.remove('active')});
-  document.getElementById('q1').classList.add('active');
-  document.querySelectorAll('.feedback-box').forEach(function(f){f.style.display='none'});
-  document.querySelectorAll('.next-btn').forEach(function(b){b.style.display='none'});
-  document.querySelectorAll('.opt').forEach(function(o){o.className='opt'});
-  document.querySelectorAll('.tf-btn').forEach(function(b){b.className='tf-btn'});
-  document.querySelectorAll('.check-match-btn').forEach(function(b){b.disabled=false});
-  document.querySelectorAll('.match-select').forEach(function(s){s.value='';s.className='match-select';s.disabled=false});
-  document.querySelectorAll('.multi-opt').forEach(function(o){
-    o.classList.remove('selected','correct','wrong','disabled');
-    o.querySelector('.opt-marker').textContent='□';
-    o.onclick=function(){toggleMulti(this)};
-  });
-  bindAll();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function bindAll(){
-  for(var qId in mcCorrect){
-    (function(id){
-      document.getElementById('opts-'+id).querySelectorAll('.opt').forEach(function(o,i){
-        o.onclick=function(){checkMC(id,this,String.fromCharCode(65+i))};
-      });
-    })(qId);
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
   }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const prev=(()=>{try{const m=JSON.parse(localStorage.getItem('cim_s8_bm2')||'null');if(!m||!m.a)return'';const F=['Diagnose','Decide','Govern','Learn'];let b=-1,bi=null;m.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const s=v.reduce((a,x)=>a+x,0)/(v.length*2);if(s>b){b=s;bi=i}}});return b>0?'The function to build first: '+F[bi]:''}catch(e){return''}})();
+    h+=`${prev?`<div class="ctx small"><b>From your System Audit:</b> ${esc(prev)}</div>`:''}
+    <p class="hint">Three short sentences are enough: the countermeasure you write in first, the missing function and its owner, and your four dates.</p>
+    <textarea id="open" placeholder="The countermeasure I will write in first is… The missing function is…, owned by… My four dates are…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Example, City A:</b> The countermeasure written into the approving decision is a pair of measures: residents seen by more than one service, next to the share who say they have someone to turn to.</p><p>The missing function is learning. The steering group will own it, with a two-page report every October.</p><p style="margin:0"><b>Four dates:</b> the diagnosis refreshed in January, the next step approved in March, signals read every quarter, the learning report in October before the November budget.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['My countermeasure answers the failure most likely where I work.','The missing function has a named owner, beyond a unit on an organigram.','My learning date comes before the budget it should change.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Take this cycle into the next section, where you ask whose lives the system sees, and whose it leaves out.':'Use these three sentences to describe the system around the strategy you evaluate next.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
 }
-bindAll();
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=7?'You can protect a strategy and keep it learning. The real test is a date in next year’s calendar with a name beside it.':straight>=5?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';  return `<div class="eyebrow">Section 9 · What you take away</div>
+  <h2>Which function is missing where I work, and who will own it?</h2>
+  <p class="printonly small muted">City Intelligence Mastercourse · Section 9 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#efe8da"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">My system: the countermeasure, the missing function and the calendar</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='policy'?'On Monday morning':'In your next study'}:</strong> ${role==='policy'?'put the four functions in your institution’s calendar, each with a name beside it.':'check whether the city you study has all four functions before you evaluate any one strategy.'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
+}
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
+}
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
+}
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

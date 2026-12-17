@@ -1,390 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 8 · Implementation Threat Mapper</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 8 · Failure Mode Mapper · City Intelligence Mastercourse</title>
 <style>
- :root{
- --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
- --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
- --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
- --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
- --warn:#9a3a1a;--warn-pale:#fbefe9;--warn-border:#efc9b8;
- --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
- --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
- --radius:10px;--radius-sm:6px;
- }
- *{box-sizing:border-box;margin:0;padding:0}
- body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
- .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
- .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
- .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
- .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
- .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
- .divider{border:none;border-top:1px solid var(--border-light);margin:28px 0}
- .sec-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
- .sec-head::after{content:'';flex:1;height:1px;background:var(--border-light)}
- textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;min-height:60px;outline:none;transition:border-color .15s}
- textarea:focus,input[type=text]:focus{border-color:var(--teal-light)}
- textarea::placeholder,input::placeholder{color:#b0b0b0}
- .field-label{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px;display:block}
- .field-sub{font-size:12px;color:var(--text-muted);margin-bottom:6px;line-height:1.55}
 
- /* Context */
- .ctx-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:24px}
- .ctx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- .ctx-field{display:flex;flex-direction:column;gap:4px}
-
- /* Threat cards */
- .threat-card{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
- .tc-header{padding:16px 20px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:background .15s}
- .tc-header:hover{background:var(--bg-soft)}
- .tc-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:12px;white-space:nowrap;margin-top:2px;flex-shrink:0}
- .fm1 .tc-badge{background:var(--blue-pale);color:var(--blue)}
- .fm2 .tc-badge{background:var(--purple-pale);color:var(--purple)}
- .fm3 .tc-badge{background:var(--amber-pale);color:var(--amber)}
- .fm4 .tc-badge{background:var(--coral-pale);color:var(--coral)}
- .tc-title-wrap{flex:1}
- .tc-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
- .tc-tagline{font-size:13px;color:var(--text-muted);line-height:1.5}
- .tc-toggle{font-size:18px;color:var(--text-muted);transition:transform .2s;margin-top:2px}
- .tc-body{display:none;padding:0 20px 20px}
- .tc-body.open{display:block}
-
- /* Signals */
- .signals-box{background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px}
- .sb-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
- .signal-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;color:var(--text-mid);line-height:1.5}
- .signal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
- .fm1 .signal-dot{background:var(--blue)}
- .fm2 .signal-dot{background:var(--purple)}
- .fm3 .signal-dot{background:var(--amber)}
- .fm4 .signal-dot{background:var(--coral)}
-
- /* Severity */
- .severity-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
- .sev-label{font-size:12px;font-weight:600;color:var(--text-mid);white-space:nowrap}
- .sev-btns{display:flex;gap:6px}
- .sev-btn{border:1px solid var(--border);border-radius:14px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg-soft);color:var(--text-muted);transition:all .15s;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}
- .sev-btn:hover{background:var(--bg)}
- .sev-btn.low.active{background:var(--green-pale);border-color:#97C459;color:var(--green)}
- .sev-btn.med.active{background:var(--amber-pale);border-color:#E8C06A;color:var(--amber)}
- .sev-btn.high.active{background:var(--warn-pale);border-color:var(--warn-border);color:var(--warn)}
-
- /* Threat summary */
- .threat-summary{background:var(--warn-pale);border:1px solid var(--warn-border);border-radius:var(--radius);padding:20px;margin-top:24px;display:none}
- .ts-title{font-size:14px;font-weight:700;color:var(--warn);margin-bottom:12px;display:flex;align-items:center;gap:8px}
- .ts-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--warn-border)}
- .ts-row:last-child{border-bottom:none}
- .ts-name{font-size:13px;font-weight:600;color:var(--text);flex:1}
- .ts-sev{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
- .ts-sev.low{background:var(--green-pale);color:var(--green)}
- .ts-sev.med{background:var(--amber-pale);color:var(--amber)}
- .ts-sev.high{background:var(--warn-pale);color:var(--warn);border:1px solid var(--warn-border)}
- .ts-primary{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px;font-size:13px;color:var(--text-mid);line-height:1.65}
-
- /* Progress */
- .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
- .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
- .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
- .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
- .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
-
- @media(max-width:560px){.ctx-row{grid-template-columns:1fr}}
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Failure mode mapper ==== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;box-shadow:0 3px 0 #e2d9c5}
+.mode b{display:block;font:500 19px/1.2 var(--serif);color:var(--teal-dark)}
+.mode span{font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--copper);box-shadow:0 3px 0 var(--copper);background:#fdf7f2}
+.mode:focus-visible{outline:3px solid var(--p5)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:8px 12px;cursor:pointer;color:var(--teal-dark)}
+.pick[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.pick:disabled{cursor:default}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+table.w{width:100%;border-collapse:collapse;font-size:14.5px}
+table.w th,table.w td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:middle}
+table.w th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.w td.p{font-weight:600;white-space:nowrap}
+table.w td.p small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.tri{display:flex;gap:3px}
+.tri button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 12px var(--sans);padding:5px 8px;cursor:pointer;color:var(--teal-dark)}
+.tri button[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.tri button:disabled{cursor:default}
+tr.start td{background:#fdf7f2}
+tr.carry td{background:#f1f5fb}
+input.sn{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font:14.5px var(--sans);margin:4px 0}
+.stepnames{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.stepnames div{background:var(--teal-faint);border-radius:4px;padding:10px 12px;font-size:14px}.stepnames b{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.warn{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:14px 0 0;font-size:15px}.warn b.h{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+.qs3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.qs3 div{background:var(--teal-faint);border-radius:4px;padding:10px 12px;font-size:14px}
+.qs3 b{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:2px}
+.auto{background:var(--teal-faint);border-radius:4px;padding:12px 14px;font-size:15px;margin:10px 0 0}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result>div{border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff}
+.result>div.s{border-color:var(--copper);box-shadow:0 3px 0 var(--copper)}
+.result small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.result b{display:block;font:500 22px/1.25 var(--serif);color:var(--teal-dark);margin:2px 0 4px}
+.result p{margin:0;font-size:14.5px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:78px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:860px){table.w thead{display:none}table.w,table.w tbody,table.w tr,table.w td{display:block;width:100%}table.w tr{border-bottom:1px solid var(--line);padding:8px 0}table.w td{border:0;padding:4px 6px}table.w td.p small{display:inline;margin-left:8px}table.w td[data-l]{display:flex;align-items:center;gap:10px}table.w td[data-l]::before{content:attr(data-l);flex:0 0 70px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}table.w td[colspan]{padding-top:2px}}
+@media (max-width:680px){.modes,.qs3,.result,.stepnames{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
- <div class="bm-label">Why strategies fail in practice · Implementation threat mapper</div>
- <h1 class="bm-title">Which failure mode will break your strategy?</h1>
- <p class="bm-sub">Map your compounding sequence against the four implementation failure modes. For each one: read the structural signals, assess severity in your specific context, and identify your primary threat. Output: a named priority for Section 8's governance design.</p>
- <div class="intro-note">This tool is designed to be used with the strategy you built in Section 7. Bring your three-step sequence and the institutional context it will enter. The failure modes are not abstract risks — each one has a recognisable institutional signature. Your job is to name which one you are most likely to see.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 8 · Bonus Material 1</div>
+  <h1>Failure Mode Mapper<span class="pq">Where is your sequence most likely to stall?</span></h1>
+  <p class="lede">Place the three steps of a sequence against the four ordinary ways a strategy breaks inside an institution. Rate how exposed each step is. The mapper shows the most exposed step, the failure most likely overall and the warning sign to watch first. Walk through City A, then your own sequence.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge">From video 7_1: a strategy is only as strong as the institution that carries it.</div>
 
- <div class="progress-row">
- <span class="progress-label">Mapping progress</span>
- <div class="progress-outer"><div class="progress-inner" id="pbar" style="width:0%"></div></div>
- <span class="progress-pct" id="pct">0%</span>
- </div>
+  <section class="card">
+    <h2>Whose sequence?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="ex"><b>City A, worked example</b><span>The three steps from the previous section, in their first year. Ratings filled in and explained.</span></button>
+      <button type="button" class="mode" data-m="own"><b>My sequence</b><span>Your three steps. If you used the Sequence Builder, they are brought in.</span></button>
+    </div>
+    <div class="stepnames" id="steps"></div>
+  </section>
 
- <p class="sec-head">Your strategy context</p>
- <div class="ctx-box">
- <div class="ctx-row">
- <div class="ctx-field">
- <label class="field-label">City / system</label>
- <input type="text" id="f-city" placeholder="Name of city or policy area..." oninput="updateProgress()">
- </div>
- <div class="ctx-field">
- <label class="field-label">How many departments does your sequence cross?</label>
- <input type="text" id="f-depts" placeholder="e.g. Housing, Transport, Health, Education..." oninput="updateProgress()">
- </div>
- </div>
- <div style="margin-top:12px">
- <label class="field-label">Your sequence in one sentence</label>
- <textarea id="f-seq" placeholder="Step 1 addresses [pillar] → unlocks → Step 2 addresses [pillar] → unlocks → Step 3 produces [compounding outcome]..." oninput="updateProgress()" style="min-height:52px"></textarea>
- </div>
- </div>
+  <section class="card">
+    <h2>1 · The four failure modes</h2>
+    <div class="qs3" style="grid-template-columns:repeat(2,1fr)" id="defs"></div>
+  </section>
 
- <p class="sec-head">Map each failure mode against your context</p>
+  <section class="card">
+    <h2>2 · Rate each step’s exposure</h2>
+    <p class="small muted" style="margin:0">How likely is this failure to hit this step, given how your institution works today? Be strict.</p>
+    <table class="w" style="margin-top:14px"><thead><tr><th>Failure mode</th><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="rl" id="rownote"></div>
+  </section>
 
- <!-- FM1 Mandate fragmentation -->
- <div class="threat-card fm1" id="fm1">
- <div class="tc-header" onclick="toggleCard('fm1')">
- <span class="tc-badge">Failure mode 01</span>
- <div class="tc-title-wrap">
- <p class="tc-name">Mandate fragmentation</p>
- <p class="tc-tagline">No one owns the connection between steps — accountability stops at each departmental border</p>
- </div>
- <span class="tc-toggle" id="tog-fm1">▾</span>
- </div>
- <div class="tc-body" id="body-fm1">
- <div class="signals-box">
- <p class="sb-title">Institutional signals this failure mode is present</p>
- <div class="signal-item"><div class="signal-dot"></div><span>Your sequence crosses departments that have no formal shared accountability mechanism — no joint reporting line, no shared budget, no cross-mandate performance review</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>When you describe the sequence to each department head, each one engages with their step — but no one asks about the connection to the next step</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>The strategy document exists, but no person has been assigned responsibility for the sequence as a whole — only for individual interventions</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>Departments celebrate outputs independently — Step 1 is called a success before Step 2 has even been designed</span></div>
- </div>
- <div class="severity-row">
- <span class="sev-label">Severity in your context:</span>
- <div class="sev-btns">
- <button class="sev-btn low" onclick="setSeverity('fm1','low',this)">Low</button>
- <button class="sev-btn med" onclick="setSeverity('fm1','med',this)">Medium</button>
- <button class="sev-btn high" onclick="setSeverity('fm1','high',this)">High</button>
- </div>
- </div>
- <label class="field-label">How does this failure mode manifest in your specific context?</label>
- <p class="field-sub">Which departments are most likely to fragment — and why? What is the institutional reason the connection between steps would break?</p>
- <textarea id="f-fm1" placeholder="In my context, mandate fragmentation is most likely to appear at the transition between [step] and [step], because [institutional reason]. The departments involved are [names], and their accountability structures are [separated by / connected through]..." oninput="updateProgress()"></textarea>
- </div>
- </div>
+  <section class="card">
+    <h2>3 · Where it is most likely to stall</h2>
+    <div class="result" id="result"></div>
+    <div class="warn" id="warn"></div>
+    <div class="rl" id="resnote"></div>
+  </section>
 
- <!-- FM2 Metric substitution -->
- <div class="threat-card fm2" id="fm2">
- <div class="tc-header" onclick="toggleCard('fm2')">
- <span class="tc-badge">Failure mode 02</span>
- <div class="tc-title-wrap">
- <p class="tc-name">Metric substitution</p>
- <p class="tc-tagline">Departments optimise for their own output metrics rather than the shared outcome — success on paper, failure in practice</p>
- </div>
- <span class="tc-toggle" id="tog-fm2">▾</span>
- </div>
- <div class="tc-body" id="body-fm2">
- <div class="signals-box">
- <p class="sb-title">Institutional signals this failure mode is present</p>
- <div class="signal-item"><div class="signal-dot"></div><span>Each department in your sequence has its own performance framework with metrics that predate your strategy — and those metrics will be used to evaluate the departments regardless of your strategy's logic</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>There is no shared outcome metric that all departments in the sequence are measured against — each reports separately on different data</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>When you ask "how will we know the sequence is working?", the answers from different departments describe different outcomes that may be individually achievable without the strategy succeeding</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>Previous cross-departmental programmes in your context were reported as successful while their structural objectives were not met — the outputs looked fine but nothing structurally changed</span></div>
- </div>
- <div class="severity-row">
- <span class="sev-label">Severity in your context:</span>
- <div class="sev-btns">
- <button class="sev-btn low" onclick="setSeverity('fm2','low',this)">Low</button>
- <button class="sev-btn med" onclick="setSeverity('fm2','med',this)">Medium</button>
- <button class="sev-btn high" onclick="setSeverity('fm2','high',this)">High</button>
- </div>
- </div>
- <label class="field-label">How does this failure mode manifest in your specific context?</label>
- <p class="field-sub">What are the existing output metrics that are most likely to substitute for the shared outcome? What would "success" look like on paper if the sequence is actually failing?</p>
- <textarea id="f-fm2" placeholder="In my context, metric substitution is most likely to appear as [departments reporting success on their own metrics while the shared outcome is not being achieved]. The existing metrics that would substitute are [metrics]. The shared outcome metric that would reveal the substitution is [outcome]..." oninput="updateProgress()"></textarea>
- </div>
- </div>
+  <section class="card">
+    <h2>Your failure map</h2>
+    <p class="small muted">Take it into the Early Warning Audit, where you test your institution statement by statement.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my map</button></div>
+  </section>
 
- <!-- FM3 Political cycle truncation -->
- <div class="threat-card fm3" id="fm3">
- <div class="tc-header" onclick="toggleCard('fm3')">
- <span class="tc-badge">Failure mode 03</span>
- <div class="tc-title-wrap">
- <p class="tc-name">Political cycle truncation</p>
- <p class="tc-tagline">The sequence requires more time than the political cycle allows — the thread breaks at the transition</p>
- </div>
- <span class="tc-toggle" id="tog-fm3">▾</span>
- </div>
- <div class="tc-body" id="body-fm3">
- <div class="signals-box">
- <p class="sb-title">Institutional signals this failure mode is present</p>
- <div class="signal-item"><div class="signal-dot"></div><span>Your compounding sequence requires more time than the current political mandate — there is likely to be a leadership transition before the compounding effect is visible in the data</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>The strategy's most important outcome — the thing that makes it worth doing — will arrive after the people who designed it have left office or moved on</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>There is no transition-proofing in the current design — no mechanism to ensure that an incoming administration inherits the sequence logic, not just the individual programmes</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>In your context, incoming administrations routinely rebrand or redesign programmes inherited from the previous leadership</span></div>
- </div>
- <div class="severity-row">
- <span class="sev-label">Severity in your context:</span>
- <div class="sev-btns">
- <button class="sev-btn low" onclick="setSeverity('fm3','low',this)">Low</button>
- <button class="sev-btn med" onclick="setSeverity('fm3','med',this)">Medium</button>
- <button class="sev-btn high" onclick="setSeverity('fm3','high',this)">High</button>
- </div>
- </div>
- <label class="field-label">How does this failure mode manifest in your specific context?</label>
- <p class="field-sub">What is the realistic time horizon of your sequence? What is the next expected transition point? What is the gap between them?</p>
- <textarea id="f-fm3" placeholder="My sequence requires approximately [timeframe]. The next political or institutional transition is expected in [timeframe]. The gap is [gap]. The most vulnerable moment is [which step is most at risk of being abandoned at transition]..." oninput="updateProgress()"></textarea>
- </div>
- </div>
-
- <!-- FM4 Institutional capture -->
- <div class="threat-card fm4" id="fm4">
- <div class="tc-header" onclick="toggleCard('fm4')">
- <span class="tc-badge">Failure mode 04</span>
- <div class="tc-title-wrap">
- <p class="tc-name">Institutional capture</p>
- <p class="tc-tagline">The structural intervention is gradually redesigned by the most powerful actor to serve their interests rather than the structural goal</p>
- </div>
- <span class="tc-toggle" id="tog-fm4">▾</span>
- </div>
- <div class="tc-body" id="body-fm4">
- <div class="signals-box">
- <p class="sb-title">Institutional signals this failure mode is present</p>
- <div class="signal-item"><div class="signal-dot"></div><span>Your sequence requires a powerful institutional actor — a large department, a dominant service provider, or a well-resourced agency — to change the way it operates in ways that may not be in its immediate interest</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>That actor controls access to the resources, data, or relationships your sequence depends on — giving them leverage over the design even if they are not formally in charge</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>In previous cross-departmental programmes, the most powerful department typically ended up managing the programme and setting its terms — even when the programme was designed to serve a different objective</span></div>
- <div class="signal-item"><div class="signal-dot"></div><span>The structural element of your intervention — the part that changes the architecture — is the hardest to measure and therefore the most vulnerable to being deprioritised in favour of the visible, measurable elements</span></div>
- </div>
- <div class="severity-row">
- <span class="sev-label">Severity in your context:</span>
- <div class="sev-btns">
- <button class="sev-btn low" onclick="setSeverity('fm4','low',this)">Low</button>
- <button class="sev-btn med" onclick="setSeverity('fm4','med',this)">Medium</button>
- <button class="sev-btn high" onclick="setSeverity('fm4','high',this)">High</button>
- </div>
- </div>
- <label class="field-label">How does this failure mode manifest in your specific context?</label>
- <p class="field-sub">Who is the most powerful institutional actor your strategy depends on — and whose interest is most misaligned with the structural change it requires?</p>
- <textarea id="f-fm4" placeholder="The most powerful institutional actor in my sequence is [actor/department]. Their interest is [interest]. The misalignment with my structural goal is [specific misalignment]. The way capture would most likely happen is [gradual mechanism — through staffing / budget / reporting / programme design]..." oninput="updateProgress()"></textarea>
- </div>
- </div>
-
- <!-- Threat summary -->
- <div class="threat-summary" id="threat-summary">
- <p class="ts-title">⚠ Your implementation threat profile</p>
- <div id="ts-list"></div>
- <div class="ts-primary" id="ts-primary-text"></div>
- </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City A is a real city from the City Intelligence Index, version 1, shown without its name. Its first year is imagined for this exercise. The procurement figures are averages across city types: signals worth watching, never proof of wrongdoing.</p>
 </div>
+
 <script>
-var severities={fm1:null,fm2:null,fm3:null,fm4:null};
-var fmNames={fm1:'Mandate fragmentation',fm2:'Metric substitution',fm3:'Political cycle truncation',fm4:'Institutional capture'};
-var openCards={fm1:false,fm2:false,fm3:false,fm4:false};
-
-function toggleCard(id){
- openCards[id]=!openCards[id];
- document.getElementById('body-'+id).classList.toggle('open',openCards[id]);
- document.getElementById('tog-'+id).textContent=openCards[id]?'▴':'▾';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const M=[
+ {n:'A split mandate',c:'#185FA5',d:'The hand-over crosses a line between departments, and no one owns it.',w:'A step whose result depends on a budget its leader does not control.',
+  watch:{policy:'Ask each step’s leader which budget lines they need and do not control. Name one person for each hand-over.',research:'Record who owns each hand-over, and whether the resources for the next step sat in a different unit.'}},
+ {n:'A swapped measure',c:'#BA7517',d:'The figure that is easy to count takes the place of the change that matters.',w:'A progress report that names outputs and never the felt change.',
+  watch:{policy:'Read the first progress report. If it lists only counts, ask for one figure that residents feel, next to them.',research:'Check whether each output has an experience or outcome measure beside it, decided before the results came in.'}},
+ {n:'A cut-short cycle',c:'#534AB7',d:'The strategy is longer than the mandate, and the slow pillars need years.',w:'No step whose fast signal can be shown before the next election.',
+  watch:{policy:'Mark the next election on the sequence. Which fast signal will be public before it?',research:'Compare the length of the sequence with the funding and political calendar, and plan follow-up beyond both.'}},
+ {n:'Capture',c:'#9a3a1a',d:'The strategy starts to serve the people who deliver it.',w:'The same supplier, or the same small group, in every round.',
+  watch:{policy:'Ask how many bids the last similar contracts drew, and who outside the team reviews each hand-over.',research:'Track the number of bids and the concentration of suppliers across the sequence.'}}
+];
+const EXS=['Integrator · services together in two districts, around one shared list','Foundational · one contact point, online and in person','Healthy Society · the model in every district, with a resident survey'];
+const EXR=[[2,1,0],[1,2,2],[0,1,2],[0,2,1]];
+const EXWHY=['The shared list sits with social affairs, and the health director never signed it. Step 1 depends on budgets its leader does not control.','The team reports residents contacted, because that is easy to count. Steps 2 and 3 are most at risk of being judged on counts alone.','An election arrives in the second year, before the contact point opens. Step 3 falls after it.','The contact point is tendered as one large contract, and similar contracts drew one bidder.'];
+const LBL=['Low','Some','High'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s7_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blankR=()=>M.map(()=>[null,null,null]);
+let S={m:'ex',steps:['','',''],r:blankR()};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(!Array.isArray(S.r)||S.r.length!==4)S.r=blankR()}catch(e){}
+try{if(!S.steps.some(x=>x&&x.trim())){const q=JSON.parse(localStorage.getItem('cim_s6_bm2')||'null');const NN=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];if(q&&q.st){S.steps=q.st.map(x=>{const p=x.p!==''&&x.p!=null?NN[x.p]:'';const a=(x.a||'').trim();return [p,a.length>70?a.slice(0,68)+'…':a].filter(Boolean).join(' · ')})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ex=()=>S.m==='ex';
+const R=(i,k)=>ex()?EXR[i][k]:S.r[i][k];
+const stepName=k=>ex()?EXS[k]:(S.steps[k]&&S.steps[k].trim()?S.steps[k].trim():'Step '+(k+1));
+function calc(){
+  const mt=M.map((_,i)=>[0,1,2].reduce((s,k)=>s+(R(i,k)??0),0)),st=[0,1,2].map(k=>M.reduce((s,_,i)=>s+(R(i,k)??0),0));
+  const any=M.some((_,i)=>[0,1,2].some(k=>R(i,k)!=null));if(!any)return null;
+  const mi=mt.indexOf(Math.max(...mt)),si=st.indexOf(Math.max(...st));
+  return {mi,si,mt,st,max:Math.max(...mt)};
 }
-
-function setSeverity(fm,level,btn){
- document.querySelectorAll('#'+fm+' .sev-btn').forEach(function(b){b.classList.remove('active')});
- btn.classList.add('active');
- severities[fm]=level;
- updateSummary();
- updateProgress();
+function draw(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  $('#steps').innerHTML=[0,1,2].map(k=>`<div><b>Step ${k+1}</b>${ex()?esc(EXS[k]):`<input class="sn" data-sn="${k}" placeholder="Pillar · what the step does" value="${esc(S.steps[k]||'')}">`}</div>`).join('');
+  $$('[data-sn]').forEach(e=>e.oninput=()=>{S.steps[+e.dataset.sn]=e.value;save();res()});
+  $('#defs').innerHTML=M.map(m=>`<div><b style="color:${m.c}">${m.n}</b>${m.d}<br><span class="small muted">Warning sign: ${m.w}</span></div>`).join('');
+  const c=calc();
+  $('#rows').innerHTML=M.map((m,i)=>`<tr class="${c&&c.max>0&&c.mi===i?'start':''}"><td class="p"><span class="dot" style="background:${m.c}"></span>${m.n}</td>${[0,1,2].map(k=>`<td data-l="Step ${k+1}"><div class="tri" role="group" aria-label="${m.n}, step ${k+1}">${LBL.map((l,v)=>`<button type="button" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="${R(i,k)===v}" ${ex()?'disabled':''}>${l}</button>`).join('')}</div></td>`).join('')}</tr>${ex()?`<tr><td colspan="4" class="small muted" style="padding-top:0">${EXWHY[i]}</td></tr>`:''}`).join('');
+  $$('[data-k]').forEach(b=>b.onclick=()=>{S.r[+b.dataset.i][+b.dataset.k]=+b.dataset.v;save();draw()});
+  $('#rownote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Rate how your institution works today, before any fix. A failure you rate low because you plan to prevent it is still exposure.':'Treat each rating as a prediction you can check later: write down which observation would show that the failure happened.'}`;
+  res();
 }
-
-function updateSummary(){
- var hasAny=Object.values(severities).some(function(v){return v!==null});
- var summary=document.getElementById('threat-summary');
- summary.style.display=hasAny?'block':'none';
- if(!hasAny) return;
-
- var list=document.getElementById('ts-list');
- list.innerHTML='';
- var highFMs=[];
- ['fm1','fm2','fm3','fm4'].forEach(function(fm){
- if(severities[fm]===null) return;
- var row=document.createElement('div');
- row.className='ts-row';
- row.innerHTML='<span class="ts-name">'+fmNames[fm]+'</span><span class="ts-sev '+severities[fm]+'">'+severities[fm].charAt(0).toUpperCase()+severities[fm].slice(1)+'</span>';
- list.appendChild(row);
- if(severities[fm]==='high') highFMs.push(fm);
- });
-
- var primary=document.getElementById('ts-primary-text');
- if(highFMs.length===0){
- primary.textContent='No high-severity threats identified yet. Continue assessing the remaining failure modes — or review the signals for each one against your specific institutional context.';
- } else if(highFMs.length===1){
- primary.innerHTML='<strong>Primary threat: '+fmNames[highFMs[0]]+'.</strong> This is your highest-priority governance design challenge for Section 8. The countermeasure you design must specifically address this failure mode before the strategy launches.';
- } else {
- var names=highFMs.map(function(f){return fmNames[f]}).join(' and ');
- primary.innerHTML='<strong>Multiple high-severity threats: '+names+'.</strong> You are facing compound institutional risk. Section 8 will help you design governance countermeasures for each — but sequence your defences: address the failure mode that would break the chain earliest first.';
- }
+function res(){
+  const c=calc();
+  $('#result').innerHTML=c&&c.max>0?`<div class="s"><small>Most likely failure</small><b>${M[c.mi].n}</b><p>The highest exposure across all three steps.</p></div><div><small>Most exposed step</small><b>Step ${c.si+1}</b><p>${esc(stepName(c.si))}</p></div>`:`<div><small>Most likely failure</small><b>—</b><p>Rate at least one step.</p></div><div><small>Most exposed step</small><b>—</b><p></p></div>`;
+  $('#warn').innerHTML=c&&c.max>0?`<b class="h">The warning sign to watch first</b>${M[c.mi].w}<br><br><strong>${ROLES[role]}:</strong> ${M[c.mi].watch[role]}`:`<b class="h">The warning sign to watch first</b>Rate the steps above to see it.`;
+  $('#resnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Bring the most likely failure to the first steering meeting. The next section designs the countermeasure for it.':'Most implementation studies record only the outcome. Recording the exposure now lets you tell a failed idea from a failed delivery later.'}`;
+  note();
 }
-
-function updateProgress(){
- var fields=['f-city','f-depts','f-seq','f-fm1','f-fm2','f-fm3','f-fm4'];
- var filled=fields.filter(function(id){var el=document.getElementById(id);return el&&el.value.trim().length>15;}).length;
- var rated=Object.values(severities).filter(function(v){return v!==null}).length;
- var total=fields.length+4,done=filled+rated;
- var pct=Math.round((done/total)*100);
- document.getElementById('pbar').style.width=pct+'%';
- document.getElementById('pct').textContent=pct+'%';
+function note(){
+  const c=calc();
+  $('#note').textContent=`Failure map${ex()?' · City A (worked example). First year, imagined.':' · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+${[0,1,2].map(k=>`Step ${k+1}: ${stepName(k)}`).join('\n')}
+Exposure (low, some, high), step 1 / 2 / 3:
+${M.map((m,i)=>`  ${m.n}: ${[0,1,2].map(k=>R(i,k)==null?'…':LBL[R(i,k)].toLowerCase()).join(' / ')}`).join('\n')}
+Most likely failure: ${c&&c.max>0?M[c.mi].n:'…'}
+Most exposed step: ${c&&c.max>0?'Step '+(c.si+1):'…'}
+Warning sign to watch: ${c&&c.max>0?M[c.mi].w:'…'}`;
 }
+$$('[data-m]').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;save();draw()});
+$('#reset').onclick=()=>{if(confirm('Clear your steps and ratings?')){S.steps=['','',''];S.r=blankR();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
