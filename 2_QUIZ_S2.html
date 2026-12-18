@@ -1,470 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 4 Quiz — City Intelligence and Its Four Conditions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 · Quiz · City Intelligence Mastercourse</title>
 <style>
-
-:root{--teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;--correct:#15503c;--correct-pale:#efe8da;--correct-border:#d27a55;--wrong:#9a3a1a;--wrong-pale:#fbefe9;--wrong-border:#efc9b8;--text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;--border:#e6e0d3;--bg:#f8f5ee;--card:#FFFFFF;--radius:12px;--radius-sm:8px;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
-.quiz-wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-.quiz-header{text-align:center;margin-bottom:40px}
-.q-section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:12px}
-.q-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px}
-.q-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto}
-.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
-.progress-outer{flex:1;height:6px;background:#e6e0d3;border-radius:3px;overflow:hidden}
-.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;transition:width .4s ease;width:0%}
-.progress-text{font-size:12px;font-weight:600;color:var(--teal-mid);white-space:nowrap}
-.score-display{font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap}
-.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;display:none;animation:slideIn .3s ease}
-.q-card.active{display:block}
-@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.q-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:3px 10px;border-radius:20px}
-.q-type{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
-.q-text{font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.55;color:var(--text);margin-bottom:20px}
-.multi-note{font-size:12px;color:var(--text-muted);margin-bottom:10px;font-style:italic}
-.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--card)}
-.opt:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint)}
-.opt.selected{border-color:var(--teal);background:var(--teal-faint)}
-.opt.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.opt.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.opt.disabled{cursor:default;opacity:.75}
-.opt-marker{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:700;color:var(--text-muted);transition:all .15s}
-.opt.correct .opt-marker{border-color:var(--correct);background:var(--correct);color:#fff}
-.opt.wrong .opt-marker{border-color:var(--wrong);background:var(--wrong);color:#fff}
-.opt-text{font-size:14px;color:var(--text-mid);line-height:1.55;padding-top:1px}
-.tf-row{display:flex;gap:10px;margin-bottom:20px}
-.tf-btn{flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:all .15s;background:var(--card);color:var(--text-muted)}
-.tf-btn:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint);color:var(--teal-dark)}
-.tf-btn.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.tf-btn.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.tf-btn.disabled{cursor:default}
-.match-grid{display:grid;gap:8px;margin-bottom:20px}
-.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.match-left{padding:10px 12px;background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--teal-dark);text-align:right}
-.match-arrow{color:var(--text-muted);font-size:14px;text-align:center}
-.match-select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:'Work Sans',sans-serif;background:var(--card);color:var(--text);outline:none;cursor:pointer;width:100%}
-.match-select.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.match-select.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.check-match-btn{padding:9px 20px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;margin-bottom:16px}
-.check-match-btn:hover{background:var(--teal-mid)}
-.check-match-btn:disabled{background:#ccc;cursor:default}
-.blank-input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:'Work Sans',sans-serif;color:var(--text);background:var(--card);outline:none;margin-bottom:16px;transition:border-color .15s}
-.blank-input:focus{border-color:var(--teal-light)}
-.blank-input.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.blank-input.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.submit-blank{padding:9px 20px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;margin-bottom:16px}
-.submit-blank:hover{background:var(--teal-mid)}
-.feedback-box{display:none;padding:16px 18px;border-radius:var(--radius-sm);margin-bottom:20px;font-size:13px;line-height:1.7}
-.feedback-box.correct{background:var(--correct-pale);border:1px solid var(--correct-border);color:var(--teal-dark)}
-.feedback-box.wrong{background:var(--wrong-pale);border:1px solid var(--wrong-border);color:#7f2e14}
-.feedback-box .fb-verdict{font-weight:700;display:block;margin-bottom:4px;font-size:13px}
-.q-nav{display:flex;justify-content:flex-end}
-.next-btn{padding:10px 24px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;display:none}
-.next-btn:hover{background:var(--teal-mid)}
-.results-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;text-align:center;display:none}
-.results-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 24px rgba(176,69,34,.25)}
-.results-pct{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:#fff}
-.results-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
-.results-sub{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px}
-.results-detail{display:flex;gap:16px;justify-content:center;margin-bottom:24px}
-.rd-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center}
-.rd-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--teal)}
-.rd-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.retry-btn{padding:11px 28px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s}
-.retry-btn:hover{background:var(--teal-mid)}
-.pass-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
-.pass-badge.pass{background:var(--correct-pale);color:var(--correct);border:1px solid var(--correct-border)}
-.pass-badge.fail{background:var(--wrong-pale);color:var(--wrong);border:1px solid var(--wrong-border)}
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="quiz-wrap">
- <div class="quiz-header">
- <p class="q-section-label">What city intelligence actually is · City Intelligence Mastercourse</p>
- <h1 class="q-title">Understanding city intelligence and its four conditions</h1>
- <p class="q-desc">Section 2 asked you to recognise how systems fail. Section 3 asked something harder: what a system needs to succeed. This quiz tests whether you can hold that distinction clearly. 10 questions.</p>
- </div>
- <div class="progress-wrap">
- <div class="progress-outer"><div class="progress-inner" id="progress-bar"></div></div>
- <span class="progress-text" id="progress-text">0 / 10</span>
- <span class="score-display" id="score-display">Score: 0</span>
- </div>
+<div class="wrap">
 
- <!-- Q1 T/F -->
- <div class="q-card active" id="q1">
- <div class="q-meta"><span class="q-num">Question 1</span><span class="q-type">True / False</span></div>
- <p class="q-text">"A city that invests heavily in data collection, digital infrastructure, and smart city technology will, by definition, become more intelligent over time."</p>
- <div class="tf-row">
- <button class="tf-btn" onclick="checkTF('q1',this,'True','False')">True</button>
- <button class="tf-btn" onclick="checkTF('q1',this,'False','False')">False</button>
- </div>
- <div class="feedback-box" id="fb-q1"></div>
- <div class="q-nav"><button class="next-btn" id="next-q1" onclick="nextQ(1,2)">Next question →</button></div>
- </div>
+  <div class="no-print">
+    <div class="eyebrow">City Intelligence Mastercourse · Section 3 · Quiz</div>
+    <h1>What City Intelligence Actually Is</h1>
+    <p class="lede">This quiz tests whether you can tell data and technology from intelligence, and see which condition a city is missing. 10 questions, the last one about your own institution. Every answer opens an explanation, so a miss teaches as much as a hit.</p>
+    <div class="rolebar">
+      <span>Explain it to me as a…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+        <button type="button" data-role="research" aria-pressed="false">researcher</button>
+      </div>
+    </div>
+  </div>
 
- <!-- Q2 MC -->
- <div class="q-card" id="q2">
- <div class="q-meta"><span class="q-num">Question 2</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">Which of the following best captures the definition of city intelligence introduced in this section?</p>
- <div class="options" id="opts-q2">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The volume and quality of data a city collects about itself</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The sophistication of the digital tools a city uses to manage services</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">A city's capacity to use what it knows — through connected systems of information flow, decision-making, and feedback</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The speed at which a city can respond to emerging crises</span></div>
- </div>
- <div class="feedback-box" id="fb-q2"></div>
- <div class="q-nav"><button class="next-btn" id="next-q2" onclick="nextQ(2,3)">Next question →</button></div>
- </div>
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
 
- <!-- Q3 Match -->
- <div class="q-card" id="q3">
- <div class="q-meta"><span class="q-num">Question 3</span><span class="q-type">Match and sort</span></div>
- <p class="q-text">Match each layer of the city intelligence concept map to its correct description.</p>
- <div class="match-grid" id="match-q3">
- <div class="match-row"><div class="match-left">Data & information</div><div class="match-arrow">→</div><select class="match-select" id="m3-1"><option value="">— select —</option><option>What the system knows</option><option>Who interprets and decides</option><option>What the system does</option><option>What changes in people's lives</option></select></div>
- <div class="match-row"><div class="match-left">Governance & institutions</div><div class="match-arrow">→</div><select class="match-select" id="m3-2"><option value="">— select —</option><option>What the system knows</option><option>Who interprets and decides</option><option>What the system does</option><option>What changes in people's lives</option></select></div>
- <div class="match-row"><div class="match-left">Decision & action</div><div class="match-arrow">→</div><select class="match-select" id="m3-3"><option value="">— select —</option><option>What the system knows</option><option>Who interprets and decides</option><option>What the system does</option><option>What changes in people's lives</option></select></div>
- <div class="match-row"><div class="match-left">Outcomes & impact</div><div class="match-arrow">→</div><select class="match-select" id="m3-4"><option value="">— select —</option><option>What the system knows</option><option>Who interprets and decides</option><option>What the system does</option><option>What changes in people's lives</option></select></div>
- </div>
- <button class="check-match-btn" id="check-q3" onclick="checkMatch('q3',['What the system knows','Who interprets and decides','What the system does','What changes in people\'s lives'])">Check answers</button>
- <div class="feedback-box" id="fb-q3"></div>
- <div class="q-nav"><button class="next-btn" id="next-q3" onclick="nextQ(3,4)">Next question →</button></div>
- </div>
-
- <!-- Q4 MC -->
- <div class="q-card" id="q4">
- <div class="q-meta"><span class="q-num">Question 4</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">A city health department produces rigorous quarterly reports distributed to all senior officials. No formal process exists for reviewing them before budget decisions are made. Which break point does this describe?</p>
- <div class="options" id="opts-q4">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Data that is never interpreted — the break between data and governance</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Interpretation that never becomes action — the break between governance and decision</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Action without measurable impact — the break between decision and outcome</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The broken feedback loop — the break between outcome and data</span></div>
- </div>
- <div class="feedback-box" id="fb-q4"></div>
- <div class="q-nav"><button class="next-btn" id="next-q4" onclick="nextQ(4,5)">Next question →</button></div>
- </div>
-
- <!-- Q5 Blank -->
- <div class="q-card" id="q5">
- <div class="q-meta"><span class="q-num">Question 5</span><span class="q-type">Fill in the blank</span></div>
- <p class="q-text">Complete the sentence: "Intelligence is not a property of any single layer — it is ______ of the connections between them."</p>
- <input type="text" class="blank-input" id="blank-q5" placeholder="Type your answer..." />
- <button class="submit-blank" onclick="checkBlank('q5',['an emergent property','emergent property'])">Submit</button>
- <div class="feedback-box" id="fb-q5"></div>
- <div class="q-nav"><button class="next-btn" id="next-q5" onclick="nextQ(5,6)">Next question →</button></div>
- </div>
-
- <!-- Q6 MC -->
- <div class="q-card" id="q6">
- <div class="q-meta"><span class="q-num">Question 6</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">A researcher publishes a landmark study showing air quality is causing childhood respiratory disease. It is widely cited. Three years later, the same city commissions a new study on the same question. Which condition for city intelligence is most absent?</p>
- <div class="options" id="opts-q6">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Circulation — the research never reached policymakers</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Feedback — research findings were not integrated into the next decision cycle</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Alignment — researchers and decision-makers were not working on the same question</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Time horizon — the city is prioritising short-term outcomes</span></div>
- </div>
- <div class="feedback-box" id="fb-q6"></div>
- <div class="q-nav"><button class="next-btn" id="next-q6" onclick="nextQ(6,7)">Next question →</button></div>
- </div>
-
- <!-- Q7 Multi -->
- <div class="q-card" id="q7">
- <div class="q-meta"><span class="q-num">Question 7</span><span class="q-type">Multiple response</span></div>
- <p class="q-text">Which of the following are conditions for city intelligence identified in this section?</p>
- <p class="multi-note">Select all that apply, then click Check.</p>
- <div class="options" id="opts-q7">
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Circulation</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Political will</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Feedback</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Technological infrastructure</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Alignment</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Time horizon</span></div>
- <div class="opt multi-opt" onclick="toggleMulti(this)"><span class="opt-marker">□</span><span class="opt-text">Adequate funding</span></div>
- </div>
- <button class="check-match-btn" id="check-q7" onclick="checkMulti('q7',['Circulation','Feedback','Alignment','Time horizon'])">Check answers</button>
- <div class="feedback-box" id="fb-q7"></div>
- <div class="q-nav"><button class="next-btn" id="next-q7" onclick="nextQ(7,8)">Next question →</button></div>
- </div>
-
- <!-- Q8 MC -->
- <div class="q-card" id="q8">
- <div class="q-meta"><span class="q-num">Question 8</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">A city director says: "Let's move on — we have the next programme to launch" after mixed results from a 3-year mobility reform. Which response best reflects city intelligence?</p>
- <div class="options" id="opts-q8">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Agree — momentum matters more than reflection in urban governance</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Suggest commissioning a new evaluation study before moving on</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Insist on a structured review that feeds specific findings into the design of the next programme before it launches</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Propose publishing the results to maintain public trust and accountability</span></div>
- </div>
- <div class="feedback-box" id="fb-q8"></div>
- <div class="q-nav"><button class="next-btn" id="next-q8" onclick="nextQ(8,9)">Next question →</button></div>
- </div>
-
- <!-- Q9 MC -->
- <div class="q-card" id="q9">
- <div class="q-meta"><span class="q-num">Question 9</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">A policymaker says: "The problem is that researchers don't communicate clearly enough." A researcher responds: "The problem is that policymakers don't create the conditions to use evidence." What is the most accurate assessment?</p>
- <div class="options" id="opts-q9">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The policymaker is right — communication is the primary barrier to evidence use</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The researcher is right — structural conditions determine whether evidence is ever used</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Both are partially right — the structural conditions must exist before communication can matter</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Both are wrong — the real problem is the quality of the evidence itself</span></div>
- </div>
- <div class="feedback-box" id="fb-q9"></div>
- <div class="q-nav"><button class="next-btn" id="next-q9" onclick="nextQ(9,10)">Next question →</button></div>
- </div>
-
- <!-- Q10 MC -->
- <div class="q-card" id="q10">
- <div class="q-meta"><span class="q-num">Question 10</span><span class="q-type">Multiple choice</span></div>
- <p class="q-text">Which of the following is the most accurate description of what city intelligence actually is?</p>
- <div class="options" id="opts-q10">
- <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">A digital infrastructure that allows real-time monitoring of city systems</span></div>
- <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">A static property of well-governed cities with high institutional capacity</span></div>
- <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">An emergent property of systems where information circulates, decisions are made with feedback, knowledge and action are aligned, and the long view is protected</span></div>
- <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">A measurement framework for comparing cities on standardised indicators</span></div>
- </div>
- <div class="feedback-box" id="fb-q10"></div>
- <div class="q-nav"><button class="next-btn" id="next-q10" onclick="showResults()">See my results →</button></div>
- </div>
-
- <div class="results-card" id="results">
- <div class="results-circle"><span class="results-pct" id="res-pct">—</span></div>
- <span class="pass-badge" id="pass-badge">—</span>
- <h2 class="results-title" id="res-title">—</h2>
- <p class="results-sub" id="res-sub">—</p>
- <div class="results-detail">
- <div class="rd-box"><div class="rd-num" id="res-correct">—</div><div class="rd-label">Correct</div></div>
- <div class="rd-box"><div class="rd-num">10</div><div class="rd-label">Questions</div></div>
- <div class="rd-box"><div class="rd-num" id="res-score">—</div><div class="rd-label">Points</div></div>
- </div>
- <button class="retry-btn" onclick="retryQuiz()">Retake quiz</button>
- <div style="margin-top:12px">
- <button class="pdf-btn" onclick="window.print()" style="display:inline-flex;align-items:center;gap:8px;background:#0e3b2c;color:#fff;border:none;border-radius:24px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif">
- <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save results as PDF
- </button>
- <p style="font-size:11px;color:#5a6860;margin-top:6px">Opens print dialog — choose "Save as PDF"</p>
- </div>
- </div>
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. Figures are type averages from the City Intelligence Index, version 1, as on fatimebarbara.vision. “Improved” means up by more than one point. City A is a real profile shown without its name; its departments are imagined for this course.</p>
 </div>
+
 <script>
-var TOTAL=10;
-var state={answered:0,correct:0,points:0};
-var correct={'q2':'C','q4':'B','q6':'B','q8':'C','q9':'C','q10':'C'};
-var pts={'q2':1,'q3':2,'q4':1,'q5':1,'q6':1,'q7':2,'q8':2,'q9':2,'q10':1};
-var feedbacks={
- 'q1':'The correct answer is False. Data abundance does not produce intelligence automatically. This is the central argument of Section 3. A city can have more data, more dashboards, and more digital tools and still lack intelligence in how its systems function. Intelligence depends on how systems function — how information flows, how decisions are made, how feedback is integrated.',
- 'q2':'The correct answer is a city\'s capacity to use what it knows — through connected systems of information flow, decision-making, and feedback. Volume of data (option A), technological sophistication (option B), and crisis response speed (option D) are real urban capacities — but none of them defines city intelligence. Intelligence is about how a system uses what it knows, not how much it knows.',
- 'q3':'The correct matching is: Data & information → What the system knows; Governance & institutions → Who interprets and decides; Decision & action → What the system does; Outcomes & impact → What changes in people\'s lives. This sequence matters: intelligence requires all four layers to be connected, not just present. A break at any transition prevents the system from learning.',
- 'q4':'The correct answer is interpretation that never becomes action — the break between governance and decision. The data layer is functioning (reports are distributed). Governance has access. But there is no formal mechanism connecting awareness to the decision cycle. The break is not in data production or in outcome measurement — it is in the pathway from interpretation to action.',
- 'q5':'The correct answer is an emergent property. Intelligence is not built into any single layer, however strong. It appears — or fails to appear — when the layers are genuinely connected. A city with excellent data, competent governance, decisive action, and outcome measurement still produces no intelligence if those layers operate in parallel rather than in sequence.',
- 'q6':'The correct answer is Feedback — research findings were not integrated into the next decision cycle. The research circulated (circulation is not the primary failure). The research question was relevant (alignment is not the main issue). But the findings were never integrated into the institutional cycle — so the system started from zero again three years later. Feedback is the mechanism through which a system learns.',
- 'q7':'The four correct answers are Circulation, Feedback, Alignment, and Time horizon. Political will, technological infrastructure, and adequate funding are genuinely important for urban governance — but they are inputs. The four conditions describe how a system processes those inputs. A city can have all the political will and technology in the world and still fail to be intelligent if these four conditions are absent.',
- 'q8':'The correct answer is insisting on a structured review that feeds specific findings into the next programme design. Moving on without review breaks the feedback loop. Commissioning a new evaluation study misses the point — evaluation only matters if it changes what comes next. Publishing results addresses accountability but not learning. The intelligent response closes the feedback loop in a structured way that directly shapes the next design.',
- 'q9':'The correct answer is that both are partially right — the structural conditions must exist before communication can matter. Better communication does matter: inaccessible evidence fails regardless of quality. But communication improvements are wasted if the structural pathway between knowledge and decision doesn\'t exist. Both constraints are real. The structural one must be addressed first.',
- 'q10':'The correct answer describes city intelligence as an emergent property of systems where all four conditions are present. It is not digital infrastructure (option A), not a static property of well-governed cities (option B), and not a measurement framework (option D). Intelligence emerges from the quality of connections between layers — not from any single layer\'s performance.'
-};
+const KEY='cim_s2_quiz',ROLEKEY='cim_role';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function showFeedback(qId,isCorrect){
- var el=document.getElementById('fb-'+qId);
- el.style.display='block';
- el.className='feedback-box '+(isCorrect?'correct':'wrong');
- el.innerHTML='<span class="fb-verdict">'+(isCorrect?'✓ Correct':'✗ Not quite')+'</span>'+feedbacks[qId];
- document.getElementById('next-'+qId).style.display='block';
- state.answered++;
- if(isCorrect){state.correct++;state.points+=(pts[qId]||1);}
- updateProgress();
+const PARTS={A:'Part A · Read the instrument',B:'Part B · Apply it',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={A1:()=>`<figure class="vis"><svg viewBox="0 0 560 196" role="img" aria-label="Share of cities that improved on Integrator by more than one point: capital metropolises 50%, dense prosperous 39%, growing regional 38%, industrial ageing 35%, lower-income regional 35%, smaller capitals and city-states 33%"><text x="20" y="16" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">CITIES THAT IMPROVED ON INTEGRATOR · 2020–2024</text><line x1="330" x2="330" y1="24" y2="176" stroke="#c9c2b2"/><text x="20" y="40" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Capital metropolises</text><rect x="330" y="29" width="800" height="14" rx="2" fill="#3B6D11"/><text x="1138" y="40" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+50.0</text><text x="20" y="64" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Dense, prosperous</text><rect x="330" y="53" width="624" height="14" rx="2" fill="#3B6D11"/><text x="962" y="64" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+39.0</text><text x="20" y="88" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Growing regional</text><rect x="330" y="77" width="608" height="14" rx="2" fill="#3B6D11"/><text x="946" y="88" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+38.0</text><text x="20" y="112" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Industrial, ageing</text><rect x="330" y="101" width="560" height="14" rx="2" fill="#3B6D11"/><text x="898" y="112" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+35.0</text><text x="20" y="136" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Lower-income regional</text><rect x="330" y="125" width="560" height="14" rx="2" fill="#3B6D11"/><text x="898" y="136" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+35.0</text><text x="20" y="160" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Smaller capitals</text><rect x="330" y="149" width="528" height="14" rx="2" fill="#3B6D11"/><text x="866" y="160" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#3B6D11">+33.0</text><text x="20" y="192" font-family="Work Sans,Arial" font-size="11.5" fill="#5a6860">Source: City Intelligence Index, version 1, fatimebarbara.vision</text></svg></figure>`};
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',vis:'A1',
+ stem:'Integrator is the pillar of the City Intelligence Index that reads whether a city’s systems work together: services, administration, procurement, safety.',
+ q:'True or false: between 2020 and 2024, at most half of the cities in every type improved on Integrator.',answer:true,
+ fb:'<p><b>True.</b> The share that improved ranged from 33% in smaller capitals and city-states to 50% in capital metropolises. On Connected, in the same years, at least 61% improved in every type.</p><p>How institutions work together is hard to change and hard to see. The four conditions live there.</p>',
+ keep:'The conditions for learning live in how institutions work, and they move slowly.',
+ roles:{policy:'Expect conditions to take longer to build than a new service. Plan for it.',research:'Treat institutional change as a slow outcome, and design for it.'}},
+
+{id:'A2',part:'A',type:'match',kind:'Match and sort',
+ stem:'Four conditions decide whether a city learns.',
+ q:'Match each condition to what it means.',
+ rows:[{t:'Circulation',a:[0]},{t:'Feedback',a:[1]},{t:'Alignment',a:[2]},{t:'Time horizon',a:[3]}],
+ choices:['Information moves across departments, to the people who decide, in time.','The city hears what its actions produced, including from residents.','The people who know are connected to the people who decide, and rewarded for the same outcome.','The review comes after the effect could show, with a fast signal until then.'],
+ fb:'<p><b>Circulation: information moves. Feedback: the city hears what its actions produced. Alignment: knowing and deciding are connected and rewarded alike. Time horizon: the long view is protected.</b></p><p>Each is a habit, a routine or a rule. Each can be built.</p>',
+ keep:'Circulation, feedback, alignment, time horizon.',
+ roles:{policy:'Name the condition your next decision depends on most.',research:'Name the condition your field most often assumes is in place.'}},
+
+{id:'A3',part:'A',type:'mc',kind:'Multiple choice',
+ stem:'Four cities describe themselves as intelligent.',
+ q:'Which is the best evidence that a city is intelligent?',
+ opts:['When the same problem came back, the city responded differently.','It has the most sensors per resident.','It publishes the largest open-data portal.','It won a smart-city award.'],answer:0,
+ fb:'<p><b>When the same problem came back, the city responded differently.</b> That is the second-time test: intelligence is whether what a city learns changes what it does.</p><p>Sensors, portals and awards describe what a city owns or how it is seen. None of them shows that anything changed.</p>',
+ keep:'A city learns when the second time looks different from the first.',
+ roles:{policy:'Apply the second-time test to a problem that came back to your desk this year.',research:'Ask of any “intelligent city” claim: what changed the second time?'}},
+
+{id:'B1',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'In City A, health, social services and housing now keep one shared list of residents with several needs, and one person owns it.',
+ q:'Which condition has City A built?',
+ opts:['Circulation.','Time horizon.','Feedback.','Alignment.'],answer:0,
+ fb:'<p><b>Circulation.</b> Information about the same residents now moves across three departments, and someone is responsible for it.</p><p>It answers fragmentation, the break from the previous section. Nothing new was measured. Something changed in how the city works.</p>',
+ keep:'Nothing new was measured. Something changed in how the city works.',
+ roles:{policy:'Find two departments that serve the same people as yours.',research:'Find the dataset that would let you see the same person across services.'}},
+
+{id:'B2',part:'B',type:'multi',kind:'Multiple response',
+ stem:'A city wants to know whether its services have feedback.',
+ q:'Which of these are signs that feedback is in place? Choose every one that applies.',
+ opts:['Residents are asked what changed after they used a service.','Results are reported back to the team that delivered the service.','An indicator was dropped because it changed no decision.','A new dashboard was launched.'],answer:[0,1,2],
+ fb:'<p><b>Asking residents, reporting back to the team, and dropping an indicator that changed nothing.</b> Each shows the city listening to what its actions produced, and acting on it.</p><p>A dashboard can carry feedback, and on its own it shows only that something is published.</p>',
+ keep:'Feedback is a loop: heard, reported back, acted on.',
+ roles:{policy:'Ask which result of your last programme reached the people who delivered it.',research:'Send your next findings back to the people whose work they describe.'}},
+
+{id:'B3',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'An evaluation is excellent and arrives after the budget. The department it evaluates is judged on visits, and the evaluation measures health.',
+ q:'Which condition is missing?',
+ opts:['Alignment.','Circulation.','Feedback.','Time horizon.'],answer:0,
+ fb:'<p><b>Alignment.</b> The people who know and the people who decide work to different calendars and are judged on different things.</p><p>Alignment answers two breaks from the previous section: the translation gap and misaligned incentives.</p>',
+ keep:'Alignment connects knowing and deciding, in time and in reward.',
+ roles:{policy:'Ask for an interim reading before the budget closes.',research:'Find the decision date for your topic before your study starts.'}},
+
+{id:'B4',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'A prevention programme could show an effect on health after about five years. It is reviewed after twelve months.',
+ q:'What would build the time horizon?',
+ opts:['Move the review to after the effect could show, and report a fast signal every quarter until then.','Review it every month instead.','Stop the programme until better data exists.','Promise the health effect within the year.'],answer:0,
+ fb:'<p><b>Move the review, and carry the programme with a fast signal.</b> The long view is protected, and the council still sees movement.</p><p>More frequent reviews judge it even earlier. Stopping it wastes the start. Promising the slow effect within a year sets it up to look like failure.</p>',
+ keep:'Protect the long view with a fast signal.',
+ roles:{policy:'Check one review date against when its programme could first show an effect.',research:'Name the early indicator your design will report while the outcome builds.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'Your city is offered a smart-city platform that would “make the city intelligent”.',
+ q:'What is the most useful question to ask first?',
+ opts:['Which condition would it strengthen, and for which decision?','How many data sources can it connect?','Which other cities bought it?','How soon can it go live?'],answer:0,
+ fb:'<p><b>Which condition would it strengthen, and for which decision?</b> A platform can help circulation or feedback, if someone owns the decision it serves.</p><p>The number of sources, other buyers and launch dates describe the technology. They say nothing about whether the city will act differently.</p>',
+ keep:'Data, technology, intelligence: only the third changes what a city does.',
+ roles:{policy:'Ask that question before signing any technology contract.',research:'Ask it before you evaluate a smart-city programme.'}},
+
+{id:'C2',part:'C',type:'mc',kind:'Judgement',
+ stem:'You have one small budget to help your institution learn. Your audit shows the chain breaks first at sharing: departments cannot compare their lists.',
+ q:'Where should it go?',
+ opts:['Circulation: one shared list, and a person who owns it.','A new evaluation of the programme.','More indicators on the dashboard.','A communication campaign.'],answer:0,
+ fb:'<p><b>Circulation.</b> Repair the first broken link. Everything after it depends on information moving.</p><p>An evaluation would arrive into the same broken chain. More indicators deepen over-measurement. A campaign changes how the city is seen, and leaves how it works untouched.</p>',
+ keep:'Build the condition at the first broken link.',
+ roles:{policy:'Spend your next small budget where the chain breaks first.',research:'Study the first broken link: evidence there changes everything after it.'}},
+
+{id:'C3',part:'C',type:'open',kind:'Your case',
+ stem:'Now your own institution.',
+ q:'Write three sentences: a problem that came back, what was different the second time, and the condition you would build first.',
+ keep:'Four conditions. Each one answers a break.'}
+];
+
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
 }
 
-function updateProgress(){
- var pct=Math.round((state.answered/TOTAL)*100);
- document.getElementById('progress-bar').style.width=pct+'%';
- document.getElementById('progress-text').textContent=state.answered+' / '+TOTAL;
- document.getElementById('score-display').textContent='Score: '+state.correct;
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
 }
-
-function checkTF(qId,btn,chosen,c){
- document.getElementById(qId).querySelectorAll('.tf-btn').forEach(function(b){b.classList.add('disabled')});
- btn.classList.add(chosen===c?'correct':'wrong');
- showFeedback(qId,chosen===c);
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all ten lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
 }
-
-function checkMC(qId,opt,chosen){
- var c=correct[qId];
- document.getElementById('opts-'+qId).querySelectorAll('.opt').forEach(function(o,i){
- o.classList.add('disabled');o.onclick=null;
- if(String.fromCharCode(65+i)===c) o.classList.add('correct');
- });
- opt.classList.remove('correct');
- if(chosen!==c) opt.classList.add('wrong');
- showFeedback(qId,chosen===c);
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(q.roles[role])}</div></div>`;
 }
-
-function toggleMulti(opt){
- if(opt.classList.contains('disabled')) return;
- opt.classList.toggle('selected');
- opt.querySelector('.opt-marker').textContent=opt.classList.contains('selected')?'✓':'□';
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const prev=(()=>{try{const m=JSON.parse(localStorage.getItem('cim_s2_bm2')||'null');if(!m||!m.a)return'';const M=['Circulation','Feedback','Alignment','Time horizon'];let b=-1,bi=null;m.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const s=v.reduce((a,x)=>a+x,0)/(v.length*2);if(s>b){b=s;bi=i}}});return b>0?'The condition to build first: '+M[bi]:''}catch(e){return''}})();
+    h+=`${prev?`<div class="ctx small"><b>From your Four Conditions Audit:</b> ${esc(prev)}</div>`:''}
+    <p class="hint">Three short sentences are enough: the problem, the second time, the condition.</p>
+    <textarea id="open" placeholder="The problem was… The second time… The condition I would build first is…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Example, City A:</b> Older residents with several needs fall between services every winter.</p><p>The second time, nothing changed in how services worked together: the same three lists.</p><p style="margin:0"><b>The condition:</b> circulation, one shared list with an owner.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['I named a problem that really came back, with a date or a season.','I described what changed, or did not, in how the city worked.','I named the condition as something that can be built.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Take these three sentences into the next section, and into your Blueprint at the end of the course.':'Take these three sentences into the next section, and into the design of your next study.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
 }
-
-function checkMulti(qId,correctList){
- var opts=document.getElementById('opts-'+qId).querySelectorAll('.multi-opt');
- var selected=[];
- opts.forEach(function(o){if(o.classList.contains('selected'))selected.push(o.querySelector('.opt-text').textContent.trim())});
- opts.forEach(function(o){
- o.classList.add('disabled');o.onclick=null;
- var txt=o.querySelector('.opt-text').textContent.trim();
- if(correctList.includes(txt)) o.classList.add('correct');
- else if(o.classList.contains('selected')) o.classList.add('wrong');
- });
- document.getElementById('check-'+qId).disabled=true;
- var allCorrect=correctList.every(function(c){return selected.includes(c)})&&selected.length===correctList.length;
- showFeedback(qId,allCorrect);
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=7?'You can tell intelligence from data. In the next section: the instrument that reads a city’s capacity from outside.':straight>=5?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';  return `<div class="eyebrow">Section 3 · What you take away</div>
+  <h2>Which condition would make the second time different?</h2>
+  <p class="printonly small muted">City Intelligence Mastercourse · Section 3 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#efe8da"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">My case: the problem, the second time and the condition</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='policy'?'On Monday morning':'In your next study'}:</strong> ${role==='policy'?'apply the second-time test to one problem on your desk, and name the condition that was missing.':'ask of one finding you have seen twice: what changed between the first time and the second?'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
 }
-
-function checkMatch(qId,correctAnswers){
- var n=correctAnswers.length;
- var allCorrect=true;
- for(var i=1;i<=n;i++){
- var s=document.getElementById('m'+qId.slice(-1)+'-'+i);
- s.disabled=true;
- if(s.value===correctAnswers[i-1]) s.classList.add('correct');
- else{s.classList.add('wrong');allCorrect=false;}
- }
- document.getElementById('check-'+qId).disabled=true;
- showFeedback(qId,allCorrect);
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
 }
-
-function checkBlank(qId,acceptedAnswers){
- var input=document.getElementById('blank-'+qId);
- var val=input.value.trim().toLowerCase();
- var ok=acceptedAnswers.some(function(a){return val===a.toLowerCase()||val.includes(a.toLowerCase().split(' ')[0])});
- input.classList.add(ok?'correct':'wrong');
- input.disabled=true;
- document.querySelector('#'+qId+' .submit-blank').disabled=true;
- showFeedback(qId,ok);
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
 }
-
-function nextQ(c,n){
- document.getElementById('q'+c).classList.remove('active');
- document.getElementById('q'+n).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showResults(){
- document.getElementById('q10').classList.remove('active');
- document.getElementById('results').style.display='block';
- var pct=Math.round((state.correct/TOTAL)*100);
- var pass=pct>=70;
- document.getElementById('res-pct').textContent=pct+'%';
- document.getElementById('pass-badge').textContent=pass?'PASSED':'KEEP GOING';
- document.getElementById('pass-badge').className='pass-badge '+(pass?'pass':'fail');
- document.getElementById('res-title').textContent=pass?'Well done.':'Keep working at it.';
- document.getElementById('res-sub').textContent=pass?'You have a strong grasp of what city intelligence is — and what it requires structurally. Carry the four conditions forward as a diagnostic lens into Section 4.':'Review the concept map and the four conditions self-audit. The distinction between intelligence as a property of individual layers versus an emergent property of connections is the key insight to consolidate.';
- document.getElementById('res-correct').textContent=state.correct;
- document.getElementById('res-score').textContent=state.points;
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function retryQuiz(){
- state={answered:0,correct:0,points:0};
- updateProgress();
- document.getElementById('results').style.display='none';
- document.querySelectorAll('.q-card').forEach(function(c){c.classList.remove('active')});
- document.getElementById('q1').classList.add('active');
- document.querySelectorAll('.feedback-box').forEach(function(f){f.style.display='none'});
- document.querySelectorAll('.next-btn').forEach(function(b){b.style.display='none'});
- document.querySelectorAll('.opt').forEach(function(o){o.className='opt'});
- document.querySelectorAll('.tf-btn').forEach(function(b){b.className='tf-btn'});
- document.querySelectorAll('.blank-input').forEach(function(i){i.value='';i.className='blank-input';i.disabled=false});
- document.querySelectorAll('.submit-blank').forEach(function(b){b.disabled=false});
- document.querySelectorAll('.match-select').forEach(function(s){s.value='';s.className='match-select';s.disabled=false});
- document.querySelectorAll('.check-match-btn').forEach(function(b){b.disabled=false});
- document.querySelectorAll('.multi-opt').forEach(function(o){
- o.classList.remove('selected','correct','wrong','disabled');
- o.querySelector('.opt-marker').textContent='□';
- o.onclick=function(){toggleMulti(this)};
- });
- bindAll();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function bindAll(){
- var mcMap={'q2':'C','q4':'B','q6':'B','q8':'C','q9':'C','q10':'C'};
- for(var qId in mcMap){
- (function(id){
- document.getElementById('opts-'+id).querySelectorAll('.opt').forEach(function(o,i){
- o.onclick=function(){checkMC(id,this,String.fromCharCode(65+i))};
- });
- })(qId);
- }
-}
-bindAll();
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

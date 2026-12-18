@@ -1,335 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 2 · Synthesis Reflection</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2 · Synthesis Reflection · City Intelligence Mastercourse</title>
 <style>
-  :root {
-    --teal-dark: #0e3b2c;
-    --teal-mid: #15503c;
-    --teal: #b04522;
-    --teal-light: #d27a55;
-    --teal-pale: #efe8da;
-    --teal-faint: #f8f5ee;
-    --purple: #534AB7;
-    --purple-pale: #EEEDFE;
-    --coral: #D85A30;
-    --coral-pale: #FAECE7;
-    --amber: #BA7517;
-    --amber-pale: #FAEEDA;
-    --blue: #185FA5;
-    --blue-pale: #E6F1FB;
-    --pink: #993556;
-    --pink-pale: #FBEAF0;
-    --green: #3B6D11;
-    --green-pale: #EAF3DE;
-    --text: #0e3b2c;
-    --text-mid: #2e4a3f;
-    --text-muted: #5a6860;
-    --border: #e2d9c5;
-    --border-light: #efe9dc;
-    --bg: #f8f5ee;
-    --bg-soft: #fdfbf7;
-    --radius: 10px;
-    --radius-sm: 6px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family:'Work Sans','Helvetica Neue', Arial, sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.65; }
-  .page { max-width: 740px; margin: 0 auto; padding: 48px 24px 80px; }
 
-  .bm-label {
-    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .09em;
-    text-transform: uppercase; color: var(--teal-mid); background: var(--teal-pale);
-    padding: 5px 14px; border-radius: 20px; margin-bottom: 18px;
-  }
-  .bm-title { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 10px; letter-spacing: -.3px; }
-  .bm-sub { font-size: 14px; color: var(--text-muted); line-height: 1.65; max-width: 560px; margin-bottom: 20px; }
-  .intro-note {
-    background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: var(--radius);
-    padding: 16px 20px; font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 32px;
-  }
-
-  /* Progress bar */
-  .progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
-  .progress-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-  .progress-outer { flex: 1; height: 5px; background: var(--border-light); border-radius: 3px; overflow: hidden; }
-  .progress-inner { height: 100%; background: var(--teal); border-radius: 3px; transition: width .4s ease; width: 0%; }
-  .progress-pct { font-size: 12px; font-weight: 700; color: var(--teal); min-width: 36px; text-align: right; }
-
-  .divider { border: none; border-top: 1px solid var(--border-light); margin: 36px 0; }
-
-  /* Reflection blocks */
-  .r-block { margin-bottom: 28px; }
-  .r-num {
-    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--teal); margin-bottom: 6px;
-  }
-  .r-q { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 10px; font-family:'Fraunces',Georgia, serif; }
-  .r-why {
-    font-size: 13px; color: var(--text-muted); line-height: 1.65;
-    border-left: 2px solid var(--border); padding-left: 14px; margin-bottom: 14px;
-  }
-  .r-textarea {
-    width: 100%; background: var(--bg); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 12px 14px;
-    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
-    font-size: 14px; color: var(--text); line-height: 1.65;
-    resize: vertical; min-height: 80px;
-    transition: border-color .15s;
-    outline: none;
-  }
-  .r-textarea:focus { border-color: var(--teal-light); }
-  .r-textarea::placeholder { color: #b0b0b0; }
-
-  /* Diagnostic grid */
-  .grid-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 12px; line-height: 1.55; }
-  .diag-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 13px; }
-  .diag-table th {
-    background: var(--bg-soft); padding: 10px 12px; text-align: left;
-    font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--text-muted); border-bottom: 1px solid var(--border);
-  }
-  .diag-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
-  .diag-table tr:last-child td { border-bottom: none; }
-  .fm-tag {
-    display: inline-block; font-size: 11px; font-weight: 700;
-    padding: 3px 10px; border-radius: 12px; white-space: nowrap;
-  }
-  .t-pink { background: var(--pink-pale); color: var(--pink); }
-  .t-amber { background: var(--amber-pale); color: var(--amber); }
-  .t-blue { background: var(--blue-pale); color: var(--blue); }
-  .t-green { background: var(--green-pale); color: var(--green); }
-  .t-purple { background: var(--purple-pale); color: var(--purple); }
-  .diag-table select {
-    width: 100%; background: var(--bg-soft);
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 5px 8px; font-size: 12px; color: var(--text);
-    font-family:'Work Sans','Helvetica Neue', Arial, sans-serif;
-    outline: none; cursor: pointer;
-  }
-  .diag-table select:focus { border-color: var(--teal-light); }
-
-  /* Checklist */
-  .check-list { margin-bottom: 0; }
-  .check-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 12px 0; border-bottom: 1px solid var(--border-light);
-  }
-  .check-item:last-child { border-bottom: none; }
-  .check-item input[type="checkbox"] {
-    width: 17px; height: 17px; cursor: pointer;
-    flex-shrink: 0; margin-top: 1px;
-    accent-color: var(--teal);
-  }
-  .check-item label { font-size: 14px; color: var(--text); line-height: 1.55; cursor: pointer; }
-
-  /* Ready box */
-  .ready-box {
-    display: none; background: var(--teal-pale); border-radius: var(--radius);
-    padding: 28px 32px; text-align: center; margin-top: 32px;
-    border: 1px solid var(--teal-light);
-  }
-  .ready-text { font-size: 15px; color: var(--teal-dark); line-height: 1.7; margin-bottom: 0; }
-
-  @media (max-width: 560px) {
-    .bm-title { font-size: 22px; }
-    .diag-table th:nth-child(2) { display: none; }
-    .diag-table td:nth-child(2) { display: none; }
-  }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Reflection ==== */
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0;margin:0 0 4px}
+.bar{height:8px;background:#e6e0d3;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b04522,#d27a55);transition:width .3s}
+.progress span{font-size:13px;color:var(--muted)}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:0}
+.prompt small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.prompt h3{font:500 21px/1.3 var(--serif);margin:4px 0 6px}
+.prompt .from{font-size:13px;color:var(--muted);margin:0 0 8px}
+select,textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+select{max-width:340px;margin-bottom:8px}
+textarea{min-height:96px}
+select:focus,textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+table.grid{width:100%;border-collapse:collapse;font-size:15px}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:middle}
+table.grid th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.grid select{margin:0;max-width:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:4px;accent-color:#b04522}
+.ready{display:none;background:radial-gradient(120% 160% at 0% 50%,#15503c 0%,#061e16 75%);color:#ede5d3;border-radius:4px;padding:18px 22px;margin:22px 0}
+.ready h3{color:#de8a68;margin-bottom:6px}
+.ready p{margin:0;font:400 16px/1.5 var(--serif)}
+table.sec{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sec th,table.sec td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.sec th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.sec tr.now td{background:#fdf7f2}
+table.sec td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:680px){table.sec td:first-child{white-space:normal}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-
-  <div class="bm-label">Section 2</div>
-  <h1 class="bm-title">Synthesising your learning from Section 2</h1>
-  <p class="bm-sub">Five structured prompts to anchor what you've learned — and connect it to your own context. There are no correct answers. The value is in the honesty of your reflection.</p>
-  <div class="intro-note">
-    Allow 20–30 minutes. Work through each prompt before moving to the next. You can type your responses directly here, or use this as a guide for a written journal entry or team discussion.
-  </div>
-
-  <div class="progress-row">
-    <span class="progress-label">Your progress</span>
-    <div class="progress-outer"><div class="progress-inner" id="pbar"></div></div>
-    <span class="progress-pct" id="pct">0%</span>
-  </div>
-
-  <!-- REFLECTION 01 -->
-  <div class="r-block">
-    <p class="r-num">Reflection 01 — The paradox in your world</p>
-    <p class="r-q">In your city or institution, where do you see the data-impact paradox most clearly? What do you measure well — and what outcomes remain stubbornly unchanged despite good data?</p>
-    <p class="r-why">This section opened with a paradox: more data does not automatically lead to better outcomes. This prompt asks you to locate that paradox in your own experience — not as a global observation, but as a specific, nameable gap in your context.</p>
-    <textarea class="r-textarea" placeholder="Describe a specific area where data richness and outcome improvement have not gone together in your experience..." oninput="update()"></textarea>
-  </div>
-
-  <!-- REFLECTION 02 -->
-  <div class="r-block">
-    <p class="r-num">Reflection 02 — Naming the failure mode</p>
-    <p class="r-q">Of the five failure modes — fragmentation, over-measurement, translation gap, misaligned incentives, short-termism — which one is most present in the situation you described above? What evidence supports that diagnosis?</p>
-    <p class="r-why">Naming a failure mode is not about blame. It is about precision. The same problem can have very different solutions depending on which structural pattern is producing it. A translation gap requires different action than misaligned incentives — even when both produce the same surface symptom.</p>
-    <textarea class="r-textarea" placeholder="Name the failure mode and describe how it manifests in your specific context..." oninput="update()"></textarea>
-  </div>
-
-  <!-- REFLECTION 03 -->
-  <div class="r-block">
-    <p class="r-num">Reflection 03 — Your position in the chain</p>
-    <p class="r-q">In the data-to-impact chain — data → insight → decision → action → outcome — at which stage do you sit? And at which stage do you most often see the chain break?</p>
-    <p class="r-why">Understanding your position is not self-limiting — it is strategic. It tells you which relationships and interventions are within your sphere of influence, and where you need to work with others to keep the chain intact.</p>
-    <textarea class="r-textarea" placeholder="Describe your typical position in the chain, and where you most often see the chain break in your work..." oninput="update()"></textarea>
-  </div>
-
-  <!-- REFLECTION 04 -->
-  <div class="r-block">
-    <p class="r-num">Reflection 04 — One decision, reread</p>
-    <p class="r-q">Choose a specific decision made recently in your city or institution — one you were close to. Reread it through the lens of the five failure modes. Does the decision look different now? What would have changed if the dominant failure mode had been addressed?</p>
-    <p class="r-why">This is the hardest prompt — it asks not just to observe, but to imagine. What alternative was foreclosed by the failure mode? This is not about criticism. It is about building a more precise vocabulary for what went right, what went wrong, and what is still possible.</p>
-    <textarea class="r-textarea" style="min-height: 100px;" placeholder="Name the decision, describe it briefly, then apply the failure mode lens. What do you see that you didn't see before?" oninput="update()"></textarea>
-  </div>
-
-  <!-- REFLECTION 05 -->
-  <div class="r-block">
-    <p class="r-num">Reflection 05 — One thing you will do differently</p>
-    <p class="r-q">Based on your reflections above, name one concrete action you will take in the next 30 days. A question you will ask in a meeting, a conversation you will initiate, a dataset you will seek out, or a framing you will introduce. Make it specific and achievable.</p>
-    <p class="r-why">Learning without commitment to action is information, not intelligence. This course is designed to change how you judge and act — not only how you understand. This prompt is the bridge between insight and the world you return to.</p>
-    <textarea class="r-textarea" placeholder="Be specific: what will you do, when, and with whom? Which failure mode does this counter-move address?" oninput="update()"></textarea>
-  </div>
-
-  <hr class="divider">
-
-  <!-- DIAGNOSTIC GRID -->
-  <p class="grid-title">Diagnostic summary — for each failure mode, assess its presence and your priority for action in your current context</p>
-  <div style="overflow-x: auto; margin-bottom: 36px;">
-    <table class="diag-table">
-      <thead>
-        <tr>
-          <th style="width: 28%">Failure mode</th>
-          <th style="width: 18%">Type</th>
-          <th style="width: 27%">Presence in your context</th>
-          <th style="width: 27%">Priority for action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="fm-tag t-pink">Fragmentation</span></td>
-          <td style="color: var(--text-muted); font-size: 12px;">Structural</td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not present</option><option>Low presence</option><option>Moderate presence</option><option>High presence</option><option>Dominant pattern</option></select></td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not a priority now</option><option>Worth monitoring</option><option>Should address</option><option>Urgent action needed</option></select></td>
-        </tr>
-        <tr>
-          <td><span class="fm-tag t-amber">Over-measurement</span></td>
-          <td style="color: var(--text-muted); font-size: 12px;">Cognitive</td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not present</option><option>Low presence</option><option>Moderate presence</option><option>High presence</option><option>Dominant pattern</option></select></td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not a priority now</option><option>Worth monitoring</option><option>Should address</option><option>Urgent action needed</option></select></td>
-        </tr>
-        <tr>
-          <td><span class="fm-tag t-blue">Translation gap</span></td>
-          <td style="color: var(--text-muted); font-size: 12px;">Institutional</td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not present</option><option>Low presence</option><option>Moderate presence</option><option>High presence</option><option>Dominant pattern</option></select></td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not a priority now</option><option>Worth monitoring</option><option>Should address</option><option>Urgent action needed</option></select></td>
-        </tr>
-        <tr>
-          <td><span class="fm-tag t-green">Misaligned incentives</span></td>
-          <td style="color: var(--text-muted); font-size: 12px;">Political</td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not present</option><option>Low presence</option><option>Moderate presence</option><option>High presence</option><option>Dominant pattern</option></select></td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not a priority now</option><option>Worth monitoring</option><option>Should address</option><option>Urgent action needed</option></select></td>
-        </tr>
-        <tr>
-          <td><span class="fm-tag t-purple">Short-termism</span></td>
-          <td style="color: var(--text-muted); font-size: 12px;">Temporal</td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not present</option><option>Low presence</option><option>Moderate presence</option><option>High presence</option><option>Dominant pattern</option></select></td>
-          <td><select onchange="update()"><option value="">— select —</option><option>Not a priority now</option><option>Worth monitoring</option><option>Should address</option><option>Urgent action needed</option></select></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <hr class="divider">
-
-  <!-- CHECKLIST -->
-  <p style="font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Before moving to the quiz — a final self-check</p>
-  <div class="check-list" id="checklist">
-    <div class="check-item">
-      <input type="checkbox" id="c1" onchange="update()">
-      <label for="c1">I can name the five failure modes without looking at the framework</label>
-    </div>
-    <div class="check-item">
-      <input type="checkbox" id="c2" onchange="update()">
-      <label for="c2">I can identify at least one failure mode that is present in my current context</label>
-    </div>
-    <div class="check-item">
-      <input type="checkbox" id="c3" onchange="update()">
-      <label for="c3">I can describe the difference between data absence and the translation gap</label>
-    </div>
-    <div class="check-item">
-      <input type="checkbox" id="c4" onchange="update()">
-      <label for="c4">I have named one concrete action I will take in the next 30 days</label>
-    </div>
-    <div class="check-item">
-      <input type="checkbox" id="c5" onchange="update()">
-      <label for="c5">I understand that this course is not about more information — it is about better judgment</label>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 2 · Bonus Material 3</div>
+  <h1>Synthesis Reflection<span class="pq">From the five breaks to your own chain</span></h1>
+  <p class="lede">Five prompts, a grid of the five breaks and a short checklist. They ask where good data stopped in your own work, which break you meet most, and what you will look at differently on Monday. That is what you carry into the next section, where the four conditions under which a city learns answer these five breaks. Allow 20 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the hints for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge">From videos 1_1 and 1_2: a city can be data-rich and intelligence-poor. The chain breaks in five places, and each one can be seen.</div>
 
-  <div class="ready-box" id="readyBox">
-    <p class="ready-text">
-      Well done — you are ready for the Section 2 quiz.<br>
-      Carry your diagnostic summary with you. You will return to it as the course deepens into the City Intelligence Index and intervention design.
-    </p>
-  </div>
+  <div class="progress no-print"><div class="bar"><i id="pbar"></i></div><span id="pct">0% complete</span></div>
 
+  <section class="card" id="prompts"></section>
+
+  <section class="card">
+    <h2>Your chain, break by break</h2>
+    <p class="small muted">How often do you meet each break in your own work?</p>
+    <table class="grid"><thead><tr><th>Break</th><th>In my work</th></tr></thead><tbody id="grid"></tbody></table>
+    <div class="rl" id="gridnote"></div>
+  </section>
+
+  <section class="card">
+    <h2>Ready for the next section?</h2>
+    <div class="checks" id="checks"></div>
+  </section>
+
+  <div class="ready" id="readyBox"><h3>You are ready for the next section</h3><p id="readyText"></p></div>
+
+  <section class="card">
+    <h2>What each section has added</h2>
+    <table class="sec"><thead><tr><th>Section</th><th>What it added</th><th>The question it leaves you with</th></tr></thead><tbody>
+      <tr class="now"><td>2 · Why cities fail</td><td>A city can count more and see less. The chain from data to outcome breaks in five places: fragmentation, over-measurement, the translation gap, misaligned incentives and the short horizon.</td><td>Where does good data stop on its way to a change?</td></tr>
+      <tr><td>3 · What city intelligence is</td><td>Next: the four conditions under which a city learns.</td><td>—</td></tr>
+    </tbody></table>
+  </section>
+
+  <div class="actions no-print" style="display:flex;gap:10px"><button class="btn" onclick="window.print()">Save my reflection as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>
 </div>
+
 <script>
-function update() {
-  var texts = document.querySelectorAll('.r-textarea');
-  var selects = document.querySelectorAll('.diag-table select');
-  var checks = document.querySelectorAll('#checklist input[type="checkbox"]');
-
-  var textFilled = 0;
-  texts.forEach(function(t) { if (t.value.trim().length > 20) textFilled++; });
-
-  var selectFilled = 0;
-  selects.forEach(function(s) { if (s.value !== '') selectFilled++; });
-
-  var checkFilled = 0;
-  checks.forEach(function(c) { if (c.checked) checkFilled++; });
-
-  var total = texts.length + selects.length + checks.length;
-  var done = textFilled + selectFilled + checkFilled;
-  var pct = Math.round((done / total) * 100);
-
-  document.getElementById('pbar').style.width = pct + '%';
-  document.getElementById('pct').textContent = pct + '%';
-  document.getElementById('readyBox').style.display = (pct >= 75) ? 'block' : 'none';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const COL=['#185FA5','#534AB7','#3B6D11','#D85A30','#BA7517','#993556'];
+const PR=[{"id": "case", "from": "From video 1_1 and Where the Chain Breaks", "t": "A case of your own", "q": "Describe a decision or a finding, made with good data, that changed less than it should have. Where did the chain stop?", "h": {"policy": "Pick a decision you took part in. Name the link, and leave blame out of it.", "research": "Pick a finding of your own. Name the link where it stopped travelling."}}, {"id": "brk", "sel": true, "opts": ["Fragmentation", "Over-measurement", "The translation gap", "Misaligned incentives", "The short horizon"], "from": "From video 1_2 and the Chain Break Audit", "t": "The break you meet most", "q": "Choose the break you meet most often. Describe the last time it happened, and what it cost.", "h": {"policy": "A meeting, a report or a budget round. The cost can be time, money or trust.", "research": "A study, a dataset or a review. The cost can be a finding nobody used."}}, {"id": "three", "from": "From the Chain Break Audit", "t": "Three figures that would change something", "q": "Name three figures that would change your next decision, or your next conclusion. Who reports them today, if anyone?", "h": {"policy": "If you cannot name three, that is the over-measurement break at work.", "research": "Write the result that would change your mind, before the data arrive."}}, {"id": "floor", "from": "From video 0_2 and the translation gap", "t": "Two floors away", "q": "Who holds knowledge or decisions you need, and has never been in the room when your work is planned? What would you ask them first?", "h": {"policy": "A researcher, an analyst, a service manager in another department.", "research": "The person who decides on what you study, and when they decide."}}, {"id": "monday", "from": "Looking ahead to the next section", "t": "Monday morning", "q": "Write the one thing you will do differently on Monday morning, with a time and a person.", "h": {"policy": "One list compared, one recommendation given an owner, one review moved.", "research": "One decision date found, one result named in advance, one conversation booked."}}];
+const ROWS=["Fragmentation", "Over-measurement", "The translation gap", "Misaligned incentives", "The short horizon"];
+const RCOL=["#185FA5", "#BA7517", "#534AB7", "#D85A30", "#3B6D11"];
+const GOPT=["Often", "Sometimes", "Rarely", "Not sure"];const CH=["I can name a case where good data changed less than it should have.", "I know the link where my chain breaks first.", "I can name the three figures that would change my next decision or conclusion.", "I know who two floors away holds what I need.", "I have one action for Monday, with a time and a person."];const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s1_bm3',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={t:{},s:{},g:{},c:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function draw(){
+  $('#prompts').innerHTML=PR.map((p,i)=>`<div class="prompt"><small>Reflection ${String(i+1).padStart(2,'0')}</small><h3>${p.t}</h3><p class="from">${p.from}</p><p style="margin:0 0 10px">${esc(p.q)}</p>
+   ${p.sel?`<select data-s="${p.id}" aria-label="${p.t}"><option value="">Choose…</option>${(p.opts||N).map(n=>`<option ${S.s[p.id]===n?'selected':''}>${n}</option>`).join('')}</select>`:''}
+   <textarea data-t="${p.id}" placeholder="Write a few sentences…">${esc(S.t[p.id]||'')}</textarea>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(p.h[role])}</div></div>`).join('');
+  $('#grid').innerHTML=ROWS.map((n,i)=>`<tr><td><span class="dot" style="background:${RCOL[i]}"></span>${n}</td><td><select data-g="${i}" class="gsel" aria-label="${n}"><option value="">Choose…</option>${GOPT.map(o=>`<option ${S.g[i]===o?'selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('');
+  $('#checks').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${S.c.includes(i)?'checked':''}> ${c}</label>`).join('');
+  $$('[data-t]').forEach(e=>e.oninput=()=>{S.t[e.dataset.t]=e.value;save();update()});
+  $$('[data-s]').forEach(e=>e.onchange=()=>{S.s[e.dataset.s]=e.value;save();update()});
+  $$('[data-g]').forEach(e=>e.onchange=()=>{S.g[e.dataset.g]=e.value;save();update()});
+  $$('[data-c]').forEach(e=>e.onchange=()=>{const i=+e.dataset.c;S.c=e.checked?[...new Set([...S.c,i])]:S.c.filter(x=>x!==i);save();update()});
+  update();
 }
+function update(){
+  const texts=$$('[data-t]'),sels=$$('select'),checks=$$('[data-c]');
+  const done=texts.filter(t=>t.value.trim().length>20).length+sels.filter(s=>s.value!=='').length+checks.filter(c=>c.checked).length;
+  const pct=Math.round(done/(texts.length+sels.length+checks.length)*100);
+  $('#pbar').style.width=pct+'%';$('#pct').textContent=pct+'% complete';
+  $('#readyBox').style.display=pct>=75?'block':'none';
+  const d=S.s.brk,o=ROWS.filter((_,i)=>S.g[i]==='Often'),un=ROWS.filter((_,i)=>!S.g[i]);
+  $('#readyText').textContent=`Take your case${d?', and '+d.toLowerCase()+',':''} into the next section, where four conditions explain why some cities learn and others repeat the same mistakes.`;
+  $('#gridnote').innerHTML=`<strong>${ROLES[role]}:</strong> `+(un.length===5?'Mark how often you meet each break.':o.length>1?(role==='policy'?`${o.length} marked often. Start with the one earliest in the chain: fragmentation before over-measurement, translation before incentives.`:`${o.length} marked often. Start where your evidence is lost first.`):o.length===1?(role==='policy'?`Start with ${o[0].toLowerCase()}. Choose one meeting where you will watch for its sign.`:`Start with ${o[0].toLowerCase()}. Choose one study where you will watch for its sign.`):(role==='policy'?'Nothing marked often. Ask a colleague in another department to mark the grid, and compare.':'Nothing marked often. Ask a policymaker who uses your work to mark the grid, and compare.'));
+}
+$('#reset').onclick=()=>{if(confirm('Clear all your answers on this page?')){S={t:{},s:{},g:{},c:[]};save();draw()}};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+try{const a=JSON.parse(localStorage.getItem('cim_s1_bm2')||'null');if(a&&a.a&&!Object.values(S.g).some(x=>x)){a.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const m=v.reduce((s,x)=>s+x,0)/(v.length*2);S.g[i]=m>=.6?'Often':m>=.3?'Sometimes':'Rarely'}});save()}const b=JSON.parse(localStorage.getItem('cim_s1_bm1')||'null');if(b&&!S.t.case&&(b.case||'').trim()){S.t.case=b.case.trim();save()}}catch(e){}draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

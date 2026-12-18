@@ -1,354 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 4 · — City Intelligence Concept Map</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 · Four Conditions Map · City Intelligence Mastercourse</title>
 <style>
- :root {
- --teal-dark: #0e3b2c; --teal-mid: #15503c; --teal: #b04522;
- --teal-light: #d27a55; --teal-pale: #efe8da; --teal-faint: #f8f5ee;
- --purple: #534AB7; --purple-pale: #EEEDFE;
- --amber: #BA7517; --amber-pale: #FAEEDA;
- --blue: #185FA5; --blue-pale: #E6F1FB;
- --coral: #D85A30; --coral-pale: #FAECE7;
- --text: #0e3b2c; --text-mid: #2e4a3f; --text-muted: #5a6860;
- --border: #e2d9c5; --border-light: #efe9dc;
- --bg: #f8f5ee; --bg-soft: #fdfbf7;
- --radius: 10px; --radius-sm: 6px;
- }
- * { box-sizing: border-box; margin: 0; padding: 0; }
- body { font-family:'Work Sans','Helvetica Neue', Arial, sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.65; }
- .page { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
- .bm-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--teal-mid); background: var(--teal-pale); padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; }
- .bm-title { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 10px; letter-spacing: -.3px; font-family:'Fraunces',Georgia, serif; }
- .bm-sub { font-size: 14px; color: var(--text-muted); line-height: 1.65; max-width: 580px; margin-bottom: 32px; }
- .sec-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin: 32px 0 14px; display: flex; align-items: center; gap: 10px; }
- .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
- .divider { border: none; border-top: 1px solid var(--border-light); margin: 36px 0; }
 
- /* THE MAP */
- .map-wrap { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 8px; }
- .map-intro { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 28px; text-align: center; }
- .map-grid { display: grid; grid-template-columns: 1fr 60px 1fr; grid-template-rows: auto 60px auto; gap: 0; align-items: center; justify-items: center; }
- .map-node { border-radius: var(--radius); padding: 18px 16px; width: 100%; cursor: pointer; transition: all .2s; border: 2px solid transparent; }
- .map-node:hover { transform: translateY(-2px); }
- .map-node.active { border-width: 2px; }
- .node-num { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
- .node-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
- .node-sub { font-size: 12px; line-height: 1.5; }
-
- .node-data { background: var(--blue-pale); }
- .node-data .node-num { color: var(--blue); }
- .node-data .node-title { color: #0C447C; }
- .node-data .node-sub { color: var(--blue); }
- .node-data.active { border-color: var(--blue); }
-
- .node-gov { background: var(--purple-pale); }
- .node-gov .node-num { color: var(--purple); }
- .node-gov .node-title { color: #3C3489; }
- .node-gov .node-sub { color: var(--purple); }
- .node-gov.active { border-color: var(--purple); }
-
- .node-decision { background: var(--amber-pale); }
- .node-decision .node-num { color: var(--amber); }
- .node-decision .node-title { color: #633806; }
- .node-decision .node-sub { color: var(--amber); }
- .node-decision.active { border-color: var(--amber); }
-
- .node-outcome { background: var(--teal-pale); }
- .node-outcome .node-num { color: var(--teal-mid); }
- .node-outcome .node-title { color: var(--teal-dark); }
- .node-outcome .node-sub { color: var(--teal-mid); }
- .node-outcome.active { border-color: var(--teal); }
-
- .node-intel { background: var(--coral-pale); border: 2px dashed #F0997B; }
- .node-intel .node-num { color: var(--coral); }
- .node-intel .node-title { color: #712B13; font-size: 14px; }
- .node-intel .node-sub { color: var(--coral); }
- .node-intel.active { border-style: solid; border-color: var(--coral); }
-
- .arrow-h { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 20px; }
- .arrow-v { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 20px; writing-mode: vertical-lr; height: 60px; }
- .center-cell { grid-column: 2; grid-row: 2; display: flex; align-items: center; justify-content: center; }
-
- /* Detail panel */
- .detail-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; min-height: 120px; margin-top: 16px; transition: all .2s; }
- .dp-empty { text-align: center; color: var(--text-muted); font-size: 14px; padding: 16px 0; font-style: italic; }
- .dp-label { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 8px; }
- .dp-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; font-family:'Fraunces',Georgia, serif; }
- .dp-desc { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin-bottom: 16px; }
- .dp-audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
- .dp-aud { border-radius: var(--radius-sm); padding: 14px; }
- .dp-aud.pm { background: var(--teal-faint); border: 1px solid var(--teal-pale); }
- .dp-aud.rs { background: #F5F0FF; border: 1px solid #D8D4F8; }
- .dp-aud-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
- .dp-aud.pm .dp-aud-label { color: var(--teal-mid); }
- .dp-aud.rs .dp-aud-label { color: var(--purple); }
- .dp-aud-text { font-size: 13px; line-height: 1.6; color: var(--text-mid); }
- .dp-question { margin-top: 16px; background: var(--bg-soft); border-radius: var(--radius-sm); padding: 14px 16px; }
- .dp-q-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
- .dp-q-text { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; font-family:'Fraunces',Georgia, serif; }
-
- /* Connections section */
- .conn-intro { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px; }
- .conn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
- .conn-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
- .conn-from-to { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
- .conn-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; }
- .conn-tag.blue { background: var(--blue-pale); color: var(--blue); }
- .conn-tag.purple { background: var(--purple-pale); color: var(--purple); }
- .conn-tag.amber { background: var(--amber-pale); color: var(--amber); }
- .conn-tag.teal { background: var(--teal-pale); color: var(--teal-mid); }
- .conn-tag.coral { background: var(--coral-pale); color: var(--coral); }
- .conn-arrow { color: var(--text-muted); font-size: 13px; }
- .conn-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
- .conn-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
- .conn-break { background: #FFF5F5; border-color: #efc9b8; }
- .conn-break .conn-title { color: #991B1B; }
-
- /* Key insight box */
- .insight-box { background: var(--teal-pale); border-radius: var(--radius); padding: 24px 28px; margin: 32px 0; border-left: 4px solid var(--teal); }
- .insight-label { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 8px; }
- .insight-text { font-size: 16px; font-style: italic; color: var(--teal-dark); line-height: 1.65; font-family:'Fraunces',Georgia, serif; }
-
- @media(max-width:560px) {
- .dp-audiences, .conn-grid { grid-template-columns: 1fr; }
- .map-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 12px; }
- .arrow-h, .arrow-v, .center-cell { display: none; }
- }
-
- /* ===== PDF / PRINT ===== */
- .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
- .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s;letter-spacing:.01em}
- .pdf-btn:hover{background:var(--teal-mid)}
- .pdf-btn svg{width:16px;height:16px;flex-shrink:0}
- .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
- @media print{
- .pdf-btn-wrap,.progress-row,.aud-toggle,.check-item,.ready-box,.forward-box,
- .bm-label,button,.next-btn,.retry-btn,.results-detail,.pass-badge,
- .tc-header .tc-toggle,.sev-btns,.check-match-btn,.submit-blank,
- .gap-opt.disabled-opt,.psel-btn,.trap-btn,.nav-btn{display:none!important}
- body{background:#fff!important;font-size:13px;line-height:1.6;color:#0e3b2c}
- .page,.quiz-wrap{max-width:100%!important;padding:20px!important}
- textarea,input[type=text],.blank-input{border:none!important;background:transparent!important;padding:4px 0!important;resize:none!important;min-height:0!important;font-size:13px!important;color:#0e3b2c!important}
- .r-block,.seq-block,.canvas-section,.audit-block,.threat-card,.an-card,
- .brief-out,.brief-row,.csum-row,.op-row,.summary-card,.seq-step{break-inside:avoid}
- .tc-body{display:block!important}
- .bm-title,.q-title{font-size:20px!important}
- .r-q,.q-text{font-size:15px!important}
- .results-circle{display:none!important}
- .results-card{display:block!important;border:none!important;padding:0!important}
- .results-title{font-size:18px!important}
- .feedback-box{font-size:12px!important}
- .opt.correct{background:#f3ede2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .opt.wrong{background:#fbefe9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- h1,h2,h3{break-after:avoid}
- a[href]:after{content:''}
- }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.mt{display:grid;grid-template-columns:1.1fr 1.4fr;gap:8px 12px;align-items:center;margin-top:8px}
+.mt .b{font:600 14px var(--sans);color:#9a3a1a}
+.mt select{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px;font:14px var(--sans);background:#fff}
+.ok{color:#2c5a12;font-weight:600}.no{color:#9a3a1a;font-weight:600}
+@media (max-width:680px){.mt{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 3 · Bonus Material 1</div>
+  <h1>Four Conditions Map<span class="pq">Which condition answers which break?</span></h1>
+  <p class="lede">The previous section named five places the chain from data to outcome breaks. This section names four conditions under which a city learns: circulation, feedback, alignment and time horizon. First, match each break to the condition that answers it. Then open each condition, with its test and what it would mean for City A. Finish with the second-time test on a problem from your own city.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
+    </div>
+  </div>
+  <div class="bridge">From video 2_1: a city is intelligent to the degree that what it learns changes what it does next.</div>
 
- <div class="bm-label">What city intelligence actually is · City intelligence concept map</div>
- <h1 class="bm-title">City intelligence concept map</h1>
- <p class="bm-sub">An interactive framework showing how data, governance, decision-making, and outcomes connect — and where intelligence emerges or breaks down. Click each node to explore its role in the system.</p>
+  <section class="card">
+    <h2>1 · Match the break to the condition</h2>
+    <p class="small muted" style="margin:0">One condition answers two breaks.</p>
+    <div class="mt" id="mt"></div>
+    <div class="actions no-print"><button class="btn" id="check">Check my matches</button></div>
+    <div id="mres"></div>
+  </section>
 
- <div class="sec-label">The map — click any node to explore</div>
+  <section class="card">
+    <h2>2 · The four conditions</h2>
+    <div class="brk" id="brk" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div id="bpanel"></div>
+  </section>
 
- <div class="map-wrap">
- <p class="map-intro">City intelligence is not found in any single component. It lives in the connections between them.</p>
- <div class="map-grid">
- <div class="map-node node-data" id="n-data" onclick="showNode('data')">
- <p class="node-num">Layer 01</p>
- <p class="node-title">Data & information</p>
- <p class="node-sub">What the system knows</p>
- </div>
- <div class="arrow-h">→</div>
- <div class="map-node node-gov" id="n-gov" onclick="showNode('gov')">
- <p class="node-num">Layer 02</p>
- <p class="node-title">Governance & institutions</p>
- <p class="node-sub">Who interprets & decides</p>
- </div>
- <div class="arrow-v">↓</div>
- <div class="center-cell">
- <div class="map-node node-intel" id="n-intel" onclick="showNode('intel')" style="width:120px;text-align:center;">
- <p class="node-num">Emerges</p>
- <p class="node-title">City intelligence</p>
- </div>
- </div>
- <div class="arrow-v">↓</div>
- <div class="map-node node-outcome" id="n-outcome" onclick="showNode('outcome')">
- <p class="node-num">Layer 04</p>
- <p class="node-title">Outcomes & impact</p>
- <p class="node-sub">What changes in people's lives</p>
- </div>
- <div class="arrow-h" style="transform:rotate(180deg)">→</div>
- <div class="map-node node-decision" id="n-decision" onclick="showNode('decision')">
- <p class="node-num">Layer 03</p>
- <p class="node-title">Decision & action</p>
- <p class="node-sub">What the system does</p>
- </div>
- </div>
- </div>
+  <section class="card">
+    <h2>3 · The second-time test</h2>
+    <label class="f" for="prob">A problem that has come back to your city, your desk or your research more than once</label>
+    <textarea id="prob" placeholder="City A: older residents with several needs falling between services, every winter."></textarea>
+    <label class="f" for="diff">What, if anything, was different the second time?</label>
+    <textarea id="diff" placeholder="Nothing in how services worked together. The same three lists, the same three reports."></textarea>
+    <label class="f" for="cond">The condition that was missing</label>
+    <select class="sel" id="cond"></select>
+    <div class="auto" id="verdict"></div>
+  </section>
 
- <div class="detail-panel" id="detail-panel">
- <p class="dp-empty">Select any node above to explore its role in the city intelligence system.</p>
- </div>
+  <section class="card">
+    <h2>Your second-time test, on one page</h2>
+    <p class="small muted">Take it into the Four Conditions Audit.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
- <div class="insight-box">
- <p class="insight-label">The core insight</p>
- <p class="insight-text">"Intelligence does not live in any single layer. It emerges — or fails to emerge — from the quality of the connections between them. A city can be data-rich, well-governed, decisive, and still produce poor outcomes if these layers are not genuinely connected."</p>
- </div>
-
- <div class="sec-label">Where connections break</div>
- <p class="conn-intro">Intelligence breaks down at the transitions between layers — not usually inside them. Here are the four most common break points, and what they produce.</p>
-
- <div class="conn-grid">
- <div class="conn-card conn-break">
- <div class="conn-from-to">
- <span class="conn-tag blue">Data</span>
- <span class="conn-arrow">→ ✕ →</span>
- <span class="conn-tag purple">Governance</span>
- </div>
- <p class="conn-title">Data that is never interpreted</p>
- <p class="conn-desc">Information is produced but never reaches the institutions that could use it. The result: evidence-free decisions made by people who don't know what the system knows.</p>
- </div>
- <div class="conn-card conn-break">
- <div class="conn-from-to">
- <span class="conn-tag purple">Governance</span>
- <span class="conn-arrow">→ ✕ →</span>
- <span class="conn-tag amber">Decision</span>
- </div>
- <p class="conn-title">Interpretation that never becomes action</p>
- <p class="conn-desc">Institutions understand the problem — committees, reports, consultations — but cannot translate understanding into coordinated action. Analysis paralysis at scale.</p>
- </div>
- <div class="conn-card conn-break">
- <div class="conn-from-to">
- <span class="conn-tag amber">Decision</span>
- <span class="conn-arrow">→ ✕ →</span>
- <span class="conn-tag teal">Outcome</span>
- </div>
- <p class="conn-title">Action without measurable impact</p>
- <p class="conn-desc">Decisions are implemented but outcomes are never tracked. Without measurement, the system cannot learn whether the action worked — and cannot course-correct.</p>
- </div>
- <div class="conn-card conn-break">
- <div class="conn-from-to">
- <span class="conn-tag teal">Outcome</span>
- <span class="conn-arrow">→ ✕ →</span>
- <span class="conn-tag blue">Data</span>
- </div>
- <p class="conn-title">The broken feedback loop</p>
- <p class="conn-desc">Outcomes are visible but the system doesn't feed them back into data collection. The next cycle starts from the same baseline, repeating the same patterns. Learning stops.</p>
- </div>
- </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. City A is a real city from the City Intelligence Index, version 1, shown without its name. Its departments and residents are imagined for this course. The figure on feedback is a type average for smaller capitals and city-states, 2020 to 2024.</p>
 </div>
 
 <script>
-var nodes = {
- data: {
- color: 'var(--blue)', labelColor: 'var(--blue)', bgLabel: 'var(--blue-pale)',
- label: 'Layer 01 — Data & information',
- title: 'What the system knows',
- desc: 'Data and information are the raw material of city intelligence — but they are only the starting point. This layer includes quantitative indicators, research evidence, citizen feedback, operational data, and the "weak signals" that precede visible change. The critical question at this layer is not how much data exists, but whether it is accessible, integrated, and connected to the institutions that need it.',
- pm: 'Ask which data in your institution is trapped in silos — never seen by the people whose decisions it should inform. The most important data is often the data that never moves.',
- rs: 'Consider whether your research outputs are entering the system as usable information — or whether they exist in a form that the governance layer cannot access or interpret.',
- q: 'In your context: which piece of data or evidence, if it were genuinely circulating, would change the most important decision currently being made?'
- },
- gov: {
- color: 'var(--purple)', labelColor: 'var(--purple)', bgLabel: 'var(--purple-pale)',
- label: 'Layer 02 — Governance & institutions',
- title: 'Who interprets and decides',
- desc: 'Governance is the interpretive layer — it is where data becomes meaning, and meaning becomes intention. This layer includes formal institutions, policy processes, political mandates, inter-departmental coordination, and the informal structures of power that shape what gets prioritised. A governance layer can be well-resourced and still fail at this function — if it lacks the mechanisms to integrate evidence, coordinate across departments, or translate understanding into direction.',
- pm: 'Where in your governance structure does interpretation actually happen? Is there a formal mechanism for translating evidence into decision-ready framing — or does this happen informally, inconsistently, or not at all?',
- rs: 'Governance is not just the formal institutional architecture. It includes the informal relationships, cultures of evidence use, and political incentive structures that determine whether your findings enter the interpretive layer or bypass it entirely.',
- q: 'In your context: where does evidence arrive in your governance structure — and at what point does the interpretation process break down or get distorted?'
- },
- decision: {
- color: 'var(--amber)', labelColor: 'var(--amber)', bgLabel: 'var(--amber-pale)',
- label: 'Layer 03 — Decision & action',
- title: 'What the system does',
- desc: 'Decision and action is where intention becomes intervention. This layer includes policy design, resource allocation, implementation, coordination across actors, and the moment where political will either materialises or dissolves. It is the most visible layer — and the most politically loaded. The failure mode at this layer is not usually a lack of will but a structural disconnection: decisions made without the evidence from Layer 01, or without the coordination mechanisms from Layer 02.',
- pm: 'Think about the last significant decision your institution made. Was it genuinely connected to the interpretive layer — or did it run ahead of the evidence, driven by urgency, visibility, or political timing?',
- rs: 'Decision and action is the layer where your research either matters or doesn\'t. The question is not whether the decision-makers had access to the evidence — it is whether the decision process was designed to integrate it.',
- q: 'In your context: what structural barrier most commonly prevents well-informed governance from producing well-designed decisions?'
- },
- outcome: {
- color: 'var(--teal-mid)', labelColor: 'var(--teal-mid)', bgLabel: 'var(--teal-pale)',
- label: 'Layer 04 — Outcomes & impact',
- title: 'What changes in people\'s lives',
- desc: 'Outcomes are not outputs. An output is what a system produces — a policy, a report, a service. An outcome is what changes in the lives of the people the system serves. This distinction is foundational to city intelligence. Intelligent systems measure outcomes — health, resilience, trust, social cohesion, life chances — not just the activities that are supposed to produce them. And crucially: they feed those outcomes back into Layer 01, closing the loop.',
- pm: 'In your reporting and evaluation culture: are you measuring outputs (what was delivered) or outcomes (what changed)? The answer determines whether your system can learn.',
- rs: 'The most important research contribution at this layer is not producing outcome data — it is designing the measurement frameworks that make outcome tracking possible, sustained, and connected to the decision cycle.',
- q: 'In your context: name one outcome that is genuinely felt by the communities your institution serves — but that is currently not measured, tracked, or fed back into the system.'
- },
- intel: {
- color: 'var(--coral)', labelColor: 'var(--coral)', bgLabel: 'var(--coral-pale)',
- label: 'City intelligence — the emergent property',
- title: 'Intelligence is what emerges from connection',
- desc: 'City intelligence is not a layer — it is what happens when the four layers are genuinely connected. It is the emergent property of a system in which data flows into governance, governance shapes decision, decision produces measurable outcomes, and outcomes feed back into data. No single layer, however strong, produces intelligence on its own. A city with excellent data but weak governance is not intelligent. A city with decisive action but no outcome measurement is not intelligent. Intelligence requires the whole circuit to be live.',
- pm: 'The practical implication: you cannot build city intelligence by investing in one layer alone. Improving data without improving the interpretive capacity of governance will not produce better decisions. Improving governance without closing the feedback loop from outcomes will not produce learning.',
- rs: 'For researchers, city intelligence is both a subject of study and a condition for your research to have impact. Understanding which layer is strongest and which is weakest in your study context is as important as the quality of your methodology.',
- q: 'In your context: which connection in the circuit is currently the weakest — and what is the most realistic first step to strengthen it?'
- }
-};
-
-function showNode(id) {
- var n = nodes[id];
- var nodeIds = ['data','gov','decision','outcome','intel'];
- nodeIds.forEach(function(nid) {
- document.getElementById('n-' + nid).classList.remove('active');
- });
- document.getElementById('n-' + id).classList.add('active');
- var panel = document.getElementById('detail-panel');
- panel.innerHTML =
- '<p class="dp-label" style="color:' + n.labelColor + '">' + n.label + '</p>' +
- '<p class="dp-title">' + n.title + '</p>' +
- '<p class="dp-desc">' + n.desc + '</p>' +
- '<div class="dp-audiences">' +
- '<div class="dp-aud pm"><p class="dp-aud-label">For policymakers</p><p class="dp-aud-text">' + n.pm + '</p></div>' +
- '<div class="dp-aud rs"><p class="dp-aud-label">For researchers</p><p class="dp-aud-text">' + n.rs + '</p></div>' +
- '</div>' +
- '<div class="dp-question"><p class="dp-q-label">Diagnostic question</p><p class="dp-q-text">' + n.q + '</p></div>';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const BR=['Fragmentation','Over-measurement','The translation gap','Misaligned incentives','The short horizon'];
+const ANS=[0,1,2,2,3];
+const C=[
+ {n:'Circulation',d:'Information moves: across departments, to the people who decide, in time for the decision.',test:'Could two departments that serve the same people compare their lists this week?',absent:'Each department’s report is accurate and nobody sees the whole.',a:'Health, social services and housing share one list of residents with several needs, and one person owns it.',policy:'Name the two departments that serve the same people as yours, and the date their lists were last compared.',research:'Name the dataset held by the service that acts on your findings, and whether you can link to it.'},
+ {n:'Feedback',d:'The city hears what its actions produced, including from the people on the receiving end. Once you know which figures respond to what you do, you know which three to watch.',test:'Does anyone report what changed for residents to the team that delivered the service?',absent:'Activity is counted and outcomes are not. In the smaller capitals and city-states, residents’ satisfaction with the time local administration takes to solve a request was among the measures that fell most, 2020 to 2024, in the pillar that reads how institutions work.',a:'Once a year, the team that runs the shared list hears from residents on it: did anything get easier?',policy:'Ask which result of your last programme reached the people who delivered it.',research:'Ask whether your findings reach the people whose work they describe.'},
+ {n:'Alignment',d:'The people who know are connected to the people who decide, and rewarded for the same outcome.',test:'Does the evaluation arrive before the budget, and is the department judged on the outcome the evaluation measures?',absent:'Evaluations arrive after decisions, and teams are rewarded for what is easiest to move.',a:'The home-care evaluation delivers an interim reading in May. Health and social services are judged on one shared outcome: residents who stop coming back.',policy:'Ask what your team is rewarded for, and whether the evaluation measures the same thing.',research:'Ask who decides on your topic, when, and what they are judged on.'},
+ {n:'Time horizon',d:'The city protects the long view. The review comes after the effect could show, and a fast signal carries the programme until then.',test:'When could your programme first show its effect, and when is it reviewed?',absent:'Every programme is judged before it could have worked.',a:'The prevention programme is reviewed after three years, with a fast signal reported every quarter until then.',policy:'Write down when each programme could first show its effect, and check the review date against it.',research:'Say which outcomes your study period can see, and plan follow-up for the rest.'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s2_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>({g:[null,null,null,null,null],done:false,c:0,prob:'',diff:'',cond:''});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{const p=JSON.parse(localStorage.getItem('cim_s1_bm1')||'null');if(p&&!S.prob&&(p.case||'').trim())S.prob=p.case.trim()}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function match(){
+  $('#mt').innerHTML=BR.map((b,i)=>`<div class="b">${b}</div><select data-g="${i}" aria-label="Condition that answers ${b}"><option value="">Choose a condition…</option>${C.map((c,j)=>`<option value="${j}" ${S.g[i]===j?'selected':''}>${c.n}</option>`).join('')}</select>`).join('');
+  $$('[data-g]').forEach(s=>s.onchange=e=>{S.g[+s.dataset.g]=e.target.value===''?null:+e.target.value;save()});
+  if(!S.done){$('#mres').innerHTML='';return}
+  const n=S.g.filter((v,i)=>v===ANS[i]).length;
+  $('#mres').innerHTML=`<div class="panel"><h3>${n} of 5 matched.</h3>${BR.map((b,i)=>`<p style="margin:0 0 4px">${b} → <span class="${S.g[i]===ANS[i]?'ok':'no'}">${C[ANS[i]].n}</span></p>`).join('')}<p style="margin:8px 0 0">Alignment answers two breaks: the translation gap and misaligned incentives. Both are about the people who know and the people who decide pulling in different directions.</p><p style="margin:8px 0 0"><strong>${ROLES[role]}:</strong> ${role==='policy'?'When you meet a break, ask which condition is missing, and build that. Fixing the symptom brings the break back next year.':'A break is an observation. A missing condition is an explanation you can test.'}</p></div>`;
 }
+function conds(){
+  $('#brk').innerHTML=C.map((c,i)=>`<button type="button" data-b="${i}" aria-pressed="${S.c===i}">${c.n}</button>`).join('');
+  $$('[data-b]').forEach(x=>x.onclick=()=>{S.c=+x.dataset.b;save();conds()});
+  const c=C[S.c],ans=BR.filter((_,i)=>ANS[i]===S.c);
+  $('#bpanel').innerHTML=`<div class="panel"><h3>${c.n}</h3><p>${c.d}</p><p><b>Answers:</b> ${ans.join(' and ').toLowerCase()}.</p><p><b>The test:</b> ${c.test}</p><p><b>When it is missing:</b> ${c.absent}</p><p><b>In City A, it would look like this:</b> ${c.a}</p><p style="margin:0"><strong>${ROLES[role]}:</strong> ${c[role]}</p></div>`;
+}
+function test(){
+  $('#prob').value=S.prob;$('#diff').value=S.diff;
+  $('#cond').innerHTML='<option value="">Choose a condition…</option>'+C.map(c=>`<option ${S.cond===c.n?'selected':''}>${c.n}</option>`).join('');
+  const c=C.find(x=>x.n===S.cond);
+  $('#verdict').innerHTML=!c?'Choose the condition that was missing to see the test to apply next time.':`<b>Next time, apply the test for ${c.n.toLowerCase()}:</b> ${c.test}<br><br><strong>${ROLES[role]}:</strong> ${c[role]}`;
+}
+function note(){
+  const c=C.find(x=>x.n===S.cond);
+  $('#note').textContent=`The second-time test · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+The problem: ${S.prob.trim()||'…'}
+What was different the second time: ${S.diff.trim()||'…'}
+The condition that was missing: ${S.cond||'…'}
+${c?'Test for next time: '+c.test:''}`;
+}
+function draw(){match();conds();test();note()}
+$('#check').onclick=()=>{S.done=true;save();match()};
+$('#prob').oninput=e=>{S.prob=e.target.value;save();note()};
+$('#diff').oninput=e=>{S.diff=e.target.value;save();note()};
+$('#cond').onchange=e=>{S.cond=e.target.value;save();test();note()};
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S=blank();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-
- <div class="pdf-btn-wrap">
- <button class="pdf-btn" onclick="window.print()">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
- Save my answers as PDF
- </button>
- <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
- </div>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
