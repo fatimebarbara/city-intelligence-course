@@ -1,442 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Application and certification · Reading your city's trajectory</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 12 · Reading Your City’s Trajectory · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;
-    --blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;
-    --green:#3B6D11;--green-pale:#EAF3DE;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 
-  /* Header */
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
-  .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:32px}
-
-  /* Tab nav */
-  .tab-nav{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
-  .tab-btn{flex:1;padding:11px 6px;text-align:center;cursor:pointer;background:var(--bg-soft);border:none;border-right:1px solid var(--border);font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600;color:var(--text-muted);transition:all .15s;line-height:1.3}
-  .tab-btn:last-child{border-right:none}
-  .tab-btn.active{background:var(--teal);color:#fff}
-  .tab-btn:hover:not(.active){background:var(--bg);color:var(--text)}
-  .tab-panel{display:none}
-  .tab-panel.active{display:block}
-
-  /* Section dividers */
-  .sec-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:28px 0 14px;display:flex;align-items:center;gap:10px}
-  .sec-head::after{content:'';flex:1;height:1px;background:var(--border-light)}
-
-  /* Core concept cards */
-  .concept-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px}
-  .cc-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
-  .cc-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:12px;flex-shrink:0;margin-top:2px}
-  .leading .cc-badge{background:var(--green-pale);color:var(--green)}
-  .lagging .cc-badge{background:var(--blue-pale);color:var(--blue)}
-  .watch .cc-badge{background:var(--amber-pale);color:var(--amber)}
-  .limit .cc-badge{background:var(--purple-pale);color:var(--purple-mid)}
-  .cc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
-  .cc-sub{font-size:12px;color:var(--text-muted);font-style:italic}
-  .cc-body{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:10px}
-  .cc-example{background:var(--bg-soft);border-radius:var(--radius-sm);padding:10px 13px;font-size:12px;line-height:1.6;color:var(--text-muted);border-left:3px solid var(--border)}
-  .cc-example strong{color:var(--text-mid)}
-
-  /* Pillar signal table */
-  .signal-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
-  .signal-table th{background:var(--bg-soft);padding:8px 12px;text-align:left;font-weight:700;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
-  .signal-table td{padding:9px 12px;border-bottom:1px solid var(--border-light);vertical-align:top;font-size:13px}
-  .signal-table tr:last-child td{border-bottom:none}
-  .sig-type{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px}
-  .sig-lead{background:var(--green-pale);color:var(--green)}
-  .sig-lag{background:var(--blue-pale);color:var(--blue)}
-  .sig-hs{background:var(--teal-pale);color:var(--teal-dark)}
-  .pillar-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
-
-  /* Trajectory scenarios */
-  .scenario-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
-  .scenario-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
-  .sc-positive::before{background:var(--teal)}
-  .sc-negative::before{background:var(--coral)}
-  .sc-ambiguous::before{background:var(--amber)}
-  .sc-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-  .sc-positive .sc-label{color:var(--teal-mid)}
-  .sc-negative .sc-label{color:var(--coral)}
-  .sc-ambiguous .sc-label{color:var(--amber)}
-  .sc-scores{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-  .sc-score-box{background:var(--bg-soft);border-radius:var(--radius-sm);padding:8px 12px;text-align:center}
-  .sc-pillar{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
-  .sc-vals{font-size:13px;font-weight:700;color:var(--text)}
-  .sc-arrow{font-size:16px;color:var(--text-muted)}
-  .sc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;font-family:'Fraunces',Georgia,serif}
-  .sc-read{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:10px}
-  .sc-action{background:var(--teal-faint);border-radius:var(--radius-sm);padding:9px 12px;font-size:12px;color:var(--teal-dark);line-height:1.6;border-left:3px solid var(--teal-pale)}
-  .sc-negative .sc-action{background:var(--coral-pale);color:#7A1E0A;border-left-color:#F5C4B4}
-  .sc-ambiguous .sc-action{background:var(--amber-pale);color:#6B4200;border-left-color:#E8C06A}
-
-  /* Cadence designer */
-  .cadence-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-  .cadence-card{border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-  .cad-q{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
-  .cad-body{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px}
-  .cad-recommendation{font-size:12px;color:var(--teal-dark);background:var(--teal-faint);padding:8px 10px;border-radius:var(--radius-sm);line-height:1.55}
-
-  /* Worksheet section */
-  textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.6;resize:vertical;min-height:56px;outline:none;transition:border-color .15s}
-  textarea:focus{border-color:var(--teal-light)}
-  textarea::placeholder{color:#b0b0b0}
-  .field-label{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px;display:block}
-  .field-sub{font-size:12px;color:var(--text-muted);margin-bottom:6px;line-height:1.55}
-  .field-group{margin-bottom:16px}
-
-  /* Progress */
-  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-  .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
-  .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
-  .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
-  .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
-
-  /* Output panel */
-  .output-panel{background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius);padding:22px;margin-top:20px}
-  .op-title{font-size:15px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--teal-dark);margin-bottom:14px}
-  .op-row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--teal-pale)}
-  .op-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .op-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:3px}
-  .op-val{font-size:13px;color:var(--teal-dark);line-height:1.6;font-family:'Fraunces',Georgia,serif;font-style:italic}
-  .op-empty{color:var(--text-muted);font-style:normal;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px}
-
-  /* PDF */
-  .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
-  .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s}
-  .pdf-btn:hover{background:var(--teal-mid)}
-  .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
-
-  @media(max-width:560px){.cadence-grid{grid-template-columns:1fr}}
-  @media print{
-    .tab-nav,.pdf-btn-wrap,.progress-row,button{display:none!important}
-    .tab-panel{display:block!important}
-    body{font-size:12px}.page{max-width:100%!important;padding:20px!important}
-    textarea{border:none!important;background:transparent!important;resize:none!important;min-height:0!important;font-size:12px!important}
-    .scenario-card,.concept-card{break-inside:avoid}
-    a[href]:after{content:''}
-  }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font:14px var(--sans);margin-top:10px}
+.tbl th{text-align:left;font:600 12px var(--sans);letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 6px}
+.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.tag{display:inline-block;border-radius:3px;padding:2px 8px;font:600 12px var(--sans)}
+.tag.up{background:#e6f1e8;color:#2c5a12}.tag.eq{background:#f3eee2;color:#6b5a2e}.tag.dn{background:#f8e6df;color:#9a3a1a}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.cards3 div{border:1px solid var(--line);border-radius:4px;padding:12px 14px;background:#fff}
+.cards3 b{display:block;font:600 15px var(--serif);color:var(--teal-dark);margin-bottom:4px}
+.cards3 p{margin:0;font-size:14px}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input.num{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+@media (max-width:680px){.cards3{grid-template-columns:1fr}.tbl .hide-s{display:none}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-
-  <div class="bm-label">Application and certification · Monitoring framework</div>
-  <h1 class="bm-title">Reading your city's trajectory</h1>
-  <p class="bm-sub">The CII measures structural performance at a point in time. This tool teaches you to read change over time — how to interpret score movements, which signals to watch first, what trajectory confirms your strategy is working, and what would tell you to adjust.</p>
-  <div class="intro-note">A city with a Foundational score of 0.55 that was 0.42 eighteen months ago is in a fundamentally different situation than a city with a score of 0.55 that was 0.68 eighteen months ago. The score is identical. The trajectory is opposite. This tool is about reading the trajectory — not just the position.</div>
-
-  <div class="tab-nav">
-    <button class="tab-btn active" onclick="showTab('signals',this)">Leading vs lagging signals</button>
-    <button class="tab-btn" onclick="showTab('scenarios',this)">Reading scenarios</button>
-    <button class="tab-btn" onclick="showTab('cadence',this)">Monitoring cadence</button>
-    <button class="tab-btn" onclick="showTab('worksheet',this)">Your framework</button>
-  </div>
-
-  <!-- TAB 1: LEADING VS LAGGING -->
-  <div class="tab-panel active" id="tab-signals">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">Not all CII pillar movements tell you the same thing at the same time. Some pillars move first — they are leading signals that predict what Healthy Society will do next. Others move later — they confirm what structural investments have already produced. Knowing which is which determines what you watch first, and how long you wait before concluding that a strategy is or is not working.</p>
-
-    <div class="concept-card leading">
-      <div class="cc-header"><span class="cc-badge">Leading signals</span><div><p class="cc-title">Foundational and Integrator — they move first</p><p class="cc-sub">Watch these to know what is coming</p></div></div>
-      <p class="cc-body">Foundational and Integrator are leading pillars. They measure structural capacity — the conditions that make everything else possible. When these move upward, Healthy Society outcomes typically follow 12–24 months later. When these stagnate or decline, Healthy Society deterioration is predictable even before it appears in the data.</p>
-      <div class="cc-example"><strong>Why this matters for monitoring:</strong> If your strategy is investing in Foundational conditions (digital access, educational attainment, institutional trust), do not expect Healthy Society scores to move in the first year. The leading signal is the Foundational movement. The lagging confirmation is Healthy Society improvement. Expecting the lagging signal first will produce a premature conclusion that the strategy is not working.</div>
-    </div>
-
-    <div class="concept-card lagging">
-      <div class="cc-header"><span class="cc-badge">Lagging signals</span><div><p class="cc-title">Healthy Society — it moves last, but it matters most</p><p class="cc-sub">Watch this to confirm the strategy is landing</p></div></div>
-      <p class="cc-body">Healthy Society is the course's accountability layer — the question of whether structural investments are translating into actual wellbeing for residents. It moves last because it reflects the accumulated effect of structural capacity improvements. A strategy that produces strong Foundational and Integrator movement but no Healthy Society movement after three years has a translation problem — not a data problem.</p>
-      <div class="cc-example"><strong>Why this matters for monitoring:</strong> Healthy Society movement confirms your strategy. Foundational and Integrator movement predicts it. If you are twelve months in and Foundational has moved but Healthy Society has not — that is expected. If you are thirty-six months in and Healthy Society has not moved despite strong Foundational gains — that is the diagnostic signal that the translation mechanism is broken, and the attribution question from Section 5 needs to be asked again.</div>
-    </div>
-
-    <div class="concept-card watch">
-      <div class="cc-header"><span class="cc-badge">Watch carefully</span><div><p class="cc-title">Innovator, Regenerative, Connected — context-dependent</p><p class="cc-sub">Depends which pillar your sequence prioritised</p></div></div>
-      <p class="cc-body">These three pillars are neither universally leading nor universally lagging — their role in your monitoring framework depends on where they sit in your compounding sequence. If Innovator was your Step 2 intervention, it is a leading signal for the Connected or Integrator gains that follow. If Regenerative was your Step 3, it is itself the lagging confirmation of the structural investments in Steps 1 and 2.</p>
-      <div class="cc-example"><strong>Why this matters for monitoring:</strong> Read these pillars relative to the sequence you designed — not in isolation. A flat Innovator score in Year 1 may be entirely expected if Innovator was your Step 2 and Step 1 (Foundational) is still building. A flat Innovator score in Year 2 — when Step 1 has moved — is the signal that the handoff between steps is not happening.</div>
-    </div>
-
-    <p class="sec-head">All six pillars — signal type and what to watch for</p>
-
-    <table class="signal-table">
-      <thead><tr><th>Pillar</th><th>Signal type</th><th>What upward movement tells you</th><th>What flat movement after 24 months tells you</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><span class="pillar-dot" style="background:#185FA5"></span><strong>Foundational</strong></td>
-          <td><span class="sig-type sig-lead">Leading</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Structural participation conditions are improving. Healthy Society gains are likely 12–24 months away.</td>
-          <td style="font-size:12px;color:var(--text-mid)">The structural floor is not responding to investment. Review whether investments are reaching excluded populations or improving the aggregate without narrowing the distribution.</td>
-        </tr>
-        <tr>
-          <td><span class="pillar-dot" style="background:#534AB7"></span><strong>Innovator</strong></td>
-          <td><span class="sig-type sig-lead">Sequence-dependent</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Knowledge generation and translation capacity is building. Integrator and Connected gains may follow.</td>
-          <td style="font-size:12px;color:var(--text-mid)">Innovation investments are not translating into ecosystem gains. Check whether Foundational conditions are strong enough to support innovation uptake.</td>
-        </tr>
-        <tr>
-          <td><span class="pillar-dot" style="background:#3B6D11"></span><strong>Integrator</strong></td>
-          <td><span class="sig-type sig-lead">Leading</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Coordination architecture is strengthening. This amplifies the effectiveness of all other pillar investments — expect multi-pillar coherence to improve.</td>
-          <td style="font-size:12px;color:var(--text-mid)">Governance capacity is not responding. The four implementation failure modes from Section 8 should be reviewed — mandate fragmentation is the most likely cause.</td>
-        </tr>
-        <tr>
-          <td><span class="pillar-dot" style="background:#D85A30"></span><strong>Regenerative</strong></td>
-          <td><span class="sig-type sig-lead">Sequence-dependent</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Ecological governance is responding. This is often driven by political will rather than structural capacity — check whether the signal reflects systemic change or a single high-visibility intervention.</td>
-          <td style="font-size:12px;color:var(--text-mid)">Ecological transitions are slow and may require a longer monitoring horizon than other pillars. 24 months may be insufficient for meaningful Regenerative movement.</td>
-        </tr>
-        <tr>
-          <td><span class="pillar-dot" style="background:#BA7517"></span><strong>Connected</strong></td>
-          <td><span class="sig-type sig-lead">Sequence-dependent</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Connectivity investments are registering. Check whether the movement reflects aggregate improvement or whether excluded populations are being reached.</td>
-          <td style="font-size:12px;color:var(--text-mid)">Connectivity investments may be reaching already-connected populations. The equity question applies directly here.</td>
-        </tr>
-        <tr>
-          <td><span class="pillar-dot" style="background:#993556"></span><strong>Healthy Society</strong></td>
-          <td><span class="sig-type sig-hs">Lagging confirmation</span></td>
-          <td style="font-size:12px;color:var(--text-mid)">Structural investments are translating into lived outcomes. This is the confirmation that the strategy is working at the right level of the system.</td>
-          <td style="font-size:12px;color:var(--text-mid)">The translation mechanism is broken despite structural gains. The attribution question must be asked again: what structural mechanism is preventing Foundational capacity from reaching health outcomes?</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- TAB 2: READING SCENARIOS -->
-  <div class="tab-panel" id="tab-scenarios">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">Five trajectory scenarios drawn from the CII dataset. Each one shows a real pattern of score movement across two measurement points — and how to read it analytically rather than mechanically.</p>
-
-    <div class="scenario-card sc-positive">
-      <p class="sc-label">Scenario 01 — Strategy is compounding</p>
-      <div class="sc-scores">
-        <div class="sc-score-box"><p class="sc-pillar">Foundational</p><p class="sc-vals">0.42 → 0.54</p></div>
-        <span class="sc-arrow">+</span>
-        <div class="sc-score-box"><p class="sc-pillar">Integrator</p><p class="sc-vals">0.38 → 0.47</p></div>
-        <span class="sc-arrow">+</span>
-        <div class="sc-score-box"><p class="sc-pillar">Healthy Society</p><p class="sc-vals">0.31 → 0.29</p></div>
-      </div>
-      <p class="sc-title">Foundational and Integrator rising — Healthy Society not yet moving</p>
-      <p class="sc-read">This is the expected trajectory in Year 1–2 of a compounding strategy that began with Foundational and Integrator investment. The leading signals are moving. The lagging confirmation has not yet appeared — which is correct. Healthy Society typically lags 12–24 months behind structural capacity improvements.</p>
-      <div class="sc-action"><strong>What to do:</strong> Hold the strategy. The leading signals confirm the sequence is working. Review at Year 3 for Healthy Society movement. If Foundational and Integrator are still rising at that point and Healthy Society has not moved, then ask the attribution question.</div>
-    </div>
-
-    <div class="scenario-card sc-positive">
-      <p class="sc-label">Scenario 02 — Full confirmation</p>
-      <div class="sc-scores">
-        <div class="sc-score-box"><p class="sc-pillar">Foundational</p><p class="sc-vals">0.54 → 0.61</p></div>
-        <span class="sc-arrow">+</span>
-        <div class="sc-score-box"><p class="sc-pillar">Integrator</p><p class="sc-vals">0.47 → 0.53</p></div>
-        <span class="sc-arrow">+</span>
-        <div class="sc-score-box"><p class="sc-pillar">Healthy Society</p><p class="sc-vals">0.29 → 0.38</p></div>
-      </div>
-      <p class="sc-title">All three moving — the compounding effect is confirmed</p>
-      <p class="sc-read">Leading and lagging signals are moving together. Foundational and Integrator gains from the previous period are now showing up in Healthy Society outcomes. The translation mechanism is working. This is the trajectory a compounding strategy is designed to produce.</p>
-      <div class="sc-action"><strong>What to do:</strong> Continue the sequence. The governance architecture is holding. This is the moment to review Step 3 of the sequence — if it has not yet been activated, the conditions for it are now in place. Apply the equity lens: is the Healthy Society improvement reaching the populations who most needed it, or improving the aggregate while the distributional gap persists?</div>
-    </div>
-
-    <div class="scenario-card sc-negative">
-      <p class="sc-label">Scenario 03 — Translation failure</p>
-      <div class="sc-scores">
-        <div class="sc-score-box"><p class="sc-pillar">Foundational</p><p class="sc-vals">0.54 → 0.62</p></div>
-        <span class="sc-arrow">+</span>
-        <div class="sc-score-box"><p class="sc-pillar">Integrator</p><p class="sc-vals">0.47 → 0.55</p></div>
-        <span class="sc-arrow">but</span>
-        <div class="sc-score-box"><p class="sc-pillar">Healthy Society</p><p class="sc-vals">0.29 → 0.28</p></div>
-      </div>
-      <p class="sc-title">Leading signals rising — Healthy Society still flat at Year 3</p>
-      <p class="sc-read">The structural conditions are improving but not translating into outcomes. At Year 3, this is the diagnostic signal that the translation mechanism is broken — not that the data is wrong or that the strategy needs more time. Something between structural capacity and lived outcomes is failing. This is the attribution question from Section 5, asked again with new data.</p>
-      <div class="sc-action"><strong>What to do:</strong> Trigger a sequence adjustment review. Ask: are the Foundational investments reaching the populations with the worst Healthy Society outcomes — or improving the aggregate while the gap persists? Is there a specific structural mechanism (access barrier, institutional failure, distributional gap) that the CII cannot see at city level but that disaggregated data would reveal?</div>
-    </div>
-
-    <div class="scenario-card sc-negative">
-      <p class="sc-label">Scenario 04 — Strategy is being captured</p>
-      <div class="sc-scores">
-        <div class="sc-score-box"><p class="sc-pillar">Innovator</p><p class="sc-vals">0.61 → 0.74</p></div>
-        <span class="sc-arrow">but</span>
-        <div class="sc-score-box"><p class="sc-pillar">Foundational</p><p class="sc-vals">0.38 → 0.37</p></div>
-        <span class="sc-arrow">and</span>
-        <div class="sc-score-box"><p class="sc-pillar">Healthy Society</p><p class="sc-vals">0.31 → 0.30</p></div>
-      </div>
-      <p class="sc-title">Innovator rising fast — Foundational and Healthy Society flat</p>
-      <p class="sc-read">A high-visibility pillar is improving while the structural floor is not. This is the implementation failure mode of metric substitution at the pillar level — the city is producing results on the pillar that is easiest to show, while the pillar that most constrains Healthy Society outcomes is not being addressed. Innovation investment is compounding on itself rather than on the structural foundation it requires.</p>
-      <div class="sc-action"><strong>What to do:</strong> Review the governance architecture. Is the shared outcome metric — the one no single department can satisfy alone — still driving accountability? Or has Innovator performance become the de facto measure of success? The Section 9 governance countermeasures were designed for exactly this situation.</div>
-    </div>
-
-    <div class="scenario-card sc-ambiguous">
-      <p class="sc-label">Scenario 05 — Mixed signals requiring judgment</p>
-      <div class="sc-scores">
-        <div class="sc-score-box"><p class="sc-pillar">Foundational</p><p class="sc-vals">0.42 → 0.50</p></div>
-        <span class="sc-arrow"></span>
-        <div class="sc-score-box"><p class="sc-pillar">Integrator</p><p class="sc-vals">0.55 → 0.48</p></div>
-        <span class="sc-arrow"></span>
-        <div class="sc-score-box"><p class="sc-pillar">Healthy Society</p><p class="sc-vals">0.35 → 0.39</p></div>
-      </div>
-      <p class="sc-title">Foundational and Healthy Society rising — Integrator declining</p>
-      <p class="sc-read">Two signals are positive, one is negative. This is the ambiguous scenario that requires analytical judgment rather than mechanical response. Foundational progress is producing early Healthy Society gains — which confirms the leading-lagging relationship is working. But Integrator decline suggests the coordination architecture is weakening — which threatens the sustained compounding that depends on it.</p>
-      <div class="sc-action"><strong>What to do:</strong> Do not treat this as a success trajectory. The Integrator decline is the early-warning indicator from Section 8 — it predicts that mandate fragmentation or institutional capture is beginning. The strategy is currently producing results despite deteriorating governance. That is not sustainable. Address the Integrator decline before it undermines the Foundational and Healthy Society trajectory.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 12 · Bonus Material 1</div>
+  <h1>Reading Your City’s Trajectory<span class="pq">Up compared with what?</span></h1>
+  <p class="lede">Between 2020 and 2024, Foundational rose in every type of city. So a rising figure, on its own, says very little. First, see how the same rise reads in six different types of city. Then take three readings you can apply to any trajectory. Finish with a monitoring plan for your own strategy, which goes straight into your Blueprint.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge">From video 11_1: same number, opposite stories. Read every trajectory against the line, against similar cities, and against who moved with it.</div>
 
-  <!-- TAB 3: MONITORING CADENCE -->
-  <div class="tab-panel" id="tab-cadence">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">The monitoring cadence is not a reporting schedule — it is a structural decision about when to read, what to read, and what the reading means for the strategy. Four design questions determine the right cadence for your specific context.</p>
-
-    <div class="cadence-grid">
-      <div class="cadence-card">
-        <p class="cad-q">How often should you measure?</p>
-        <p class="cad-body">Annual measurement is the minimum for a compounding strategy. Less frequent measurement means you may miss early-warning signals before they become strategy-threatening. More frequent measurement (quarterly) risks over-responding to noise.</p>
-        <div class="cad-recommendation">Annual for Healthy Society and Foundational. Biannual for Integrator (governance capacity can shift faster). Quarterly for the disaggregated distributional signals the CII cannot provide — those require supplementary monitoring.</div>
-      </div>
-      <div class="cadence-card">
-        <p class="cad-q">Which pillar do you read first?</p>
-        <p class="cad-body">Always read Foundational and Integrator before Healthy Society. They are the leading signals. Reading Healthy Society first creates the temptation to interpret the lagging signal as evidence of strategy failure when the leading signals are still moving.</p>
-        <div class="cad-recommendation">Review order: (1) Foundational, (2) Integrator, (3) your sequence-specific pillar (Step 2 of your compounding sequence), (4) Healthy Society. Only draw conclusions after reading all four in sequence.</div>
-      </div>
-      <div class="cadence-card">
-        <p class="cad-q">What is the adjustment threshold?</p>
-        <p class="cad-body">Define in advance what signal would trigger a sequence adjustment — before you start measuring, not after. An adjustment threshold defined after the fact is a rationalisation, not a governance decision.</p>
-        <div class="cad-recommendation">Example threshold: "If Foundational has moved +0.05 or more and Healthy Society has not moved after 36 months, we trigger an attribution review." The number is less important than the pre-commitment.</div>
-      </div>
-      <div class="cadence-card">
-        <p class="cad-q">Who reviews, and what authority do they have?</p>
-        <p class="cad-body">The monitoring review must be connected to the shared accountability framework from Section 9 — the body or role that owns the sequence as a whole. A review conducted by a single department will produce department-level conclusions, not strategy-level ones.</p>
-        <div class="cad-recommendation">The shared accountability framework owner conducts the review. The review produces one of three conclusions: continue, adjust, or escalate. Each conclusion must be recorded and the rationale preserved for transition-proofing.</div>
-      </div>
+  <section class="card">
+    <h2>1 · Same rise, six stories</h2>
+    <div class="two">
+      <div><label class="f" for="rp">Pillar</label><select class="sel" id="rp"></select></div>
+      <div><label class="f" for="rise">A city’s change, 2020–2024: <b id="rv"></b> points</label><input type="range" id="rise" min="-3" max="12" step="0.5"></div>
     </div>
+    <label class="f">Before you look: in which type of city would this change look weakest?</label>
+    <div class="radios" id="guess"></div>
+    <div id="tblwrap"></div>
+    <div class="score" id="gscore"></div>
+    <div class="rl" id="tnote"></div>
+  </section>
 
-    <p class="sec-head">What the CII cannot show about trajectory</p>
-    <div class="concept-card limit">
-      <div class="cc-header"><span class="cc-badge">Structural limit</span><div><p class="cc-title">The CII shows aggregate trajectory — not distributional change</p></div></div>
-      <p class="cc-body">A Healthy Society score that rises from 0.35 to 0.42 over two years is real progress. But that aggregate movement tells you nothing about whether the improvement reached the populations who most needed it. The aggregate can improve while the distributional gap between the city's best-served and worst-served populations widens — if the improvement is concentrated in already-strong areas.</p>
-      <div class="cc-example"><strong>What this means for your monitoring framework:</strong> The CII trajectory gives you the structural signal. You need supplementary data — district-level, population-stratified — to give you the distributional story. These are two different monitoring tracks. Both belong in your framework. The CII tells you whether the average is moving. The disaggregated data tells you whether the gap is narrowing.</div>
+  <section class="card">
+    <h2>2 · Three readings of any trajectory</h2>
+    <div class="cards3">
+      <div><b>Against the line</b><p>Decide in advance how much movement counts. The index uses one point: a city “improved” when it rose by more than one point. Anything inside the line is holding steady.</p></div>
+      <div><b>Against similar cities</b><p>Compare the change with cities of the same type. A rise slower than the type’s is falling behind, even when it is a rise.</p></div>
+      <div><b>Against who moved</b><p>Ask who moved with the figure and who stayed where they were. The average can rise while a district or a group falls.</p></div>
     </div>
+    <div class="rl" id="rnote"></div>
+  </section>
 
-    <div class="concept-card limit">
-      <div class="cc-header"><span class="cc-badge">Structural limit</span><div><p class="cc-title">Score movement is not evidence of causal impact</p></div></div>
-      <p class="cc-body">A Foundational score that rises after your intervention is consistent with your intervention having caused it. It is not evidence that your intervention caused it. Other factors — national policy changes, demographic shifts, economic cycles — also affect pillar scores. The CII tracks correlation in structural performance, not causal attribution.</p>
-      <div class="cc-example"><strong>What this means for your monitoring framework:</strong> The monitoring framework tracks whether the strategy is consistent with the expected trajectory — not whether it caused it. For causal claims, a research design (comparison cities, pre-post analysis, difference-in-differences) is required. The CII provides the outcome measure. The research design provides the attribution.</div>
+  <section class="card">
+    <h2>3 · Your monitoring plan</h2>
+    <p class="small muted" style="margin:0">Filled in from your earlier pages where you saved answers. Change anything.</p>
+    <div class="two">
+      <div><label class="f" for="pillar">The pillar your strategy works on</label><select class="sel" id="pillar"></select></div>
+      <div><label class="f" for="type">The type of city you work on</label><select class="sel" id="type"></select></div>
     </div>
-  </div>
-
-  <!-- TAB 4: YOUR FRAMEWORK WORKSHEET -->
-  <div class="tab-panel" id="tab-worksheet">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">Apply the trajectory reading framework to your specific strategy. This worksheet produces the monitoring logic for the 3-year framework in your City Intelligence Blueprint — the analytical rationale behind each cell of that table.</p>
-
-    <div class="progress-row">
-      <span class="progress-label">Completion</span>
-      <div class="progress-outer"><div class="progress-inner" id="pbar" style="width:0%"></div></div>
-      <span class="progress-pct" id="pct">0%</span>
+    <div class="auto" id="bench"></div>
+    <label class="f" for="meas">The fast signal you will track</label>
+    <textarea id="meas" placeholder="City A: residents seen by more than one service, counted every quarter…"></textarea>
+    <div class="two">
+      <div><label class="f" for="base">Where it stands now, and when you measured it</label><input class="num" id="base" placeholder="e.g. 1,900 residents, March 2027"></div>
+      <div><label class="f" for="line">The line that counts as moved</label><input class="num" id="line" placeholder="e.g. more than 10% in a year"></div>
     </div>
-
-    <div class="field-group">
-      <label class="field-label">Your leading signal pillars — and what upward movement in Year 1 would tell you</label>
-      <p class="field-sub">Based on your compounding sequence: which pillar(s) are your leading indicators? What specific movement (direction and approximate magnitude) would confirm the strategy is on track at the 12-month mark?</p>
-      <textarea id="f1" placeholder="My leading signal pillar(s) are [Foundational / Integrator / Step 1 pillar]. At 12 months, upward movement of approximately [magnitude] would confirm [what it would mean for the strategy — not just that scores rose, but what structural mechanism that confirms]. I would read this as [conclusion about strategy trajectory]..." oninput="u()"></textarea>
+    <label class="f" for="who">Who you will check moved with it</label>
+    <textarea id="who" placeholder="The district, group or age band the average could hide…"></textarea>
+    <div class="two">
+      <div><label class="f" for="first">First check</label><input class="num" id="first" placeholder="e.g. October 2027, before the budget"></div>
+      <div><label class="f" for="slowyr">When the slow test could show</label><input class="num" id="slowyr" placeholder="e.g. 2030, the next index edition"></div>
     </div>
+    <label class="f" for="adj">What would make you change course</label>
+    <textarea id="adj" placeholder="The reading that would tell you the sequence needs adjusting…"></textarea>
+    <div class="rl" id="mnote"></div>
+  </section>
 
-    <div class="field-group">
-      <label class="field-label">Your lagging confirmation — and how long you will wait before concluding there is a translation problem</label>
-      <p class="field-sub">Healthy Society is the lagging confirmation. How long will you hold the strategy before flat Healthy Society scores, despite rising leading signals, would trigger an attribution review?</p>
-      <textarea id="f2" placeholder="I will monitor Healthy Society movement from [baseline score]. If leading signals have moved by [threshold] and Healthy Society has not moved after [timeframe — specify in months], I will trigger an attribution review asking [specific attribution question — which mechanism between structural capacity and health outcomes is failing]..." oninput="u()"></textarea>
-    </div>
+  <section class="card">
+    <h2>Your monitoring plan</h2>
+    <p class="small muted">It goes into your Blueprint automatically.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
-    <div class="field-group">
-      <label class="field-label">Your adjustment threshold — defined in advance</label>
-      <p class="field-sub">Name the specific signal — not a general sense of things not going well — that would trigger a formal sequence adjustment. Pre-commitment is the standard; rationalisation after the fact is not.</p>
-      <textarea id="f3" placeholder="The signal that would trigger a sequence adjustment is [specific pillar movement or non-movement with specific timeframe]. For example: if [pillar] has not moved by [magnitude] after [months], or if [pillar] declines by [magnitude] at any point, we trigger [specific review process]. This threshold was set before measurement began — not after." oninput="u()"></textarea>
-    </div>
-
-    <div class="field-group">
-      <label class="field-label">Your supplementary monitoring — what disaggregated data you need beyond the CII</label>
-      <p class="field-sub">The CII shows aggregate trajectory. What district-level, population-stratified, or other disaggregated data would you need to monitor distributional change — to know whether the aggregate improvement is reaching the populations who most need it?</p>
-      <textarea id="f4" placeholder="The CII will show whether [pillar] aggregate scores are moving. To monitor whether the improvement is reaching [specific population / district], I need [specific data — district health records / neighbourhood digital access data / ward educational attainment]. This data is [available / needs to be requested / needs to be collected] through [source or mechanism]..." oninput="u()"></textarea>
-    </div>
-
-    <div class="field-group">
-      <label class="field-label">Your monitoring governance — who reviews, when, with what authority</label>
-      <p class="field-sub">The review must be connected to the shared accountability framework. Name the role or body, the review interval, and the three conclusions they are authorised to reach.</p>
-      <textarea id="f5" placeholder="The monitoring review is conducted by [role / body — the shared accountability framework owner]. Reviews occur [annually / biannually]. Each review produces one of three conclusions: (1) Continue — [what this means], (2) Adjust — [what triggers this and what it involves], (3) Escalate — [what would require escalation and to whom]. The rationale for each conclusion is recorded in [specific document / governance record] for transition-proofing." oninput="u()"></textarea>
-    </div>
-
-    <div class="output-panel">
-      <p class="op-title">Your trajectory monitoring logic</p>
-      <div class="op-row"><p class="op-label">Leading signal and Year 1 confirmation</p><p class="op-val" id="out1"><span class="op-empty">Complete the field above</span></p></div>
-      <div class="op-row"><p class="op-label">Lagging confirmation and attribution threshold</p><p class="op-val" id="out2"><span class="op-empty">—</span></p></div>
-      <div class="op-row"><p class="op-label">Adjustment trigger — defined in advance</p><p class="op-val" id="out3"><span class="op-empty">—</span></p></div>
-      <div class="op-row"><p class="op-label">Supplementary distributional data needed</p><p class="op-val" id="out4"><span class="op-empty">—</span></p></div>
-      <div class="op-row" style="border-bottom:none;padding-bottom:0;margin-bottom:0"><p class="op-label">Monitoring governance</p><p class="op-val" id="out5"><span class="op-empty">—</span></p></div>
-    </div>
-  </div>
-
-  <div class="pdf-btn-wrap">
-    <button class="pdf-btn" onclick="window.print()">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
-      Save my monitoring framework as PDF
-    </button>
-    <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
-  </div>
-
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. All figures are averages across the cities of each type in the City Intelligence Index, version 1, 2020 and 2024, on the index’s shared 0 to 100 scale. “Improved” means up by more than one point. They describe types, never single cities, and four years of change say nothing certain about the next four.</p>
 </div>
+
 <script>
-function showTab(id,btn){
-  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
-  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
-  document.getElementById('tab-'+id).classList.add('active');
-  btn.classList.add('active');
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const P=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const TY=['Capital metropolises','Smaller capitals and city-states','Dense, prosperous metro regions','Growing regional centres','Industrial, ageing metros','Lower-income regional centres'];
+const D=[[5.5,4.8,3.4,7.1,7.3,9.9],[2.0,3.1,1.0,0.1,1.9,0.6],[0.6,0.3,-0.7,0.4,0.3,-1.1],[1.6,0.9,4.6,2.5,2.3,2.1],[2.5,3.8,2.4,4.3,5.6,5.7],[1.8,3.9,-0.5,1.3,2.4,2.5]];
+const IMP=[[81,89,52,88,87,100],[88,78,48,35,91,45],[50,33,39,38,35,35],[50,56,91,73,61,55],[94,100,61,96,87,100],[44,89,26,54,70,85]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+const KEY='cim_s11_bm4',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+const blank=()=>({rp:'Foundational',rise:5,g:'',pillar:'',type:'',meas:'',base:'',line:'',who:'',first:'',slowyr:'',adj:''});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+(function prefill(){const a=get('cim_s10_bm1'),b=get('cim_s9_bm1');
+  if(!S.pillar&&a&&a.pillar)S.pillar=a.pillar;
+  if(!S.type){if(b&&TY.includes(b.type))S.type=b.type;else if(a&&TY.includes(a.type))S.type=a.type}
+  if(!S.meas&&a&&a.fast)S.meas=a.fast;
+  if(!S.who&&b&&b.who)S.who=b.who})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const read=(x,ti,i)=>{const d=x-D[i][ti];return d>1?['up','Faster than its type']:d<-1?['dn','Slower than its type']:['eq','About the pace of its type']};
+const line=x=>x>1?'Improved':x<-1?'Fell':'Held steady';
+function table(){
+  $('#rp').innerHTML=P.map(p=>`<option ${S.rp===p?'selected':''}>${p}</option>`).join('');
+  $('#rise').value=S.rise;$('#rv').textContent=f1(+S.rise);
+  $('#guess').innerHTML=TY.map(t=>`<button type="button" class="pill" data-g="${esc(t)}" aria-pressed="${S.g===t}" style="${S.g===t?'background:var(--teal-dark);color:#fff':''}">${t}</button>`).join('');
+  $$('[data-g]').forEach(b=>b.onclick=()=>{S.g=b.dataset.g;save();table()});
+  const i=P.indexOf(S.rp),x=+S.rise;
+  if(!S.g){$('#tblwrap').innerHTML='<p class="small muted">Pick a type to see the six readings.</p>';$('#gscore').textContent='';$('#tnote').innerHTML='';return}
+  const gaps=TY.map((t,ti)=>x-D[i][ti]),worst=gaps.indexOf(Math.min(...gaps));
+  $('#tblwrap').innerHTML=`<table class="tbl"><thead><tr><th>Type of city</th><th>Type average</th><th class="hide-s">Cities that improved</th><th>A change of ${f1(x)} reads as</th></tr></thead><tbody>${TY.map((t,ti)=>{const r=read(x,ti,i);return`<tr><td>${t}</td><td>${f1(D[i][ti])}</td><td class="hide-s">${IMP[i][ti]}%</td><td><span class="tag ${r[0]}">${r[1]}</span></td></tr>`}).join('')}</tbody></table><p class="small muted" style="margin:6px 0 0">Against the line, a change of ${f1(x)}: <b>${line(x)}</b>. Within one point of the type average counts as about the same pace.</p>`;
+  $('#gscore').textContent=S.g===TY[worst]?`You saw it: the change looks weakest among ${TY[worst].toLowerCase()}, where ${S.rp} moved ${f1(D[i][worst])} on average.`:`It looks weakest among ${TY[worst].toLowerCase()}, where ${S.rp} moved ${f1(D[i][worst])} on average and ${IMP[i][worst]}% of cities improved.`;
+  $('#tnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Before you present a rising figure, find the pace of cities like yours. A council should hear both numbers in the same sentence.':'Report change against a comparison group chosen in advance, and say how much movement your design can tell apart from noise.'}`;
 }
-function u(){
-  var ids=['f1','f2','f3','f4','f5'];
-  var filled=ids.filter(function(id){var el=document.getElementById(id);return el&&el.value.trim().length>20;}).length;
-  var pct=Math.round((filled/ids.length)*100);
-  document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('pct').textContent=pct+'%';
-  ids.forEach(function(id,i){
-    var val=document.getElementById(id).value.trim();
-    var outEl=document.getElementById('out'+(i+1));
-    outEl.innerHTML=val?val:'<span class="op-empty">—</span>';
-  });
+function plan(){
+  $('#pillar').innerHTML='<option value="">Choose a pillar…</option>'+P.map(p=>`<option ${S.pillar===p?'selected':''}>${p}</option>`).join('');
+  $('#type').innerHTML='<option value="">Choose a type…</option>'+TY.map(t=>`<option ${S.type===t?'selected':''}>${t}</option>`).join('');
+  const i=P.indexOf(S.pillar),ti=TY.indexOf(S.type);
+  $('#bench').innerHTML=i<0||ti<0?'Choose a pillar and a type to see the pace to compare against.':`<b>Your comparison:</b> among ${S.type.toLowerCase()}, ${S.pillar} moved ${f1(D[i][ti])} points between 2020 and 2024, about ${f1(D[i][ti]/4)} a year, and ${IMP[i][ti]}% of these cities improved. Your strategy is ahead only if it moves faster than that.`;
+  ['meas','base','line','who','first','slowyr','adj'].forEach(k=>{if(document.activeElement!==$('#'+k))$('#'+k).value=S[k]});
+  $('#rnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Ask for all three readings in the next progress report. If a report shows only the first, ask for the other two.':'Each reading is a separate claim: a change, a relative change, and a distribution. Test them separately.'}`;
+  $('#mnote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'Put the first check before a decision it could change, such as the budget.':'Write the line and the comparison down before the first data arrive.'}`;
 }
+function note(){
+  const i=P.indexOf(S.pillar),ti=TY.indexOf(S.type),v=t=>t.trim()||'…';
+  $('#note').textContent=`Monitoring plan · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+Pillar: ${S.pillar||'…'} · type: ${S.type||'…'}
+${i>=0&&ti>=0?`Comparison: cities of this type moved ${f1(D[i][ti])} points on ${S.pillar} in four years (${IMP[i][ti]}% improved).\n`:''}
+Fast signal: ${v(S.meas)}
+Now: ${v(S.base)} · counts as moved: ${v(S.line)}
+Who moved with it: ${v(S.who)}
+First check: ${v(S.first)} · slow test: ${v(S.slowyr)}
+Change course if: ${v(S.adj)}`;
+}
+function draw(){table();plan();note()}
+$('#rp').onchange=e=>{S.rp=e.target.value;save();table()};
+$('#rise').oninput=e=>{S.rise=+e.target.value;save();table()};
+$('#pillar').onchange=e=>{S.pillar=e.target.value;save();plan();note()};
+$('#type').onchange=e=>{S.type=e.target.value;save();plan();note()};
+['meas','base','line','who','first','slowyr','adj'].forEach(k=>$('#'+k).oninput=e=>{S[k]=e.target.value;save();note()});
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S=blank();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
