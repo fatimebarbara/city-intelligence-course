@@ -1,347 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 11 Quiz — The City Intelligence Mindset in Leadership</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 11 · Quiz · City Intelligence Mastercourse</title>
 <style>
-
-:root{--teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;--correct:#15503c;--correct-pale:#efe8da;--correct-border:#d27a55;--wrong:#9a3a1a;--wrong-pale:#fbefe9;--wrong-border:#efc9b8;--text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;--border:#e6e0d3;--bg:#f8f5ee;--card:#FFFFFF;--radius:12px;--radius-sm:8px;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
-.quiz-wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-.quiz-header{text-align:center;margin-bottom:40px}
-.q-section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:12px}
-.q-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px}
-.q-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto}
-.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
-.progress-outer{flex:1;height:6px;background:#e6e0d3;border-radius:3px;overflow:hidden}
-.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;transition:width .4s ease;width:0%}
-.progress-text{font-size:12px;font-weight:600;color:var(--teal-mid);white-space:nowrap}
-.score-display{font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap}
-.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;display:none;animation:slideIn .3s ease}
-.q-card.active{display:block}
-@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.q-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:3px 10px;border-radius:20px}
-.q-type{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
-.q-text{font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.55;color:var(--text);margin-bottom:20px}
-.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;background:var(--card)}
-.opt:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint)}
-.opt.correct{border-color:var(--correct-border);background:var(--correct-pale)}
-.opt.wrong{border-color:var(--wrong-border);background:var(--wrong-pale)}
-.opt.disabled{cursor:default;opacity:.75}
-.opt-marker{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:700;color:var(--text-muted)}
-.opt.correct .opt-marker{border-color:var(--correct);background:var(--correct);color:#fff}
-.opt.wrong .opt-marker{border-color:var(--wrong);background:var(--wrong);color:#fff}
-.opt-text{font-size:14px;color:var(--text-mid);line-height:1.55;padding-top:1px}
-.tf-row{display:flex;gap:10px;margin-bottom:20px}
-.tf-btn{flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:all .15s;background:var(--card);color:var(--text-muted)}
-.tf-btn:hover:not(.disabled){border-color:var(--teal-light);background:var(--teal-faint);color:var(--teal-dark)}
-.tf-btn.correct{border-color:var(--correct-border);background:var(--correct-pale);color:var(--correct)}
-.tf-btn.wrong{border-color:var(--wrong-border);background:var(--wrong-pale);color:var(--wrong)}
-.tf-btn.disabled{cursor:default}
-.feedback-box{display:none;padding:16px 18px;border-radius:var(--radius-sm);margin-bottom:20px;font-size:13px;line-height:1.7}
-.feedback-box.correct{background:var(--correct-pale);border:1px solid var(--correct-border);color:var(--teal-dark)}
-.feedback-box.wrong{background:var(--wrong-pale);border:1px solid var(--wrong-border);color:#7f2e14}
-.feedback-box .fb-verdict{font-weight:700;display:block;margin-bottom:4px}
-.q-nav{display:flex;justify-content:flex-end}
-.next-btn{padding:10px 24px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;transition:background .15s;display:none}
-.next-btn:hover{background:var(--teal-mid)}
-.results-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;text-align:center;display:none}
-.results-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 24px rgba(176,69,34,.25)}
-.results-pct{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:#fff}
-.results-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
-.results-sub{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px}
-.results-detail{display:flex;gap:16px;justify-content:center;margin-bottom:24px}
-.rd-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center}
-.rd-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--teal)}
-.rd-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.retry-btn{padding:11px 28px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif}
-.pass-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
-.pass-badge.pass{background:var(--correct-pale);color:var(--correct);border:1px solid var(--correct-border)}
-.pass-badge.fail{background:var(--wrong-pale);color:var(--wrong);border:1px solid var(--wrong-border)}
-.pdf-btn{display:inline-flex;align-items:center;gap:7px;background:#0e3b2c;color:#fff;border:none;border-radius:24px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;margin-top:12px}
-.course-complete{background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius);padding:20px 24px;margin-top:20px;text-align:left}
-.cc-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:6px}
-.cc-text{font-size:14px;color:var(--teal-dark);line-height:1.7;font-family:'Fraunces',serif}
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="quiz-wrap">
-  <div class="quiz-header">
-    <p class="q-section-label">The city intelligence mindset in leadership · City Intelligence Mastercourse</p>
-    <h1 class="q-title">The mindset in practice</h1>
-    <p class="q-desc">The last quiz of the course. It does not test recall — it tests whether the character demands and practices of city intelligence leadership are clear enough to recognise in a real scenario. 10 questions.</p>
-  </div>
-  <div class="progress-wrap">
-    <div class="progress-outer"><div class="progress-inner" id="progress-bar"></div></div>
-    <span class="progress-text" id="progress-text">0 / 10</span>
-    <span class="score-display" id="score-display">Score: 0</span>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">City Intelligence Mastercourse · Section 11 · Quiz</div>
+    <h1>The City Intelligence Mindset</h1>
+    <p class="lede">The last quiz of the course. It asks whether you can lead with what the index shows: how fast each pillar moves, what to promise and what to protect, and how to stay accurate over time. 10 questions, the last one about your own practice. Every answer opens an explanation, so a miss teaches as much as a hit.</p>
+    <div class="rolebar">
+      <span>Explain it to me as a…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+        <button type="button" data-role="research" aria-pressed="false">researcher</button>
+      </div>
+    </div>
   </div>
 
-  <div class="q-card active" id="q1">
-    <div class="q-meta"><span class="q-num">Question 1</span><span class="q-type">True / False</span></div>
-    <p class="q-text">"A mindset is an attitude — a general orientation toward complexity and honesty that practitioners either have or don't. It cannot be built through deliberate practice."</p>
-    <div class="tf-row">
-      <button class="tf-btn" onclick="checkTF('q1',this,'True','False')">True</button>
-      <button class="tf-btn" onclick="checkTF('q1',this,'False','False')">False</button>
-    </div>
-    <div class="feedback-box" id="fb-q1"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q1" onclick="nextQ(1,2)">Next question →</button></div>
-  </div>
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
 
-  <div class="q-card" id="q2">
-    <div class="q-meta"><span class="q-num">Question 2</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A senior policymaker has been trained in the city intelligence framework. In a budget meeting, the CII diagnostic shows that the city's heavily invested programme is not translating into Healthy Society improvements. She presents the finding clearly and completely — including the parts that implicate the programme. Afterwards, a colleague tells her: "You didn't need to say all of that in that room." Which character demand did she demonstrate?</p>
-    <div class="options" id="opts-q2">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Patience with complexity — she held the full diagnostic rather than simplifying it</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Intellectual honesty — she said what the diagnostic showed in the room where something would happen as a result, not just in a seminar</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Continuity of commitment — she stayed committed to the framework despite institutional pressure</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The structural question habit — she asked the structural question before the solution question</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q2"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q2" onclick="nextQ(2,3)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q3">
-    <div class="q-meta"><span class="q-num">Question 3</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Section 11 says the three character demands are not skill gaps — they are character demands. What is the precise difference, and why does it matter?</p>
-    <div class="options" id="opts-q3">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">A skill gap can be closed with training; a character demand requires making a commitment to a way of working that must be actively sustained — it is not a gap to close but a practice to maintain</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">A skill gap is technical; a character demand is personal — and personal qualities cannot be developed through professional practice</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">A skill gap affects performance; a character demand affects personality — and personality cannot be changed</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Character demands are harder to develop than skill gaps — therefore they should be the last priority in professional development</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q3"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q3" onclick="nextQ(3,4)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q4">
-    <div class="q-meta"><span class="q-num">Question 4</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A researcher completes a major study. At the end, she asks three questions: what did the theoretical frame miss? What did the data show that I did not predict? What would I design differently? Which of the three city intelligence leadership practices is she demonstrating?</p>
-    <div class="options" id="opts-q4">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The structural question habit</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Reading against the metric</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The personal feedback loop</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Patience with complexity</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q4"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q4" onclick="nextQ(4,5)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q5">
-    <div class="q-meta"><span class="q-num">Question 5</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">In a performance review, a city director presents outputs that look successful. A city intelligence practitioner in the room asks: "What is this metric not showing? What structural outcome are we not measuring?" Which practice is this — and why does it protect against the most common form of institutional self-deception?</p>
-    <div class="options" id="opts-q5">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The structural question habit — it asks for the mechanism behind the output</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Reading against the metric — it identifies what the reporting system is optimising for rather than what the strategy was designed to produce, protecting against metric substitution dressed as success</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Intellectual honesty — it names the uncomfortable finding in the room where it matters</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The personal feedback loop — it asks what the measurement system missed</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q5"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q5" onclick="nextQ(5,6)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q6">
-    <div class="q-meta"><span class="q-num">Question 6</span><span class="q-type">True / False</span></div>
-    <p class="q-text">"The request for simplification — 'give us three priorities,' 'reduce this to a headline' — is always an unreasonable institutional pressure that city intelligence practitioners should resist."</p>
-    <div class="tf-row">
-      <button class="tf-btn" onclick="checkTF('q6',this,'True','False')">True</button>
-      <button class="tf-btn" onclick="checkTF('q6',this,'False','False')">False</button>
-    </div>
-    <div class="feedback-box" id="fb-q6"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q6" onclick="nextQ(6,7)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q7">
-    <div class="q-meta"><span class="q-num">Question 7</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Section 11 argues that continuity of commitment is sustained not by discipline but by a clear answer to one question. What is that question — and why is the specificity of the answer important?</p>
-    <div class="options" id="opts-q7">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">"What is my theory of change?" — specific theories of change are more durable than general commitments</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">"What is the city — or the communities in it — that I am doing this for?" — because a specific, named human reality is more durable than a general policy commitment when the institutional conditions make it easier to stop</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">"What is the structural gap I am working to close?" — because structural framing produces more sustained commitment than human framing</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">"What does success look like?" — because a clear definition of success makes it possible to know when to stop</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q7"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q7" onclick="nextQ(7,8)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q8">
-    <div class="q-meta"><span class="q-num">Question 8</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">A policymaker trained in city intelligence enters a meeting where the CII diagnostic clearly shows a structural gap. She knows the right structural question to ask. She asks it. The room moves on to a solution discussion without addressing the structural finding. She lets it go. What has failed — and why?</p>
-    <div class="options" id="opts-q8">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The structural question habit has failed — she did not ask the question with enough precision</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Patience with complexity has failed — she did not hold the structural analysis long enough for it to change the direction of the meeting</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Nothing has failed — raising the structural question once is the practitioner's responsibility; what the room does with it is not</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Intellectual honesty has failed — she did not surface the uncomfortable finding clearly enough</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q8"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q8" onclick="nextQ(8,9)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q9">
-    <div class="q-meta"><span class="q-num">Question 9</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Section 11 says that the three practices — the structural question habit, reading against the metric, and the personal feedback loop — make a practitioner "more accurate" over time. Why "more accurate" rather than "more confident" or "more effective"?</p>
-    <div class="options" id="opts-q9">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">Because confidence is a psychological state that does not correlate with analytical quality</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">Because the goal of city intelligence practice is to see what the city is actually doing — not what the strategy said it would do — and accuracy is the measure of how closely the practitioner's understanding matches structural reality</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">Because effectiveness depends on political conditions outside the practitioner's control</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">Because accuracy is a more measurable quality than confidence or effectiveness</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q9"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q9" onclick="nextQ(9,10)">Next question →</button></div>
-  </div>
-
-  <div class="q-card" id="q10">
-    <div class="q-meta"><span class="q-num">Question 10</span><span class="q-type">Multiple choice</span></div>
-    <p class="q-text">Section 11's second video ends: "The course ends here. Not because there is nothing left to say. Because the rest of it is practice." What does this statement mean for how the course should be evaluated — by the learner and by anyone assessing its impact?</p>
-    <div class="options" id="opts-q10">
-      <div class="opt" data-v="A"><span class="opt-marker">A</span><span class="opt-text">The course should be evaluated by what the learner knows at the end — the frameworks, models, and analytical tools they have acquired</span></div>
-      <div class="opt" data-v="B"><span class="opt-marker">B</span><span class="opt-text">The course should be evaluated by how well the learner can recall the content in an assessment context</span></div>
-      <div class="opt" data-v="C"><span class="opt-marker">C</span><span class="opt-text">The course should be evaluated by what the learner does differently when they return to the work — the specific changes in how they diagnose, design, govern, and lead that the course has made possible</span></div>
-      <div class="opt" data-v="D"><span class="opt-marker">D</span><span class="opt-text">The course cannot be evaluated — practice is by definition unmeasurable</span></div>
-    </div>
-    <div class="feedback-box" id="fb-q10"></div>
-    <div class="q-nav"><button class="next-btn" id="next-q10" onclick="showResults()">Complete the course →</button></div>
-  </div>
-
-  <div class="results-card" id="results">
-    <div class="results-circle"><span class="results-pct" id="res-pct">—</span></div>
-    <span class="pass-badge" id="pass-badge">—</span>
-    <h2 class="results-title" id="res-title">—</h2>
-    <p class="results-sub" id="res-sub">—</p>
-    <div class="results-detail">
-      <div class="rd-box"><div class="rd-num" id="res-correct">—</div><div class="rd-label">Correct</div></div>
-      <div class="rd-box"><div class="rd-num">10</div><div class="rd-label">Questions</div></div>
-      <div class="rd-box"><div class="rd-num" id="res-score">—</div><div class="rd-label">Points</div></div>
-    </div>
-    <button class="retry-btn" onclick="retryQuiz()">Retake quiz</button>
-    <div style="margin-top:12px"><button class="pdf-btn" onclick="window.print()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>Save results as PDF</button></div>
-    <div class="course-complete">
-      <p class="cc-label">The City Intelligence Mastercourse</p>
-      <p class="cc-text">You have completed the course. What you have built is not a qualification — it is a way of seeing cities that will change the questions you ask in the work that follows. The rest of it is practice.</p>
-    </div>
-  </div>
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. All figures are type averages from the City Intelligence Index, version 1, as on fatimebarbara.vision. They describe types, never single cities. City A is a real profile shown without its name; its director and her log are imagined for this quiz.</p>
 </div>
-<script>
-var TOTAL=10;
-var state={answered:0,correct:0,points:0};
-var mcCorrect={'q2':'B','q3':'A','q4':'C','q5':'B','q7':'B','q8':'B','q9':'B','q10':'C'};
-var feedbacks={
-  'q1':'The correct answer is False. Section 11 makes a precise distinction: a mindset is not an attitude, it is a set of practices — specific habits of seeing, asking, and deciding that are built deliberately and maintained actively over time. The three practices — the structural question habit, reading against the metric, and the personal feedback loop — are each buildable through specific, consistent application in real working contexts. Attitude can be held without being applied. Practice cannot.',
-  'q2':'The correct answer is intellectual honesty. The defining characteristic of this demand is not the quality of the analysis — it is where it is delivered. The policymaker presented the finding in the room where something will happen as a result — in a budget meeting, not a seminar or a report. Her colleague\'s response ("you didn\'t need to say all of that in that room") is precisely the institutional pressure that intellectual honesty responds to: the pressure to soften, omit, or sequence the uncomfortable finding to manage the room.',
-  'q3':'The correct answer is that a skill gap can be closed with training, while a character demand requires making a commitment that must be actively sustained. This distinction matters practically: if the three demands were skill gaps, the appropriate response would be more training, more frameworks, more tools. Because they are character demands, the appropriate response is a commitment — to intellectual honesty, to patience with complexity, to continuity — that the practitioner must choose to maintain, especially when the institutional conditions make it easier not to.',
-  'q4':'The correct answer is the personal feedback loop. The three questions — what did the frame miss? what did the data show that I did not predict? what would I design differently? — are exactly the questions Section 11 names for the personal feedback loop. This practice makes a practitioner more accurate over time by systematically learning from the gap between what the frame predicted and what actually happened. It is distinct from the structural question habit (which is applied before the work begins) and reading against the metric (which is applied during reporting).',
-  'q5':'The correct answer is reading against the metric — specifically because it protects against metric substitution dressed as success. Metric substitution is the failure mode from Section 8 where departments report success on their own output metrics while the structural outcome goes unmeasured. The practice of reading against the metric asks precisely the question that catches this: what is this reporting system not showing? What structural outcome are we not measuring? Without this practice, a successful-looking performance review can conceal a strategy that is failing at the structural level.',
-  'q6':'The correct answer is False. Section 11 is explicit: the request for simplification is "not an unreasonable question. It reflects the real constraints of decision-making." Patience with complexity is not obstinacy — it is the capacity to hold complexity in service of better decisions. The demand is not to refuse simplification but to distinguish between simplifications that are appropriate to the genuine constraints of the decision and simplifications that produce conclusions the evidence does not support. The practice is making that distinction consciously — not defaulting to either obstinacy or concession.',
-  'q7':'The correct answer is "What is the city — or the communities in it — that I am doing this for?" — and the specificity of the answer is important because a specific, named human reality is more durable than a general policy commitment when the institutional conditions make it easier to stop. A practitioner who can say "the children in the lowest-Foundational districts" has a more durable foundation than one who says "urban populations." The specificity makes the commitment concrete enough to return to when the work is slow, costly, and institutionally unrewarded.',
-  'q8':'The correct answer is that patience with complexity has failed. The structural question habit worked — she asked the right question. Intellectual honesty worked — she surfaced the finding. What failed was the sustained commitment to holding the structural analysis long enough to change the direction of the conversation. Raising a structural question once and then letting it go when the room does not respond is not patience with complexity — it is raising the question for the record while conceding the conversation to the solution discussion. The demand is not just to ask the question. It is to hold it.',
-  'q9':'The correct answer is that accuracy is the measure of how closely the practitioner\'s understanding matches structural reality — because the goal of city intelligence practice is to see what the city is actually doing, not what the strategy said it would do. Confidence can increase independently of accuracy — a practitioner can become more confidently wrong over time if they are not learning from the gap between prediction and outcome. Effectiveness depends partly on political conditions outside the practitioner\'s control. Accuracy is the quality that is actually within the practitioner\'s reach to improve — through the personal feedback loop, through reading against the metric, through consistent application of the structural question.',
-  'q10':'The correct answer is that the course should be evaluated by what the learner does differently when they return to the work. The frameworks, models, and tools are the means. The changes in how the learner diagnoses, designs, governs, and leads are the end. A learner who can recall all ten section frameworks but has not changed a single meeting, document, or decision as a result has learned the course\'s content without acquiring the course\'s capability. The test is not what you know — it is what you do.'
-};
 
-function showFeedback(qId,isCorrect,p){
-  var el=document.getElementById('fb-'+qId);
-  el.style.display='block';
-  el.className='feedback-box '+(isCorrect?'correct':'wrong');
-  el.innerHTML='<span class="fb-verdict">'+(isCorrect?'✓ Correct':'✗ Not quite')+'</span>'+feedbacks[qId];
-  document.getElementById('next-'+qId).style.display='block';
-  state.answered++;
-  if(isCorrect){state.correct++;state.points+=(p||1);}
-  var pct=Math.round((state.answered/TOTAL)*100);
-  document.getElementById('progress-bar').style.width=pct+'%';
-  document.getElementById('progress-text').textContent=state.answered+' / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: '+state.correct;
+<script>
+const KEY='cim_s10_quiz',ROLEKEY='cim_role';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const PARTS={A:'Part A · Read the instrument',B:'Part B · Apply it',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={A1:()=>`<figure class="vis"><svg viewBox="0 0 560 196" role="img" aria-label="Largest type-average rise by pillar: Foundational 9.9, Connected 5.7, Regenerative 4.6, Healthy Society 3.9, Innovator 3.1, Integrator 0.6"><text x="20" y="16" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">LARGEST RISE IN ANY TYPE · 2020–2024, IN POINTS</text><line x1="330" x2="330" y1="24" y2="176" stroke="#c9c2b2"/><text x="20" y="40" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Foundational</text><rect x="330" y="29" width="158" height="14" rx="2" fill="#185FA5"/><text x="496" y="40" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+9.9</text><text x="20" y="64" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Connected</text><rect x="330" y="53" width="91" height="14" rx="2" fill="#185FA5"/><text x="429" y="64" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+5.7</text><text x="20" y="88" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Regenerative</text><rect x="330" y="77" width="74" height="14" rx="2" fill="#185FA5"/><text x="412" y="88" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+4.6</text><text x="20" y="112" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Healthy Society</text><rect x="330" y="101" width="62" height="14" rx="2" fill="#185FA5"/><text x="400" y="112" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+3.9</text><text x="20" y="136" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Innovator</text><rect x="330" y="125" width="50" height="14" rx="2" fill="#185FA5"/><text x="388" y="136" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+3.1</text><text x="20" y="160" font-family="Work Sans,Arial" font-size="12.5" fill="#0e3b2c">Integrator</text><rect x="330" y="149" width="10" height="14" rx="2" fill="#185FA5"/><text x="348" y="160" font-family="Work Sans,Arial" font-size="12" font-weight="600" fill="#185FA5">+0.6</text><text x="20" y="192" font-family="Work Sans,Arial" font-size="11.5" fill="#5a6860">Source: City Intelligence Index, version 1, fatimebarbara.vision</text></svg></figure>`};
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',vis:'A1',
+ stem:'Between 2020 and 2024, the six pillars of the index moved at different speeds across the six types of city.',
+ q:'True or false: Integrator and Connected moved at about the same speed.',answer:false,
+ fb:'<p><b>False.</b> Connected rose in every type, by between 2.4 and 5.7 points. Integrator moved less than one point in every type, and fell in two.</p><p>Access and links can move within one mandate. How institutions work barely moved anywhere. A leader is judged on the first and depends on the second.</p>',
+ keep:'Whoever leads is judged on the fast pillars. The slow ones decide whether anything lasts.',
+ roles:{policy:'Know which of your pillars is fast and which is slow before you promise anything.',research:'Use these ranges as priors for how long an outcome needs before a null result means anything.'}},
+
+{id:'A2',part:'A',type:'match',kind:'Match and sort',
+ stem:'This section names three demands on the people who lead, and one habit that keeps them accurate.',
+ q:'Match each one to the example that shows it.',
+ rows:[{t:'Honesty',a:[0]},{t:'Patience',a:[1]},{t:'Continuity',a:[2]},{t:'A prediction log',a:[3]}],
+ choices:['Telling a prosperous region’s council that Healthy Society fell, with what rose beside it.','Promising a fast signal within the mandate, and naming the slow test that will arrive later.','Keeping one sequence through two councils.','Writing down three expectations in January and reading them again in October.'],
+ fb:'<p><b>Honesty: saying the uncomfortable figure in the room. Patience: promising the fast signal and protecting the slow test. Continuity: one sequence through more than one council. A prediction log: expectations written down and checked.</b></p><p>The first three are choices made again in every meeting. The log is what keeps them honest over time.</p>',
+ keep:'Honesty, patience, continuity, and a log that shows when you were wrong.',
+ roles:{policy:'Name which of the three your next decision will test.',research:'Name which of the three your next paper will test.'}},
+
+{id:'A3',part:'A',type:'mc',kind:'Multiple choice',
+ stem:'The dense, prosperous metro regions are among the richest in Europe.',
+ q:'What happened to Healthy Society there between 2020 and 2024?',
+ opts:['It fell on average, and only about a quarter of these cities improved.','It rose more than in any other type.','It stayed exactly the same in every city.','It rose in every city of the type.'],answer:0,
+ fb:'<p><b>It fell on average (−0.5), and only about a quarter of these cities improved.</b> It is the only type where Healthy Society fell. More accident deaths and a rising suicide rate were among the measures that pulled it down.</p><p>In a region that thinks of itself as the prosperous one, saying this out loud costs something. That is the demand of honesty.</p>',
+ keep:'Say the uncomfortable figure, with what rose beside it.',
+ roles:{policy:'Present the figure that complicates your story in the same report as the one that supports it.',research:'Report where prosperity and wellbeing move apart, and what could explain it.'}},
+
+{id:'B1',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'Between 2020 and 2024, the gap on Foundational between the strongest type and the lower-income regional centres shrank from about 23 points to about 17.',
+ q:'If the pace held, how long would it take to close the rest?',
+ opts:['Within the current mandate.','About four years.','More than a decade.','It would never close.'],answer:2,
+ fb:'<p><b>More than a decade.</b> Six points in four years is about one and a half points a year. At that pace, the remaining 17 points would take around eleven years, if the pace held.</p><p>That is several councils working in one direction. Real progress, and a demand for continuity.</p>',
+ keep:'Several councils, one direction.',
+ roles:{policy:'Ask what in your strategy would survive the next two councils.',research:'Design studies that can follow an outcome longer than one funding period.'}},
+
+{id:'B2',part:'B',type:'multi',kind:'Multiple response',
+ stem:'A leader keeps a prediction log.',
+ q:'What belongs in it before a decision? Choose every one that applies.',
+ opts:['The failure most likely.','The fast signal you expect, and when.','The group you expect your figures to miss.','The wording of the press release.'],answer:[0,1,2],
+ fb:'<p><b>The failure most likely, the fast signal and when, and the group your figures will miss.</b> Each draws on a tool from the course, and each can be checked a year later.</p><p>A press release says what you hope to announce. A prediction says what you expect to happen, so it can turn out wrong.</p>',
+ keep:'A prediction is useful because it can turn out wrong.',
+ roles:{policy:'Write three predictions for your next decision this week.',research:'Register your expectations before the data arrives.'}},
+
+{id:'B3',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'City A’s director predicted that health would sign the shared list by March. It was signed in June, because the health budget was set before the strategy.',
+ q:'What should she record in her log?',
+ opts:['Nothing: the list was signed in the end.','A split mandate she had rated low, and a higher rating next time.','That the health department was at fault.','That prediction logs are unreliable.'],answer:1,
+ fb:'<p><b>A split mandate she had rated low, and a higher rating next time.</b> The delay came from a structure, a budget set before the strategy, and the log turns that into a better prediction.</p><p>Ignoring it wastes the lesson. Blaming a department leaves the structure in place. One wrong prediction is the log working as it should.</p>',
+ keep:'Where you were wrong, write down why.',
+ roles:{policy:'Read your log again before every budget.',research:'Write up errors of prediction alongside results.'}},
+
+{id:'B4',part:'B',type:'slider',kind:'Estimate',min:0,max:5,start:2,unit:'',tol:0,
+ stem:'The growing regional centres are one of the six types of city.',
+ q:'Go with your instinct: by how many whole points did Innovator move there between 2020 and 2024?',answer:0,
+ fb:'<p><b>Almost none: +0.1.</b> Fewer new firms took on their first employee, while employment in high-tech sectors rose. Over the same years, Foundational in the same type rose by 7.1.</p><p>A strategy that works on Innovator in such a city needs a fast signal of its own, or it will look like failure before it has had time to work.</p>',
+ keep:'A slow pillar needs a fast signal of its own.',
+ roles:{policy:'Pair every slow-pillar strategy with one signal you can show this year.',research:'Choose outcomes that can move within your study period, and name the ones that cannot.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'A council member asks you to promise that Healthy Society will rise before the next election. In your city’s type it rose by under two points in four years.',
+ q:'What is the best answer?',
+ opts:['Promise it: the council needs a clear commitment.','Promise the fast signal you can show, and name Healthy Society as the slow test you will report every year.','Refuse to promise anything.','Promise a better rank in the index.'],answer:1,
+ fb:'<p><b>Promise the fast signal you can show, and name Healthy Society as the slow test you will report every year.</b> The council gets a commitment it can check, and the slow pillar stays in view.</p><p>Promising the slow pillar sets the strategy up to look like failure. Refusing leaves the council with nothing. A rank is a range, and it moves for reasons outside your strategy.</p>',
+ keep:'Promise the fast signal. Protect the slow test.',
+ roles:{policy:'Draft that sentence now, for the next time someone asks.',research:'Say in your design which outcomes the study period can detect.'}},
+
+{id:'C2',part:'C',type:'mc',kind:'Judgement',
+ stem:'A new council takes office in year two of your sequence.',
+ q:'What is the most useful thing to leave behind?',
+ opts:['A one-page record of why the sequence was chosen, the first fast signal, and the prediction log.','A new strategy written in the last month.','A launch video.','Nothing: the new council will set its own course.'],answer:0,
+ fb:'<p><b>A one-page record of why the sequence was chosen, the first fast signal, and the prediction log.</b> A new council can continue a sequence it understands and a result it can see.</p><p>A last-minute strategy has no owner. A video shows effort. Leaving nothing makes a cut-short cycle almost certain.</p>',
+ keep:'A new council should inherit a result, a reason and a record.',
+ roles:{policy:'Write that page this year, before the campaign starts.',research:'Document your design choices so another team could continue the work.'}},
+
+{id:'C3',part:'C',type:'open',kind:'Your practice',
+ stem:'Now your own practice.',
+ q:'Write three sentences: the demand that costs you most, the habit you will start, and the first date you will check yourself.',
+ keep:'A city learns when the people who lead it are willing to be wrong on paper.'}
+];
+
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
 }
-function checkTF(qId,btn,chosen,c){
-  document.getElementById(qId).querySelectorAll('.tf-btn').forEach(function(b){b.classList.add('disabled')});
-  btn.classList.add(chosen===c?'correct':'wrong');
-  showFeedback(qId,chosen===c,1);
+
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
 }
-function checkMC(qId,opt,chosen){
-  var c=mcCorrect[qId];
-  document.getElementById('opts-'+qId).querySelectorAll('.opt').forEach(function(o,i){
-    o.classList.add('disabled');o.onclick=null;
-    if(String.fromCharCode(65+i)===c) o.classList.add('correct');
-  });
-  if(chosen!==c) opt.classList.add('wrong');
-  var p=(qId==='q3'||qId==='q7'||qId==='q9'||qId==='q10')?2:1;
-  showFeedback(qId,chosen===c,p);
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all ten lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
 }
-function nextQ(c,n){
-  document.getElementById('q'+c).classList.remove('active');
-  document.getElementById('q'+n).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(q.roles[role])}</div></div>`;
 }
-function showResults(){
-  document.getElementById('q10').classList.remove('active');
-  document.getElementById('results').style.display='block';
-  var pct=Math.round((state.correct/TOTAL)*100);
-  var pass=pct>=70;
-  document.getElementById('res-pct').textContent=pct+'%';
-  document.getElementById('pass-badge').textContent=pass?'COURSE COMPLETE':'KEEP GOING';
-  document.getElementById('pass-badge').className='pass-badge '+(pass?'pass':'fail');
-  document.getElementById('res-title').textContent=pass?'The mindset is clear.':'Review and return.';
-  document.getElementById('res-sub').textContent=pass?'You can distinguish the character demands from the practices, apply them to real scenarios, and name what makes each one difficult to sustain under institutional pressure. The rest of it is practice.':'Review the two videos and the leadership practice audit. The core distinctions — mindset as practice not attitude, intellectual honesty as a room-level demand, patience with complexity as sustained holding rather than initial asking — are the ones to revisit.';
-  document.getElementById('res-correct').textContent=state.correct;
-  document.getElementById('res-score').textContent=state.points;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function retryQuiz(){
-  state={answered:0,correct:0,points:0};
-  document.getElementById('progress-bar').style.width='0%';
-  document.getElementById('progress-text').textContent='0 / '+TOTAL;
-  document.getElementById('score-display').textContent='Score: 0';
-  document.getElementById('results').style.display='none';
-  document.querySelectorAll('.q-card').forEach(function(c){c.classList.remove('active')});
-  document.getElementById('q1').classList.add('active');
-  document.querySelectorAll('.feedback-box').forEach(function(f){f.style.display='none'});
-  document.querySelectorAll('.next-btn').forEach(function(b){b.style.display='none'});
-  document.querySelectorAll('.opt').forEach(function(o){o.className='opt'});
-  document.querySelectorAll('.tf-btn').forEach(function(b){b.className='tf-btn'});
-  bindAll();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function bindAll(){
-  for(var qId in mcCorrect){
-    (function(id){
-      document.getElementById('opts-'+id).querySelectorAll('.opt').forEach(function(o,i){
-        o.onclick=function(){checkMC(id,this,String.fromCharCode(65+i))};
-      });
-    })(qId);
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
   }
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const prev=(()=>{try{const m=JSON.parse(localStorage.getItem('cim_s10_bm2')||'null');if(!m||!m.a)return'';const M=['Honesty','Patience','Continuity','A prediction log'];let b=-1,bi=null;m.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const s=v.reduce((a,x)=>a+x,0)/(v.length*2);if(s>b){b=s;bi=i}}});return b>0?'The habit to start first: '+M[bi]:''}catch(e){return''}})();
+    h+=`${prev?`<div class="ctx small"><b>From your Leadership Practice Audit:</b> ${esc(prev)}</div>`:''}
+    <p class="hint">Three short sentences are enough: the demand, the habit, and the date.</p>
+    <textarea id="open" placeholder="The demand that costs me most is… I will start… I will check myself on…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Example, City A’s director:</b> The demand that costs her most is patience: the council expects Healthy Society to rise before the election.</p><p>She will start a prediction log, with three predictions written in January.</p><p style="margin:0"><b>The date:</b> she reads them again on 1 October, before the budget.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['I named the mechanism that makes the demand hard, beyond my own character.','My habit is small enough to start this week.','My date is in the calendar, before a decision it could change.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${ROLES[role]}:</strong> ${role==='policy'?'Take these three sentences into the final section and your blueprint.':'Take these three sentences into the final section and the design of your next study.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
 }
-bindAll();
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=7?'You can lead with what the index shows. The real test is the log you open again next October.':straight>=5?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';  return `<div class="eyebrow">Section 11 · What you take away</div>
+  <h2>What will I promise, what will I protect, and how will I know I was wrong?</h2>
+  <p class="printonly small muted">City Intelligence Mastercourse · Section 11 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#efe8da"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">My practice: the demand, the habit and the date</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='policy'?'On Monday morning':'In your next study'}:</strong> ${role==='policy'?'write three predictions for your next decision, and put the date you will read them again in your calendar.':'register your expectations for your next study before the data arrives.'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
+}
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
+}
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
+}
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
