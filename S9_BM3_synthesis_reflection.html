@@ -1,236 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 10 · End-of-section reflection</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10 · Synthesis Reflection · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
-  .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:32px}
-  .divider{border:none;border-top:1px solid var(--border-light);margin:32px 0}
-  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:32px}
-  .progress-label{font-size:12px;color:var(--text-muted);white-space:nowrap}
-  .progress-outer{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
-  .progress-inner{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
-  .progress-pct{font-size:12px;font-weight:700;color:var(--teal);min-width:36px;text-align:right}
-  .r-block{margin-bottom:28px}
-  .r-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
-  .r-q{font-size:16px;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:10px;font-family:'Fraunces',Georgia,serif}
-  .r-why{font-size:13px;color:var(--text-muted);line-height:1.65;border-left:2px solid var(--border);padding-left:14px;margin-bottom:12px}
-  .r-aud{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-  .r-aud-card{border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;line-height:1.55}
-  .r-aud-card.pm{background:var(--teal-faint);border:1px solid var(--teal-pale);color:var(--teal-dark)}
-  .r-aud-card.rs{background:#F5F0FF;border:1px solid #D8D4F8;color:var(--purple-mid)}
-  .r-aud-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;display:block;opacity:.8}
-  textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--text);line-height:1.65;resize:vertical;min-height:80px;transition:border-color .15s;outline:none}
-  textarea:focus{border-color:var(--teal-light)}
-  textarea::placeholder{color:#b0b0b0}
-  .journey-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:13px;margin-bottom:28px}
-  .journey-table th{background:var(--bg-soft);padding:9px 13px;text-align:left;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
-  .journey-table td{padding:10px 13px;border-bottom:1px solid var(--border-light);vertical-align:top;font-size:13px}
-  .journey-table tr:last-child td{border-bottom:none}
-  .stag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:3px;margin-right:3px}
-  .s2{background:#FEF3C7;color:#92400E}.s3{background:var(--purple-pale);color:var(--purple-mid)}
-  .s4{background:var(--teal-pale);color:var(--teal-dark)}.s5{background:var(--blue-pale);color:#0C447C}
-  .s6{background:#EAF3DE;color:#27500A}.s7{background:#FAEEDA;color:#633806}
-  .s8{background:var(--purple-pale);color:var(--purple-mid)}.s9{background:var(--teal-pale);color:var(--teal-dark)}
-  .s10{background:#FEF3C7;color:#92400E}.s11{background:var(--blue-pale);color:#0C447C}
-  .check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-light)}
-  .check-item:last-child{border-bottom:none}
-  .check-item input[type="checkbox"]{width:17px;height:17px;cursor:pointer;flex-shrink:0;margin-top:1px;accent-color:var(--teal)}
-  .check-item label{font-size:14px;color:var(--text);line-height:1.55;cursor:pointer}
-  .ready-box{display:none;background:var(--teal-pale);border-radius:var(--radius);padding:28px 32px;text-align:center;margin-top:32px;border:1px solid var(--teal-light)}
-  .ready-text{font-size:15px;color:var(--teal-dark);line-height:1.7}
-  .forward-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin-top:28px}
-  .forward-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
-  .forward-text{font-size:14px;color:var(--text-mid);line-height:1.75}
-  .forward-text strong{color:var(--text)}
-  .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
-  .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s}
-  .pdf-btn:hover{background:var(--teal-mid)}
-  .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
-  @media print{
-    .pdf-btn-wrap,.progress-row,.check-item,.ready-box,.forward-box,button{display:none!important}
-    body{font-size:13px}
-    .page{max-width:100%!important;padding:20px!important}
-    textarea{border:none!important;background:transparent!important;resize:none!important;min-height:0!important;font-size:13px!important}
-    .r-block{break-inside:avoid}
-    a[href]:after{content:''}
-  }
-  @media(max-width:560px){.r-aud{grid-template-columns:1fr}}
+
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Reflection ==== */
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0;margin:0 0 4px}
+.bar{height:8px;background:#e6e0d3;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b04522,#d27a55);transition:width .3s}
+.progress span{font-size:13px;color:var(--muted)}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:0}
+.prompt small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.prompt h3{font:500 21px/1.3 var(--serif);margin:4px 0 6px}
+.prompt .from{font-size:13px;color:var(--muted);margin:0 0 8px}
+select,textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff}
+select{max-width:340px;margin-bottom:8px}
+textarea{min-height:96px}
+select:focus,textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+table.grid{width:100%;border-collapse:collapse;font-size:15px}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:middle}
+table.grid th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.grid select{margin:0;max-width:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.checks label:first-child{border-top:0}
+.checks input{margin-top:4px;accent-color:#b04522}
+.ready{display:none;background:radial-gradient(120% 160% at 0% 50%,#15503c 0%,#061e16 75%);color:#ede5d3;border-radius:4px;padding:18px 22px;margin:22px 0}
+.ready h3{color:#de8a68;margin-bottom:6px}
+.ready p{margin:0;font:400 16px/1.5 var(--serif)}
+table.sec{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sec th,table.sec td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.sec th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.sec tr.now td{background:#fdf7f2}
+table.sec td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:680px){table.sec td:first-child{white-space:normal}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Ethics, power and data · End-of-section reflection</div>
-  <h1 class="bm-title">Whose intelligence counts? Synthesising your learning</h1>
-  <p class="bm-sub">Section 10 asked the questions the technical arc has been quietly avoiding. These five reflections test whether the ethical dimension has genuinely changed how you use the framework — not whether you can articulate the ethics in the abstract.</p>
-  <div class="intro-note">The measure of this section is not agreement with the critique. It is whether the equity questions now feel like part of your analytical practice — not a disclaimer added at the end of a presentation you have already finished.</div>
-
-  <div class="progress-row">
-    <span class="progress-label">Completion</span>
-    <div class="progress-outer"><div class="progress-inner" id="pbar" style="width:0%"></div></div>
-    <span class="progress-pct" id="pct">0%</span>
-  </div>
-
-  <div class="r-block">
-    <p class="r-num">Reflection 01 — The design choice you had not noticed</p>
-    <p class="r-q">Every index embeds a theory of what matters. Before Section 10, were you aware of the specific design choices embedded in the CII — and have any of them changed how you think the framework should be applied in your context?</p>
-    <p class="r-why">This reflection tests whether Section 10 has produced genuine analytical revision or just intellectual acknowledgement. "Yes, all frameworks have limits" is acknowledgement. "This specific design choice changes how I should present this specific finding to this specific audience" is revision. The goal is the second.</p>
-    <div class="r-aud">
-      <div class="r-aud-card pm"><span class="r-aud-label">Policymaker</span>Which design choice in the CII is most consequential for how you present the framework to colleagues, elected officials, or the public? Does knowing it is a design choice — not a neutral measurement — change your presentation?</div>
-      <div class="r-aud-card rs"><span class="r-aud-label">Researcher</span>Which design choice creates the most significant methodological constraint for the research question you are most interested in? Does naming it explicitly change how you would frame your study's scope or limitations?</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 10 · Bonus Material 3</div>
+  <h1>Synthesis Reflection<span class="pq">From a system that works to one that sees everyone</span></h1>
+  <p class="lede">Five prompts, a grid of the four questions and a short checklist. They test which average your work relies on, whom it folds in, who chose your measures and who would carry the cost of your plan. That is what you carry into the next section. Allow 20 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the hints for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
-    <textarea placeholder="Before Section 10, I [was / was not] aware of [specific design choice]. Having named it explicitly, the change in how I should apply the framework is [specific change — in presentation / framing / use of supplementary data / caveating]. The design choice I find most consequential for my context is [specific choice] because [reason]..." oninput="u()"></textarea>
   </div>
+  <div class="bridge">From videos 9_1 and 9_2: an average is a choice about who we stop seeing. Ask who is inside it, who chose it and who will carry what follows.</div>
 
-  <div class="r-block">
-    <p class="r-num">Reflection 02 — The r≈0.16 finding and what it conceals</p>
-    <p class="r-q">Across the 38 CII regions, Foundational and Healthy Society scores are only weakly linked (r≈0.16 in 2024). It is one of the course's most striking empirical findings: strong foundations do not, on their own, predict how well people live. It is also a relationship between city averages. Name one thing this finding tells you — and one thing it actively conceals about the regions in the CII dataset.</p>
-    <p class="r-why">This reflection tests analytical precision about what aggregate statistics reveal and what they hide. The finding is not wrong. But describing it accurately requires naming both dimensions: what the pattern shows at the city level, and what the pattern obscures about within-city variation. A practitioner or researcher who can only report the correlation — without naming its limitations — has half the analysis.</p>
-    <div class="r-aud">
-      <div class="r-aud-card pm"><span class="r-aud-label">Policymaker</span>If you presented this finding to a city council: "Across 38 European regions, stronger foundational conditions do not reliably go with better health outcomes (r≈0.16)" — what question would a well-informed council member ask that the finding alone cannot answer?</div>
-      <div class="r-aud-card rs"><span class="r-aud-label">Researcher</span>What additional data — at what level of disaggregation — would allow you to test whether the weak link between city averages hides a stronger link within cities — for example, whether the districts with the weakest foundations are also the districts with the worst health outcomes?</div>
-    </div>
-    <textarea placeholder="The r≈0.16 finding tells me [what the city-level pattern genuinely shows]. What it actively conceals is [what within-city variation the aggregate cannot reveal]. To give a complete account of this finding to [my specific audience], I would need to add [specific supplementary data or caveat]..." oninput="u()"></textarea>
-  </div>
+  <div class="progress no-print"><div class="bar"><i id="pbar"></i></div><span id="pct">0% complete</span></div>
 
-  <div class="r-block">
-    <p class="r-num">Reflection 03 — The equity question that changes your intervention design</p>
-    <p class="r-q">Of the three equity questions in Section 10 — who benefits, whether the same populations carry Foundational and health gaps, and whether your intervention improves the average or the distribution — which one most changes the intervention you designed in Section 6? Be specific about what the change is.</p>
-    <p class="r-why">This is the integration reflection between the ethics section and the design sections. If none of the three equity questions changes the intervention, one of two things is true: either the intervention was already designed with distributional thinking built in — which is worth naming explicitly — or the equity questions have not yet been applied to the design with sufficient specificity. This reflection distinguishes between the two.</p>
-    <div class="r-aud">
-      <div class="r-aud-card pm"><span class="r-aud-label">Policymaker</span>Does applying the equity lens require you to add a component to the intervention, remove one, change the delivery mechanism, change the target population, or change the success metric? Name the specific design change.</div>
-      <div class="r-aud-card rs"><span class="r-aud-label">Researcher</span>Does applying the equity lens require you to change your primary outcome, add a distributional measure, change the study population, or add a sub-group analysis? Name the specific methodological change.</div>
-    </div>
-    <textarea placeholder="The equity question that most changes my Section 6 intervention design is [question]. Applying it specifically requires me to [specific design change — add / remove / redirect / restructure / re-target]. Without this change, the intervention would [produce what outcome] while [missing what distributional gap]..." oninput="u()"></textarea>
-  </div>
+  <section class="card" id="prompts"></section>
 
-  <div class="r-block">
-    <p class="r-num">Reflection 04 — The ethical obligation you are willing to name</p>
-    <p class="r-q">Section 10 argued that using this framework responsibly means holding two things simultaneously: it is a genuinely useful diagnostic instrument, and it has structural limits that are not methodological accidents. Name the single most important ethical obligation this creates for you — in your specific role, in your specific context.</p>
-    <p class="r-why">This is the most demanding reflection in Section 10 because it requires moving from the general ("practitioners have ethical obligations") to the specific ("I, in this role, in this institution, have this obligation"). General ethical acknowledgement is easy and costless. Specific ethical obligation is harder — because it names a real commitment that can be evaluated.</p>
-    <div class="r-aud">
-      <div class="r-aud-card pm"><span class="r-aud-label">Policymaker</span>The obligation is not "to be more ethical in general." It is a specific practice: naming what the framework does not show in the same meeting where you present what it does. What is the first meeting or presentation where you would do this — and what would you say?</div>
-      <div class="r-aud-card rs"><span class="r-aud-label">Researcher</span>The obligation is not "to acknowledge limitations in the discussion section." It is a specific methodological commitment: designing research so that the CII's limits become part of the analysis, not footnotes. What is the first methodological decision in your research design where this commitment would change what you do?</div>
-    </div>
-    <textarea placeholder="The most important ethical obligation Section 10 creates for me, in my role as [role], in my context, is [specific obligation — not general]. I will know I have met it when [specific, observable indicator]. The first situation where this obligation is relevant is [specific meeting / paper / decision]..." oninput="u()"></textarea>
-  </div>
+  <section class="card">
+    <h2>Your work, question by question</h2>
+    <p class="small muted">How well does your work answer each question today?</p>
+    <table class="grid"><thead><tr><th>Question</th><th>In my work</th></tr></thead><tbody id="grid"></tbody></table>
+    <div class="rl" id="gridnote"></div>
+  </section>
 
-  <div class="r-block">
-    <p class="r-num">Reflection 05 — What this section changed about how you will use the course</p>
-    <p class="r-q">You have now completed the course's technical arc (Sections 2–9) and its ethical arc (Section 10). Looking at everything you have built — the diagnosis, the intervention, the sequence, the governance architecture, and now the equity audit — what is the most important thing Section 10 changed about how you will actually use the work you have done?</p>
-    <p class="r-why">This is the final integration reflection before Section 11, which asks what kind of leader this work requires. Section 10's contribution should not be a disclaimer that sits outside the analytical work — it should reshape how the analytical work is presented, applied, and communicated. If it has not changed anything about how you will use what you built, the ethical analysis has remained theoretical. If it has changed something specific — about a presentation, a paper, a decision memo, a research design — the integration has happened.</p>
-    <div class="r-aud">
-      <div class="r-aud-card pm"><span class="r-aud-label">Policymaker</span>What is the first document, presentation, or meeting where the work from this course will be used — and how does Section 10 change what appears in it?</div>
-      <div class="r-aud-card rs"><span class="r-aud-label">Researcher</span>What is the first paper, grant application, or research design where the work from this course will be applied — and how does Section 10 change what appears in it?</div>
-    </div>
-    <textarea style="min-height:100px;" placeholder="The most important change Section 10 makes to how I will use my course work is [specific change in application]. The first place this change appears is [specific document / meeting / decision]. Without Section 10, I would have [what you would have done]. With it, I will [what you will do differently]..." oninput="u()"></textarea>
-  </div>
+  <section class="card">
+    <h2>Ready for the next section?</h2>
+    <div class="checks" id="checks"></div>
+  </section>
 
-  <div class="divider"></div>
+  <div class="ready" id="readyBox"><h3>You are ready for the next section</h3><p id="readyText"></p></div>
 
-  <div style="overflow-x:auto;margin-bottom:28px">
-    <table class="journey-table">
-      <thead><tr><th>Arc</th><th>Sections 2–4</th><th>Sections 5–9</th><th>Section 10</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>The question</td>
-          <td><span class="stag s2">S2</span>Why do cities fail?<br><span class="stag s3">S3</span>What is intelligence?<br><span class="stag s4">S4</span>How is it measured?</td>
-          <td><span class="stag s5">S5</span>Diagnose<br><span class="stag s6">S6</span>Intervene<br><span class="stag s7">S7</span>Sequence<br><span class="stag s8">S8</span>Survive<br><span class="stag s9">S9</span>Govern</td>
-          <td><span class="stag s10">S10</span>For whom? Who designed it? What does it not see?</td>
-        </tr>
-        <tr>
-          <td>The output</td>
-          <td>Analytical frameworks</td>
-          <td>A strategy with governance architecture</td>
-          <td>An equity audit and ethical obligations</td>
-        </tr>
-        <tr>
-          <td>Coming next</td>
-          <td colspan="3"><span class="stag s11">S11</span><strong>The city intelligence mindset in leadership</strong> — what kind of practitioner or researcher this work requires you to become. Not a summary of the course. A genuinely hard question about the personal and institutional commitments that make city intelligence work sustainable over time.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <section class="card">
+    <h2>What each section has added</h2>
+    <table class="sec"><thead><tr><th>Section</th><th>What it added</th><th>The question it leaves you with</th></tr></thead><tbody>
+      <tr><td>2 · Why cities fail</td><td>The failure modes that turn good data into poor decisions.</td><td>Where does information stop on its way to a decision?</td></tr>
+      <tr><td>3 · What city intelligence is</td><td>Four conditions under which a city learns: circulation, feedback, alignment and time horizon.</td><td>Which condition is weakest where I work?</td></tr>
+      <tr><td>4 · Inside the CII</td><td>An instrument that reads capacities, two years on one scale and fair comparison with peers. Scores are read in layers: shape, then the indicators inside, then why.</td><td>Which pillar do I enter through, and which one have I left out?</td></tr>
+      <tr><td>5 · Diagnosing your city</td><td>A three-step diagnosis that starts from Healthy Society: the outlier, the broken connection and the attribution question. Weak signals caught before they become headlines.</td><td>Which decisions are producing the gap, and who can tell me?</td></tr>
+      <tr><td>6 · From insight to intervention</td><td>Four tests for an intervention aimed at the link: the gap, time, spillover and feedback. Five traps that undo good designs on the way to a result.</td><td>Does my design build the link, and which trap could stop it?</td></tr>
+      <tr><td>7 · From one intervention to a strategy</td><td>Where a strategy starts: constraint, momentum and reach. A sequence where each step hands over what the next one needs, checked with the swap test.</td><td>Which step makes the next one possible?</td></tr>
+      <tr><td>8 · Why strategies fail in practice</td><td>Four ordinary ways a sequence breaks inside an institution: a split mandate, a swapped measure, a cut-short cycle and capture, each with a warning sign.</td><td>Which warning sign is already visible where I work?</td></tr>
+      <tr><td>9 · Building city intelligence systems</td><td>A countermeasure for each failure, and a system of four functions with a date and an owner: diagnose, decide, govern and learn.</td><td>Which function is missing where I work, and who will own it?</td></tr>
+      <tr class="now"><td>10 · Ethics, power and data</td><td>What an average hides, and four questions before a figure is used: who is inside it, who chose it, who carries what follows, and who is missing from the data.</td><td>Whose lives does my work see least?</td></tr>
+      <tr><td>11 · The city intelligence mindset</td><td>Next: what all of this asks of the people who lead.</td><td>—</td></tr>
+    </tbody>    </tbody></table>
+  </section>
 
-  <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px">Before the Section 10 quiz — a final self-check</p>
-  <div id="cl">
-    <div class="check-item"><input type="checkbox" id="c1" onchange="u()"><label for="c1">I can name at least two structural limits of the CII — and explain why they are design choices, not methodological errors</label></div>
-    <div class="check-item"><input type="checkbox" id="c2" onchange="u()"><label for="c2">I can describe both what the r≈0.16 Foundational–Healthy Society finding shows and what it conceals</label></div>
-    <div class="check-item"><input type="checkbox" id="c3" onchange="u()"><label for="c3">I have applied all three equity questions to my city and my intervention — and named at least one specific design change that results</label></div>
-    <div class="check-item"><input type="checkbox" id="c4" onchange="u()"><label for="c4">I have named a specific ethical obligation — not a general one — that applies to me in my specific role and context</label></div>
-    <div class="check-item"><input type="checkbox" id="c5" onchange="u()"><label for="c5">I can explain the difference between city intelligence (which asks "what is the city doing — for whom?") and city efficiency (which asks only "what is the city doing?")</label></div>
-  </div>
-
-  <div class="forward-box">
-    <p class="forward-label">Section 11 — The city intelligence mindset in leadership</p>
-    <p class="forward-text">You have a complete analytical toolkit: diagnosis, intervention, sequence, governance architecture, and equity lens. <strong>Section 11 asks what kind of person uses that toolkit sustainably.</strong> What habits of mind does this work require? What does it cost to lead with city intelligence in an institution not designed for it? What personal and professional commitments make the difference between practitioners who use this framework once and those who use it to change how they work permanently? Come to Section 11 with everything you have built — and a willingness to ask what it requires of you personally.</p>
-  </div>
-
-  <div class="ready-box" id="readyBox">
-    <p class="ready-text">You are ready for the Section 10 quiz.<br>The quiz tests analytical precision about what the CII measures and conceals — and whether you can apply the equity lens to specific scenarios rather than agreeing with it in the abstract.</p>
-  </div>
-
-  <div class="pdf-btn-wrap">
-    <button class="pdf-btn" onclick="window.print()">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
-      Save my answers as PDF
-    </button>
-    <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
-  </div>
+  <div class="actions no-print" style="display:flex;gap:10px"><button class="btn" onclick="window.print()">Save my reflection as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>
 </div>
+
 <script>
-function u(){
-  var t=document.querySelectorAll('textarea'),c=document.querySelectorAll('#cl input');
-  var tf=0;t.forEach(function(x){if(x.value.trim().length>25)tf++;});
-  var cf=0;c.forEach(function(x){if(x.checked)cf++;});
-  var pct=Math.round(((tf+cf)/(t.length+c.length))*100);
-  document.getElementById('pbar').style.width=pct+'%';
-  document.getElementById('pct').textContent=pct+'%';
-  document.getElementById('readyBox').style.display=(pct>=75)?'block':'none';
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const N=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const COL=['#185FA5','#534AB7','#3B6D11','#D85A30','#BA7517','#993556'];
+const PR=[{"id": "avg", "from": "From video 9_1 and Beneath the Average", "t": "The average you rely on most", "q": "Which average does your work rely on most? Name one measure that could be moving the other way beneath it, and how you would find out.", "h": {"policy": "Pick the figure that opens your next report. If it rose, ask what fell beneath it.", "research": "Say which components of your main variable you have checked separately, and which you have not."}}, {"id": "inside", "from": "From the first question", "t": "Who is inside it", "q": "Name one group or one district your main figure folds in. What would you need to see them separately: a source, a survey question, a budget line?", "h": {"policy": "One figure by district or by group, once a year, is enough to start.", "research": "If no source exists at that level, say so. The gap is a finding."}}, {"id": "chose", "sel": true, "opts": ["The delivery team", "A department head", "The council", "A funder or partner", "Residents", "Not sure"], "from": "From video 9_2 and the Equity Audit", "t": "Who chose your measures", "q": "Choose who chose the measures your work is judged by. Who was absent from that choice, and what might they have counted?", "h": {"policy": "Ask one resident on your list what a good result would be. Write down the answer word for word.", "research": "Record who chose each measure and why, so a reader can judge what it leaves out."}}, {"id": "carry", "from": "From the third question", "t": "Who carries what follows", "q": "If your plan or study changes how a service is reached or funded, who waits longest or loses most? How would they tell you?", "h": {"policy": "Name the group before approval, and give it a date each quarter to be heard.", "research": "Estimate the effect on that group before the intervention, and track it beside the average."}}, {"id": "lead", "from": "Looking ahead to the next section", "t": "What this asks of you", "q": "Which of the four questions would you ask out loud in your next meeting, even if it slows the decision? What would make it easier to ask?", "h": {"policy": "A question asked by the person who chairs the meeting is rarely asked only once.", "research": "Say where in your next paper the answer goes: the method, the limitations, or the findings."}}];
+const ROWS=["Who is inside it", "Who chose it", "Who carries what follows", "Who is missing from the data"];
+const RCOL=["#185FA5", "#534AB7", "#9a3a1a", "#BA7517"];
+const GOPT=["Answered", "Partly", "Unanswered", "Not sure"];const CH=["I can name one measure that moved against an average I use.", "I know one group or district my main figure folds in.", "I know who chose the measures my work is judged by.", "I can name who would carry the cost of my plan.", "I will ask one of the four questions in my next meeting."];const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s9_bm3',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={t:{},s:{},g:{},c:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function draw(){
+  $('#prompts').innerHTML=PR.map((p,i)=>`<div class="prompt"><small>Reflection ${String(i+1).padStart(2,'0')}</small><h3>${p.t}</h3><p class="from">${p.from}</p><p style="margin:0 0 10px">${esc(p.q)}</p>
+   ${p.sel?`<select data-s="${p.id}" aria-label="${p.t}"><option value="">Choose…</option>${(p.opts||N).map(n=>`<option ${S.s[p.id]===n?'selected':''}>${n}</option>`).join('')}</select>`:''}
+   <textarea data-t="${p.id}" placeholder="Write a few sentences…">${esc(S.t[p.id]||'')}</textarea>
+   <div class="rl"><strong>${ROLES[role]}:</strong> ${esc(p.h[role])}</div></div>`).join('');
+  $('#grid').innerHTML=ROWS.map((n,i)=>`<tr><td><span class="dot" style="background:${RCOL[i]}"></span>${n}</td><td><select data-g="${i}" class="gsel" aria-label="${n}"><option value="">Choose…</option>${GOPT.map(o=>`<option ${S.g[i]===o?'selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('');
+  $('#checks').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${S.c.includes(i)?'checked':''}> ${c}</label>`).join('');
+  $$('[data-t]').forEach(e=>e.oninput=()=>{S.t[e.dataset.t]=e.value;save();update()});
+  $$('[data-s]').forEach(e=>e.onchange=()=>{S.s[e.dataset.s]=e.value;save();update()});
+  $$('[data-g]').forEach(e=>e.onchange=()=>{S.g[e.dataset.g]=e.value;save();update()});
+  $$('[data-c]').forEach(e=>e.onchange=()=>{const i=+e.dataset.c;S.c=e.checked?[...new Set([...S.c,i])]:S.c.filter(x=>x!==i);save();update()});
+  update();
 }
+function update(){
+  const texts=$$('[data-t]'),sels=$$('select'),checks=$$('[data-c]');
+  const done=texts.filter(t=>t.value.trim().length>20).length+sels.filter(s=>s.value!=='').length+checks.filter(c=>c.checked).length;
+  const pct=Math.round(done/(texts.length+sels.length+checks.length)*100);
+  $('#pbar').style.width=pct+'%';$('#pct').textContent=pct+'% complete';
+  $('#readyBox').style.display=pct>=75?'block':'none';
+  const w=ROWS.filter((_,i)=>S.g[i]==='Unanswered'),un=ROWS.filter((_,i)=>!S.g[i]);
+  $('#readyText').textContent=`Bring the question your work answers least${w.length?', '+w[0].toLowerCase()+',':''} to the next section, which turns to what all of this asks of the people who lead.`;
+  $('#gridnote').innerHTML=`<strong>${ROLES[role]}:</strong> `+(un.length===4?'Mark how well your work answers each question.':w.length>1?(role==='policy'?`${w.length} questions unanswered. Start with the one closest to the next decision.`:`${w.length} questions unanswered. Name each one in your limitations section, with what you would need to answer it.`):w.length===1?(role==='policy'?`Start with ${w[0].toLowerCase()}. Put it on the agenda before the next approval.`:`Answer ${w[0].toLowerCase()} first, or state plainly why you cannot.`):(role==='policy'?'No question marked unanswered. Check your answers with someone the figure is about.':'No question marked unanswered. Say what evidence supports each answer.'));
+}
+$('#reset').onclick=()=>{if(confirm('Clear all your answers on this page?')){S={t:{},s:{},g:{},c:[]};save();draw()}};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+try{const a=JSON.parse(localStorage.getItem('cim_s9_bm2')||'null');if(a&&a.a&&!Object.values(S.g).some(x=>x)){a.a.forEach((r,i)=>{const v=r.filter(x=>x!=null);if(v.length){const m=v.reduce((s,x)=>s+x,0)/(v.length*2);S.g[i]=m>=.6?'Unanswered':m>=.3?'Partly':'Answered'}});save()}const b=JSON.parse(localStorage.getItem('cim_s9_bm1')||'null');if(b&&!S.t.inside&&b.who&&b.who.trim()){S.t.inside=b.who.trim();save()}}catch(e){}draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

@@ -1,317 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Section 10 · Ethics, power and data — CII limits explorer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10 · Beneath the Average · City Intelligence Mastercourse</title>
 <style>
-  :root{
-    --teal-dark:#0e3b2c;--teal-mid:#15503c;--teal:#b04522;--teal-light:#d27a55;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-mid:#3C3489;
-    --amber:#BA7517;--amber-pale:#FAEEDA;--blue:#185FA5;--blue-pale:#E6F1FB;
-    --coral:#D85A30;--coral-pale:#FAECE7;--green:#3B6D11;--green-pale:#EAF3DE;
-    --text:#0e3b2c;--text-mid:#2e4a3f;--text-muted:#5a6860;
-    --border:#e2d9c5;--border-light:#efe9dc;--bg:#f8f5ee;--bg-soft:#fdfbf7;
-    --radius:10px;--radius-sm:6px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
-  .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-  .bm-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);padding:5px 14px;border-radius:20px;margin-bottom:18px}
-  .bm-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-.3px;font-family:'Fraunces',Georgia,serif}
-  .bm-sub{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:580px;margin-bottom:20px}
-  .intro-note{background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:28px}
-  .tab-nav{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
-  .tab-btn{flex:1;padding:11px 6px;text-align:center;cursor:pointer;background:var(--bg-soft);border:none;border-right:1px solid var(--border);font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600;color:var(--text-muted);transition:all .15s;line-height:1.3}
-  .tab-btn:last-child{border-right:none}
-  .tab-btn.active{background:var(--teal);color:#fff}
-  .tab-btn:hover:not(.active){background:var(--bg);color:var(--text)}
-  .tab-panel{display:none}
-  .tab-panel.active{display:block}
-  .pillar-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px}
-  .pc-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
-  .pc-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:3px}
-  .p1 .pc-dot{background:#185FA5}.p2 .pc-dot{background:#534AB7}.p3 .pc-dot{background:#3B6D11}
-  .p4 .pc-dot{background:#D85A30}.p5 .pc-dot{background:#BA7517}.p6 .pc-dot{background:#993556}
-  .pc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
-  .pc-question{font-size:12px;color:var(--text-muted);font-style:italic}
-  .pc-body{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:10px}
-  .pc-measures-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;margin-top:8px;display:block}
-  .pc-measure-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:var(--text-mid)}
-  .pc-check{color:var(--teal);font-weight:700;flex-shrink:0}
-  .pc-limit{margin-top:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg-soft);border-left:3px solid var(--border);font-size:12px;color:var(--text-muted);line-height:1.6}
-  .pc-limit strong{color:var(--text-mid)}
-  .finding-box{background:var(--teal-dark);border-radius:var(--radius);padding:28px;margin-bottom:20px;color:#fff}
-  .fb-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
-  .fb-number{font-size:48px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:#fff;line-height:1;margin-bottom:8px}
-  .fb-desc{font-size:14px;color:rgba(255,255,255,.9);line-height:1.65;margin-bottom:14px}
-  .fb-caveat{font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
-  .findings-grid{display:grid;gap:12px;margin-bottom:20px}
-  .finding-card{border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
-  .fc-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:5px}
-  .fc-title{font-size:14px;font-weight:700;font-family:'Fraunces',Georgia,serif;color:var(--text);margin-bottom:6px;line-height:1.4}
-  .fc-body{font-size:13px;color:var(--text-mid);line-height:1.65}
-  .city-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
-  .city-table th{background:var(--bg-soft);padding:8px 12px;text-align:left;font-weight:700;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
-  .city-table td{padding:8px 12px;border-bottom:1px solid var(--border-light)}
-  .city-table tr:last-child td{border-bottom:none}
-  .score-bar{display:flex;align-items:center;gap:8px}
-  .sbar{height:8px;border-radius:4px;background:var(--teal);flex-shrink:0}
-  .score-num{font-size:12px;font-weight:700;color:var(--text-mid);white-space:nowrap}
-  .gap-pos{color:var(--teal-mid);font-size:12px;font-weight:600}
-  .gap-neg{color:var(--coral);font-size:12px;font-weight:600}
-  .eq-card{border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
-  .eq-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:5px}
-  .eq-q{font-size:15px;font-weight:600;font-family:'Fraunces',Georgia,serif;color:var(--text);line-height:1.5;margin-bottom:8px}
-  .eq-body{font-size:13px;color:var(--text-muted);line-height:1.65}
-  .eq-apply{margin-top:10px;font-size:12px;color:var(--text-mid);line-height:1.6;background:var(--teal-faint);padding:9px 12px;border-radius:var(--radius-sm);border-left:3px solid var(--teal-pale)}
-  .limit-card{border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
-  .lc-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:12px;background:var(--purple-pale);color:var(--purple-mid);margin-bottom:8px}
-  .lc-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
-  .lc-body{font-size:13px;color:var(--text-mid);line-height:1.65}
-  .lc-impl{margin-top:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--purple-pale);font-size:12px;color:var(--purple-mid);line-height:1.6}
-  .pdf-btn-wrap{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light)}
-  .pdf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dark);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;transition:background .15s}
-  .pdf-btn:hover{background:var(--teal-mid)}
-  .pdf-hint{font-size:11px;color:var(--text-muted);margin-top:8px}
-  @media print{.tab-nav,.pdf-btn-wrap,button{display:none!important}.tab-panel{display:block!important}body{font-size:13px}.page{max-width:100%!important;padding:20px!important}.pillar-card,.finding-card,.eq-card,.limit-card,.finding-box{break-inside:avoid}a[href]:after{content:''}}
+
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Beneath the average ==== */
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc{border:1px solid var(--line);border-radius:4px;background:#fff;padding:14px 16px;box-shadow:0 3px 0 #e2d9c5}
+.tc.open{border-color:var(--copper);box-shadow:0 3px 0 var(--copper)}
+.tc small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.tc h3{font:500 19px/1.2 var(--serif);color:var(--teal-dark);margin:2px 0 6px}
+.up{display:flex;align-items:baseline;gap:8px;font-size:14.5px}.up b{font:600 22px var(--serif);color:#3B6D11}
+.bar{height:8px;background:#eef0ea;border-radius:4px;margin:8px 0 4px;position:relative;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;background:#3B6D11;border-radius:4px}.bar i.o{background:#c9d6bd}
+.guess{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.guess button{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 13px var(--sans);padding:7px 10px;cursor:pointer;color:var(--teal-dark)}
+.guess button:focus-visible,.tile:focus-visible{outline:3px solid var(--p5)}
+.beneath{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:14.5px}
+.beneath .dn{color:#9a3a1a;font-weight:600}
+.beneath .who{background:var(--teal-faint);border-radius:4px;padding:8px 10px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;text-align:left}
+.tile b{display:block;font:500 18px var(--serif);color:var(--teal-dark)}.tile span{font-size:13px;color:var(--muted)}
+.tile[aria-pressed="true"]{border-color:var(--copper);background:#fdf7f2;box-shadow:0 3px 0 var(--copper)}
+.tilebody{margin-top:12px;background:var(--teal-faint);border-radius:4px;padding:14px 16px;font-size:15px}
+.tilebody b.h{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.types,.tiles{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="page">
-  <div class="bm-label">Ethics, power and data · CII limits explorer</div>
-  <h1 class="bm-title">What the CII sees — and what it doesn't</h1>
-  <p class="bm-sub">The CII is a complete, validated measurement instrument across all six pillars. Understanding what each pillar measures — and what any city-level index cannot see by design — is part of using it responsibly.</p>
-  <div class="intro-note">This is not a critique of the CII. It is the analytical honesty sophisticated practitioners and researchers apply to every framework they use. Knowing the structural limits of a tool is a prerequisite for using it well.</div>
-
-  <div class="tab-nav">
-    <button class="tab-btn active" onclick="showTab('pillars',this)">What each pillar measures</button>
-    <button class="tab-btn" onclick="showTab('findings',this)">Cross-pillar findings</button>
-    <button class="tab-btn" onclick="showTab('equity',this)">Equity questions</button>
-    <button class="tab-btn" onclick="showTab('limits',this)">Structural limits</button>
-  </div>
-
-  <div class="tab-panel active" id="tab-pillars">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">Each pillar captures a specific structural capacity. Understanding what each one measures — and what it does not attempt to measure — is the foundation of reading a CII profile analytically rather than mechanically.</p>
-
-    <div class="pillar-card p1">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Foundational — the structural floor</p><p class="pc-question">Can people actually participate in the city's intelligence?</p></div></div>
-      <p class="pc-body">Foundational measures the conditions that make participation possible: digital access, educational attainment, institutional trust, and social cohesion. These are prerequisites for every other pillar. A city cannot build genuine innovation, coordination, or healthy outcomes on a population that cannot access the systems designed to serve them.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Access to digital infrastructure and services</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Educational attainment and learning outcomes</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Institutional trust between citizens and public institutions</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Social cohesion — communities as collective actors</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> The distribution of Foundational access within the city. A strong aggregate score reveals nothing about which districts or populations fall below the average.</div>
-    </div>
-
-    <div class="pillar-card p2">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Innovator — the knowledge engine</p><p class="pc-question">Can the city generate, translate, and deploy new knowledge?</p></div></div>
-      <p class="pc-body">Innovator measures the city's capacity to produce and translate knowledge into economic and social value — covering R&D investment, patent output, knowledge-intensive employment, and the ecosystem conditions that allow innovation to compound across actors and sectors.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>R&D investment as a share of economic activity</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Knowledge-intensive employment and sector depth</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Start-up formation and innovation ecosystem density</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>University quality and research output</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> Who benefits from innovation activity. A strong Innovator score can coexist with a highly unequal distribution of its economic benefits.</div>
-    </div>
-
-    <div class="pillar-card p3">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Integrator — the coordination architecture</p><p class="pc-question">Do the city's systems actually work together?</p></div></div>
-      <p class="pc-body">Integrator measures governance capacity that connects the city's parts: cross-departmental coordination, government effectiveness, open data maturity, policy consistency, and the structural mechanisms for addressing complex challenges across institutional boundaries. This is the pillar that enables compounding — without coordination architecture, pillar-level improvements remain isolated.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Cross-departmental planning and accountability mechanisms</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Government effectiveness and policy consistency</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Open data maturity and citizen accessibility</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Emergency response and crisis coordination capacity</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> The quality of what is being coordinated. Strong coordination architecture can be used efficiently toward the wrong goals. Integrator measures the mechanism — not the ends it serves.</div>
-    </div>
-
-    <div class="pillar-card p4">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Regenerative — ecological capacity</p><p class="pc-question">Is the city restoring as well as consuming?</p></div></div>
-      <p class="pc-body">Regenerative measures whether the city is managing its ecological relationship sustainably — reducing emissions, expanding green infrastructure, transitioning energy systems, and distributing environmental burdens fairly. A city can score well on other pillars while systematically externalising environmental costs onto its most vulnerable populations.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Carbon emissions trajectory and climate commitment</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Green space access and urban biodiversity</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Energy transition progress and renewable uptake</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Waste recycling and circular economy capacity</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> The distribution of environmental burden. Air quality, flood risk, heat exposure, and proximity to pollution are rarely evenly distributed — and a city-level score can obscure acute environmental injustice in specific districts.</div>
-    </div>
-
-    <div class="pillar-card p5">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Connected — openness and networks</p><p class="pc-question">How openly does the city link to the world and to its residents?</p></div></div>
-      <p class="pc-body">Connected measures the city's openness: its physical, digital, and institutional connections to the wider world and to its own populations — including transport accessibility, broadband infrastructure, international networks, and the degree to which the city's systems are navigable by all residents.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Broadband speed and digital accessibility</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>International air and rail connectivity</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Public transport accessibility and coverage</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Open government data and digital participation rates</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> Whether connectivity benefits are accessible to all residents. High aggregate connectivity can coexist with significant populations effectively disconnected — through cost, language, disability, or geography.</div>
-    </div>
-
-    <div class="pillar-card p6">
-      <div class="pc-header"><div class="pc-dot"></div><div><p class="pc-title">Healthy Society — the accountability layer</p><p class="pc-question">Are people actually living well?</p></div></div>
-      <p class="pc-body">Healthy Society is the accountability layer of the CII. It asks whether the city's structural performance — everything the other five pillars measure — is translating into actual wellbeing for residents. It is the ultimate output measure: not what the city is capable of, but what it is producing for the people living in it.</p>
-      <span class="pc-measures-label">What it measures</span>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Life expectancy and avoidable mortality</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Mental health access and outcomes</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Air quality and environmental health burden</div>
-      <div class="pc-measure-row"><span class="pc-check">✓</span>Food security and nutrition access</div>
-      <div class="pc-limit"><strong>What it does not attempt to measure:</strong> The distribution of health outcomes within the city. A city can achieve an adequate aggregate score while masking a decades-long gap in life expectancy between its wealthiest and most deprived communities.</div>
+<div class="wrap">
+  <div class="eyebrow">City Intelligence Mastercourse · Section 10 · Bonus Material 1</div>
+  <h1>Beneath the Average<span class="pq">Six averages that rose, and what moved the other way</span></h1>
+  <p class="lede">Each card shows a pillar that rose between 2020 and 2024 in one type of city. Before you look beneath it, guess: did every measure inside it improve? Then see which measure moved the other way, and who might be inside it. Finish with your own city’s type and the figure that would show the people its average hides.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for a…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="policy" aria-pressed="true">policymaker</button>
+      <button type="button" data-role="research" aria-pressed="false">researcher</button>
     </div>
   </div>
+  <div class="bridge">From video 9_1: an average is a choice about who we stop seeing.</div>
 
-  <div class="tab-panel" id="tab-findings">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">These are the cross-pillar patterns that emerge from reading the CII comparatively. Each one is a genuine finding — and each one opens a question that city-level measurement alone cannot fully answer.</p>
+  <section class="card">
+    <h2>1 · Six averages that rose</h2>
+    <p class="small muted" style="margin:0 0 12px">Type averages on the index’s shared 0 to 100 scale. “Improved” means up by more than one point.</p>
+    <div class="types" id="types"></div>
+    <div class="score" id="score"></div>
+    <div class="rl" id="typenote"></div>
+  </section>
 
-    <div class="finding-box">
-      <p class="fb-label">Key cross-pillar finding — 38 CII regions, 2024</p>
-      <div class="fb-number">r ≈ 0.16</div>
-      <p class="fb-desc">Foundational performance and Healthy Society outcomes are only weakly linked across the 38 CII regions (r ≈ 0.16 in 2024, 0.28 in 2020). Strong foundations — digital access, educational attainment, institutional trust, social cohesion — do not, on their own, predict how well people live.</p>
-      <p class="fb-caveat">A weak link between city averages is not proof that foundations do not matter for health. It says that something else stands between capacity and wellbeing — and it says nothing about what happens within a city. That is the equity question this finding opens.</p>
-    </div>
+  <section class="card">
+    <h2>2 · What an average hides</h2>
+    <p class="small muted" style="margin:0 0 12px">Three blind spots, and the question under all of them. Open each one.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="tilebody" id="tilebody"></div>
+  </section>
 
-    <div class="findings-grid">
-      <div class="finding-card">
-        <p class="fc-label">Finding 01 — The floor is not the ceiling</p>
-        <p class="fc-title">Strong foundations do not guarantee strong health outcomes — and modest foundations do not rule them out</p>
-        <p class="fc-body">Budapest and Warsaw sit in the upper half on Foundational and the lower half on Healthy Society; Bucharest, at the middle on Foundational, has the lowest Healthy Society score of all 38. Milan, Turin, Barcelona and Cyprus sit in the lower third on Foundational and the upper third on Healthy Society. The structural floor matters — but it is not the whole story. Participation conditions are necessary for wellbeing; the data shows they are not sufficient.</p>
-      </div>
-      <div class="finding-card">
-        <p class="fc-label">Finding 02 — Health follows coordination more than capacity</p>
-        <p class="fc-title">Of the five other pillars, Integrator is the one most closely linked to Healthy Society</p>
-        <p class="fc-body">Across the 38 regions, Healthy Society moves with Integrator (r ≈ 0.49 in 2024, 0.58 in 2020) far more than with Foundational, Innovator, Regenerative or Connected. Effective governance, safety and working institutions appear to matter more for lived outcomes than raw capacity. This is a correlation, not a mechanism — but it is consistent with the sequencing argument made in Section 7: capacity that is not coordinated does not reach people.</p>
-      </div>
-      <div class="finding-card">
-        <p class="fc-label">Finding 03 — The translation gap</p>
-        <p class="fc-title">Some cities convert Foundational strength into Healthy Society outcomes more effectively than others — the gap is not explained by scores alone</p>
-        <p class="fc-body">Cities with similar Foundational scores show very different Healthy Society outcomes. Budapest (75.0) and Copenhagen (78.5) have almost the same Foundational score — and a 26-point difference in Healthy Society. This translation gap is where the most analytically interesting variation lives. It suggests the mechanisms connecting structural capacity to lived outcomes require active governance choices — not just strong baseline scores.</p>
-      </div>
-      <div class="finding-card">
-        <p class="fc-label">Finding 04 — Healthy Society as independent signal</p>
-        <p class="fc-title">Healthy Society is the pillar least tied to the other five — it carries information no other pillar captures</p>
-        <p class="fc-body">On average, Healthy Society correlates with the other pillars at r ≈ 0.26, the weakest of all six. The other pillars cluster more closely (r ≈ 0.4–0.55). How long and how well people live reflects long histories — health systems, diets, working lives, inequality — that a city's current capacity does not fully explain. This is why Healthy Society is the accountability layer: it is the pillar a city cannot score its way into through the other five.</p>
-      </div>
-    </div>
+  <section class="card">
+    <h2>3 · Beneath your city’s average</h2>
+    <label class="f" for="mytype">Which type of city do you work on?</label>
+    <select class="sel" id="mytype"></select>
+    <div class="auto" id="mine"></div>
+    <label class="f" for="who">Who in your city might be inside that average, and left behind by it?</label>
+    <textarea id="who" placeholder="A district, an age group, tenants, newcomers, people who rarely go online…"></textarea>
+    <label class="f" for="fig">Which figure, by district or by group, would show them?</label>
+    <textarea id="fig" placeholder="The figure, where it would come from, and how often…"></textarea>
+    <div class="rl" id="minenote"></div>
+  </section>
 
-    <p style="font-size:14px;font-weight:600;font-family:'Fraunces',Georgia,serif;margin-bottom:12px;color:var(--text)">Foundational vs Healthy Society — selected CII cities, 2024 (scores 0–100)</p>
-    <table class="city-table">
-      <thead><tr><th>City</th><th>Foundational</th><th>Healthy Society</th><th>Gap (HS − F)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Milan</strong></td><td><div class="score-bar"><div class="sbar" style="width:54px"></div><span class="score-num">53.6</span></div></td><td><div class="score-bar"><div class="sbar" style="width:77px"></div><span class="score-num">76.8</span></div></td><td><span class="gap-pos">+23.2</span></td></tr>
-        <tr><td><strong>Brussels</strong></td><td><div class="score-bar"><div class="sbar" style="width:49px"></div><span class="score-num">49.3</span></div></td><td><div class="score-bar"><div class="sbar" style="width:65px"></div><span class="score-num">65.2</span></div></td><td><span class="gap-pos">+15.9</span></td></tr>
-        <tr><td><strong>Helsinki</strong></td><td><div class="score-bar"><div class="sbar" style="width:74px"></div><span class="score-num">73.9</span></div></td><td><div class="score-bar"><div class="sbar" style="width:74px"></div><span class="score-num">74.3</span></div></td><td><span class="gap-pos">+0.4</span></td></tr>
-        <tr><td><strong>Berlin</strong></td><td><div class="score-bar"><div class="sbar" style="width:61px"></div><span class="score-num">61.0</span></div></td><td><div class="score-bar"><div class="sbar" style="width:60px"></div><span class="score-num">60.3</span></div></td><td><span class="gap-neg">−0.7</span></td></tr>
-        <tr><td><strong>Copenhagen</strong></td><td><div class="score-bar"><div class="sbar" style="width:79px"></div><span class="score-num">78.5</span></div></td><td><div class="score-bar"><div class="sbar" style="width:66px"></div><span class="score-num">66.0</span></div></td><td><span class="gap-neg">−12.5</span></td></tr>
-        <tr><td><strong>Bucharest</strong></td><td><div class="score-bar"><div class="sbar" style="width:61px"></div><span class="score-num">61.3</span></div></td><td><div class="score-bar"><div class="sbar" style="width:34px"></div><span class="score-num">34.3</span></div></td><td><span class="gap-neg">−27.0</span></td></tr>
-        <tr><td><strong>Budapest</strong></td><td><div class="score-bar"><div class="sbar" style="width:75px"></div><span class="score-num">75.0</span></div></td><td><div class="score-bar"><div class="sbar" style="width:40px"></div><span class="score-num">39.7</span></div></td><td><span class="gap-neg">−35.3</span></td></tr>
-      </tbody>
-    </table>
-    <div style="background:var(--teal-faint);border:1px solid var(--teal-pale);border-radius:var(--radius-sm);padding:14px 16px;font-size:13px;color:var(--teal-dark);line-height:1.65">
-      <strong>Reading the gap column:</strong> Milan's +23.2 shows that people can live well on modest foundations — health systems, diet and long-standing social patterns carry weight the Foundational pillar does not measure. Copenhagen's −12.5 is a reminder that even the strongest structural profile does not translate automatically into wellbeing. Budapest's −35.3 is the largest gap among the 38 regions and the most important diagnostic signal in the dataset: health outcomes are far worse than the structural floor would suggest, which points either to factors beyond Foundational driving poor outcomes, or to existing investments not reaching the populations who most need them.
-    </div>
-  </div>
+  <section class="card">
+    <h2>Your note</h2>
+    <p class="small muted">Take it into the Equity Audit, where you test a sequence against three questions.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
-  <div class="tab-panel" id="tab-equity">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">The CII is a city-level instrument. These are the three questions it opens but cannot answer at city resolution. Each requires disaggregated data — district-level, population-stratified — that complements the CII's framework.</p>
-
-    <div class="eq-card">
-      <p class="eq-num">Equity question 01</p>
-      <p class="eq-q">Who benefits from this city's performance on each pillar — and who does not?</p>
-      <p class="eq-body">A strong aggregate Foundational score tells you that average performance on digital access, educational attainment, and social cohesion is high. It tells you nothing about which populations fall below that average — or by how much. In every city in the CII dataset, Foundational performance is unevenly distributed across income groups, districts, and demographic communities.</p>
-      <div class="eq-apply">For your city: which population groups are most likely to be below the Foundational average — and does your data system allow you to see their specific performance rather than the aggregate?</div>
-    </div>
-
-    <div class="eq-card">
-      <p class="eq-num">Equity question 02</p>
-      <p class="eq-q">Are the populations excluded from the city's Foundational investments the same populations experiencing the worst Healthy Society outcomes?</p>
-      <p class="eq-body">The weak Foundational–Healthy Society link across the 38 regions is a relationship between city averages. It cannot tell you what happens inside a city. Within cities, the critical question is whether the same structural exclusion that produces low Foundational performance also produces poor health outcomes — or whether the pathways differ. The answer shapes whether a structural intervention should target Foundational access or address health determinants through a different route.</p>
-      <div class="eq-apply">Compare your city's district-level Foundational performance data with district-level health outcome data. Are the lowest-Foundational and lowest-Healthy Society districts the same ones?</div>
-    </div>
-
-    <div class="eq-card">
-      <p class="eq-num">Equity question 03</p>
-      <p class="eq-q">Does the intervention I am designing improve the average, the distribution, or both — and if only one, which one and why?</p>
-      <p class="eq-body">An intervention designed to raise a city-level CII score can improve the aggregate without reaching the populations who carry the gap. An intervention designed to improve distribution may not show strongly in the aggregate. These are different interventions with different designs, different delivery mechanisms, and different political economies.</p>
-      <div class="eq-apply">For the intervention you designed in Section 6: name explicitly which it does. If it improves the average, who is excluded from the improvement? If it improves the distribution, what does the aggregate metric fail to show about its impact?</div>
-    </div>
-  </div>
-
-  <div class="tab-panel" id="tab-limits">
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">These are structural limits — not flaws, but design choices that shape what any city-level index can and cannot see. Every index embeds these choices. Responsible use requires naming them.</p>
-
-    <div class="limit-card">
-      <span class="lc-badge">Geographic scope</span>
-      <p class="lc-title">A European comparison group — not a universal benchmark</p>
-      <p class="lc-body">The CII's comparison cities are European. The calibration of what constitutes strong, moderate, or weak performance is anchored to European governance environments, data systems, and institutional contexts. The diagnostic logic of the framework is transferable. What is not directly transferable is score interpretation: a score of 0.45 carries a specific meaning within the European comparison group that does not automatically apply in a different governance context.</p>
-      <div class="lc-impl"><strong>Responsible use:</strong> When applying the CII outside the comparison group, recalibrate what scores mean in that context — do not treat European benchmarks as universal standards.</div>
-    </div>
-
-    <div class="limit-card">
-      <span class="lc-badge">Unit of analysis</span>
-      <p class="lc-title">City-level averages — not population-level distributions</p>
-      <p class="lc-body">All six pillars measure city-level aggregate performance. The CII cannot see within-city inequality — the gap between best-performing and worst-performing populations. A city can improve its CII score while structural inequalities deepen, if the improvement is concentrated in already-strong areas.</p>
-      <div class="lc-impl"><strong>Responsible use:</strong> Always ask which populations carry the gap between your city's current CII score and your target. The aggregate score names the gap. If your city has granular data — district-level health records, neighbourhood-level digital access, ward-by-ward educational attainment — go down to that level. That is where the real decision map lives. Two cities can have identical CII profiles and completely different distributional stories inside them. The CII tells you there is a gap. The neighbourhood-level data tells you where it is, who carries it, and whether the intervention you are designing will actually reach those people or improve the average while leaving them exactly where they are.</div>
-    </div>
-
-    <div class="limit-card">
-      <span class="lc-badge">Temporal dimension</span>
-      <p class="lc-title">Cross-sectional measurement — trajectory requires repeated reading</p>
-      <p class="lc-body">The CII produces a structural profile at a point in time. To know whether an intervention is working requires measuring CII profiles at multiple points and reading the direction of change, not just the absolute score. A city with a score of 0.55 that was 0.42 two years ago is in a fundamentally different situation than a city with a score of 0.55 that was 0.68 two years ago. The score is identical. The trajectory is opposite. This is addressed in Section 11.</p>
-      <div class="lc-impl"><strong>Responsible use:</strong> The monitoring framework for a compounding strategy must include repeated CII measurement at defined intervals — so the strategy can be assessed by trajectory, not only by current position.</div>
-    </div>
-
-    <div class="limit-card">
-      <span class="lc-badge">Theory of intelligence</span>
-      <p class="lc-title">A particular account of what cities should optimise for</p>
-      <p class="lc-body">The six pillars reflect a theory: cities should be foundationally strong, innovative, coordinated, regenerative, connected, and producing healthy societies. This is a well-grounded theory — but it is a theory. It was built from European urban policy priorities, from available data, and from specific choices about what to measure and how to weight it.</p>
-      <div class="lc-impl"><strong>Responsible use:</strong> Using the CII is not a neutral act — it is a choice to apply this particular theory of urban intelligence. Make that choice consciously and communicate it explicitly when presenting the framework to decision-makers or research audiences.</div>
-    </div>
-  </div>
-
-  <div class="pdf-btn-wrap">
-    <button class="pdf-btn" onclick="window.print()">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18v4H3z"/></svg>
-      Save this analysis as PDF
-    </button>
-    <p class="pdf-hint">Opens your browser's print dialog — choose "Save as PDF" as the destination</p>
-  </div>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. All figures are averages across the cities of each type in the City Intelligence Index, version 1, 2020 and 2024. They describe types, never single cities. The measures listed beneath each average are among those that moved most the other way; they show what the data points to, never a proven cause.</p>
 </div>
+
 <script>
-function showTab(id,btn){
-  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
-  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
-  document.getElementById('tab-'+id).classList.add('active');
-  btn.classList.add('active');
+const ROLES={policy:'If you are a policymaker',research:'If you are a researcher'};
+const T=[
+ {t:'Capital metropolises',c:5.5,p:'Foundational',a:59.3,b:64.8,pc:81,
+  dn:['More households spent too much of their income on housing.','Fewer people said they felt free to choose how to live their lives.'],
+  who:'Tenants and younger households in the most expensive districts.',
+  q:{policy:'Which of your services would reach a household that moves every year?',research:'Which source would show housing cost overburden by district, or by tenure?'}},
+ {t:'Smaller capitals and city-states',c:3.9,p:'Healthy Society',a:61.5,b:65.4,pc:89,
+  dn:['Fewer people said they could get help from people they know.','Fewer people said they were satisfied with the life they lead.'],
+  who:'Residents who live alone, or far from family.',
+  q:{policy:'Who in your city would notice that someone has no one to turn to?',research:'How would you tell loneliness apart from a change in who answers the survey?'}},
+ {t:'Dense, prosperous metro regions',c:3.4,p:'Foundational',a:62.0,b:65.4,pc:52,
+  dn:['Severe material and social deprivation rose.','Fewer people said they felt free to choose how to live their lives.'],
+  who:'Households in deprivation, in some of Europe’s richest regions.',
+  q:{policy:'Where in your city does deprivation sit beside prosperity, and who sees both?',research:'What would a district-level deprivation figure add to the regional average?'}},
+ {t:'Growing regional centres',c:7.1,p:'Foundational',a:53.1,b:60.2,pc:88,
+  dn:['Fewer people voted in the European Parliament elections.','Fewer people said they felt free to choose how to live their lives.'],
+  who:'Residents who have stopped taking part, though they are now online.',
+  q:{policy:'Which decisions in your city are taken without the people who stopped voting?',research:'Is turnout falling evenly, or in some districts and age groups more than others?'}},
+ {t:'Industrial, ageing metros',c:2.4,p:'Healthy Society',a:59.5,b:61.9,pc:70,
+  dn:['The infant mortality rate rose.','Deaths from respiratory disease rose.'],
+  who:'The youngest children, and people with lung illness.',
+  q:{policy:'Which service sees a newborn and its family in the first year?',research:'With so few events, how would you tell a real rise from random variation?'}},
+ {t:'Lower-income regional centres',c:9.9,p:'Foundational',a:41.5,b:51.5,pc:100,
+  dn:['Severe material and social deprivation rose.','Fewer people voted in the European Parliament elections.'],
+  who:'Households going without, in the type that gained most on this pillar.',
+  q:{policy:'Who in your city gained connection, but no relief from going without?',research:'How would you show whether the gain and the loss fell on the same households?'}}
+];
+const BL=[
+ {k:'Where',s:'The district the figure smooths away',d:'The index reads each city as one place: the metropolitan area where people live and work. Some measures exist only for the wider region around it. A district at the edge of the city disappears into the average.',ex:'City A’s Healthy Society average says nothing about the two districts where the shared list will start.',
+  r:{policy:'Ask for one figure by district every year, starting with the pillar your strategy works on.',research:'State your unit of analysis, and which variation inside it you cannot see.'}},
+ {k:'Who',s:'The group folded into one number',d:'There are no income groups, ages or tenures in a city average. The tenant, the older resident and the newcomer are all inside it, each moving in a different direction.',ex:'In City A’s type, housing costs rose while the pillar rose. Tenants carried the first, and the average reported the second.',
+  r:{policy:'Name one group your strategy must reach, and ask for its figure separately.',research:'Report results for the groups your sources reach least, even with wide margins.'}},
+ {k:'Whose voice',s:'Counted by institutions, or asked of residents',d:'Some measures are counted by institutions: deaths, contracts, connections. Others come from asking residents how their lives are going. When the two move apart, ask which one you are listening to.',ex:'In City A’s type, deaths from screenable cancers fell while fewer people said they could get help from people they know.',
+  r:{policy:'Put one figure that residents report next to every figure that institutions count.',research:'Say which of your measures are counted and which are reported, and who answers the surveys.'}},
+ {k:'Who chose',s:'The question under all three',d:'For this index, the author chose. Every measure in a pillar carries equal weight, and so does every pillar. A missing measure stays missing: nothing is filled in by estimate, and a pillar is flagged when too much is missing. Every index rests on choices like these.',ex:'In City A, the team chose “residents contacted” because it was easy to count. No resident was asked.',
+  r:{policy:'Ask who was in the room when your indicators were chosen, and who was absent.',research:'Publish your choices of weights, units and missing data, so others can test them.'}}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='cim_s9_bm1',ROLEKEY='cim_role';
+let role='policy';try{role=localStorage.getItem(ROLEKEY)||'policy'}catch(e){}
+let S={g:T.map(()=>null),tile:0,type:'',who:'',fig:''};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(!Array.isArray(S.g)||S.g.length!==6)S.g=T.map(()=>null)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const f1=x=>x.toFixed(1);
+function types(){
+  $('#types').innerHTML=T.map((t,i)=>{const g=S.g[i];return `<div class="tc ${g!=null?'open':''}"><small>${t.t}</small><h3>${t.p}</h3><div class="up"><b>+${f1(t.c)}</b><span>${f1(t.a)} → ${f1(t.b)} · ${t.pc}% of these cities improved</span></div><div class="bar"><i class="o" style="left:0;width:${t.b}%"></i><i style="left:0;width:${t.a}%"></i></div>${g==null?`<div class="guess" role="group" aria-label="Your guess for ${t.t}"><button type="button" data-g="${i}" data-v="1">Everything beneath improved</button><button type="button" data-g="${i}" data-v="0">Something moved the other way</button></div>`:`<div class="beneath">${g===0?'<b>Right.</b> ':'<b>Look again.</b> '}Beneath the rise:<br>${t.dn.map(d=>`<span class="dn">↓</span> ${d}`).join('<br>')}<div class="who"><b>Who might be inside it:</b> ${t.who}<br><strong>${ROLES[role]}:</strong> ${t.q[role]}</div></div>`}</div>`}).join('');
+  $$('[data-g]').forEach(b=>b.onclick=()=>{S.g[+b.dataset.g]=+b.dataset.v;save();types();note()});
+  const done=S.g.filter(x=>x!=null).length,right=S.g.filter(x=>x===0).length;
+  $('#score').textContent=done?`${done} of 6 opened · you expected something beneath in ${right}`:'';
+  $('#typenote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'In every type, at least one measure moved the other way while the pillar rose. Read every rising average in your own reports the same way: ask what fell beneath it.':'A pillar average is a sum of measures that can move in opposite directions. Report the components that moved against the average, or your reader cannot see them.'}`;
 }
+function tiles(){
+  $('#tiles').innerHTML=BL.map((b,i)=>`<button type="button" class="tile" data-t="${i}" aria-pressed="${S.tile===i}"><b>${b.k}</b><span>${b.s}</span></button>`).join('');
+  $$('[data-t]').forEach(b=>b.onclick=()=>{S.tile=+b.dataset.t;save();tiles()});
+  const b=BL[S.tile];
+  $('#tilebody').innerHTML=`<b class="h">${b.k}</b>${b.d}<br><br><b>City A:</b> ${b.ex}<br><br><strong>${ROLES[role]}:</strong> ${b.r[role]}`;
+}
+function mine(){
+  $('#mytype').innerHTML='<option value="">Choose a type…</option>'+T.map(t=>`<option ${S.type===t.t?'selected':''}>${t.t}</option>`).join('')+`<option ${S.type==='Not sure'?'selected':''}>Not sure</option>`;
+  const t=T.find(x=>x.t===S.type);
+  $('#mine').innerHTML=t?`<b>${t.t}:</b> ${t.p} rose by ${f1(t.c)} points on average. Beneath it: ${t.dn.map(d=>d.charAt(0).toLowerCase()+d.slice(1).replace(/\.$/,'')).join('; and ')}.`:S.type==='Not sure'?'The “Ask about cities” chat on fatimebarbara.vision can tell you which type your city belongs to. Meanwhile, choose the type that sounds closest.':'Choose a type to see what moved beneath its average.';
+  $('#who').value=S.who;$('#fig').value=S.fig;
+  $('#minenote').innerHTML=`<strong>${ROLES[role]}:</strong> ${role==='policy'?'One figure by district or by group, once a year, is enough to start. Ask for it before the next strategy is approved.':'Name the source and its smallest unit. If no source exists, say so: that gap is a finding.'}`;
+}
+function note(){
+  const t=T.find(x=>x.t===S.type);
+  $('#note').textContent=`Beneath the average · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+Type of city: ${S.type||'…'}
+${t?`Average: ${t.p} ${f1(t.a)} → ${f1(t.b)}. Beneath it: ${t.dn.join(' ')}`:''}
+Who might be inside it: ${S.who.trim()||'…'}
+The figure that would show them: ${S.fig.trim()||'…'}
+Four questions for any average: Where? Who? Whose voice? Who chose?`;
+}
+$('#mytype').onchange=e=>{S.type=e.target.value;save();mine();note()};
+$('#who').oninput=e=>{S.who=e.target.value;save();note()};
+$('#fig').oninput=e=>{S.fig=e.target.value;save();note()};
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S={g:T.map(()=>null),tile:0,type:'',who:'',fig:''};save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function draw(){types();tiles();mine();note()}
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
